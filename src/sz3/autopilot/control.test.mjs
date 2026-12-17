@@ -47,11 +47,22 @@ test('行驶中切换风格立即通知状态条、跟随器和设置，不重�
   trip.leave()
 })
 
+test('行车中可接管至 80 km/h，倒车时仍拒绝',()=>{
+  const {trip,car,target}=fixture()
+  for(const speed of [8,40/3.6,80/3.6]){
+    car.speed=speed
+    assert.equal(trip.start(car,{},target),'')
+    assert.equal(trip.owner(),car)
+  }
+  assert.match(trip.start({...car,speed:-1},{},target),/停稳/)
+  trip.leave()
+})
+
 test('a rejected target never cancels an existing drive or spends money',()=>{
   const {trip,car,target,query}=fixture()
   assert.match(trip.start(null,{},target),/驾驶汽车/)
   assert.match(trip.start(car,{locked:true},target),/无法/)
-  assert.match(trip.start({...car,speed:8},{},target),/停稳/)
+  assert.match(trip.start({...car,speed:81/3.6},{},target),/80/)
   assert.match(trip.start({...car,condition:30},{},target),/检修/)
   const task=Object.freeze({money:45,task:Object.freeze({id:1})})
   assert.equal(trip.start(car,task,target),'')

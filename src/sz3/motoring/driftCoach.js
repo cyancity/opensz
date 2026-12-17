@@ -1,7 +1,7 @@
 // 漂移 QTE 教练（音游式序列）：定圆时把画八字的四步一次排出来，玩家按对一步就爆一下。
 // 序列跟物理一致：① 松开 W → ② 按住反方向约 0.35 秒（W 别按）→ ③ 踩 W → ④ 换到另一侧后松开反方向。
 // 纯逻辑，每帧调用 stepCoach，返回给界面的快照；hit/miss 计数变化时界面放特效和音效。
-const HOLD_NEED=.35,STEP_TIMEOUT=2.2,DONE_SHOW=1.5,LOST=.8
+const HOLD_NEED=.25,STEP_TIMEOUT=2.2,DONE_SHOW=1.5,LOST=.8
 
 export function createCoach(){
   return {from:0,step:0,stepT:0,hold:0,lost:0,duty:0,hits:0,misses:0,msg:'',done:0,inside:false}

@@ -7,8 +7,8 @@ const GAP_DECEL = 3.2
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(x, hi))
 const angle = x => Math.atan2(Math.sin(x), Math.cos(x))
 const finite = Number.isFinite
-// Stay slightly below the sign while still rounding to it on the HUD.
-const roadSpeed = kmh => kmh * .999 / 3.6
+// Keep floating-point round trips (m/s → km/h) on the legal side of the sign.
+const roadSpeed = kmh => kmh / 3.6 - 1e-10
 
 function prepare(points) {
   if (!Array.isArray(points) || points.length < 2) return null
@@ -78,18 +78,19 @@ function locate(path, v, index, s, reach) {
   return match
 }
 
-function steering(path, i, s, v) {
+function steering(path, i, s, v, active) {
   // Pure pursuit with a short prediction for steering and yaw response.
   // At the last point continue the tangent so small errors don't cause a U-turn.
   const speed = Math.max(0, v.speed)
-  const delay = .28
-  const distance = 3.3 + .45 * speed
+  const delay = active ? .35 : .28
+  const distance = active ? 3.5 + .11 * speed : 3.3 + .45 * speed
   const aim = s + speed * delay + distance
   while (i < path.length - 2 && path[i + 1].s < aim) i++
   const a = path[i]
   const offset = (aim - a.s) * a.length / (path[i + 1].s - a.s)
-  const rate = (v.yawRate + speed * Math.tan(v.steer) / v.spec.wheelbase) / 2
-  const yaw = v.yaw + rate * delay
+  const geometric = speed * Math.tan(v.steer) / v.spec.wheelbase
+  const rate = (v.yawRate + geometric) / 2
+  const yaw = v.yaw + rate * delay - (active ? .3 * v.driftAngle : 0)
   const travel = v.yaw + rate * delay / 2 - v.driftAngle
   const dx = a.x + a.tx * offset - v.x - speed * delay * Math.sin(travel)
   const dz = a.z + a.tz * offset - v.z - speed * delay * Math.cos(travel)
@@ -113,6 +114,7 @@ export function createFollower(route, { mode } = {}) {
   let stalled = 0, checkpoint = s, terminal = path ? null : 'lost'
   let turn = 0, cancelAt = -Infinity
   let holdingGap = false
+  let takeover = 0, entrySpeed = 0
 
   function stop(status) {
     terminal = status
@@ -130,6 +132,10 @@ export function createFollower(route, { mode } = {}) {
     const speed = Math.max(0, v.speed)
     const match = locate(path, v, index, s, first ? 12 : 4 + speed * elapsed)
     if (!match || match.error > 4 || match.s < s - 1.5) return stop('lost')
+    if (first && speed > 1.5) {
+      entrySpeed = speed
+      takeover = 1
+    }
     first = false
     index = match.index
     s = match.s
@@ -139,7 +145,9 @@ export function createFollower(route, { mode } = {}) {
     if (remaining <= .25 && Math.abs(v.speed) < .02) return stop('arrived')
 
     const nose = v.spec.length / 2
-    const decel = Math.min(profile.decel, v.spec.stopAccel * .6)
+    // Tyre grip is modelled by stopAccel, with a 13 m/s² yaw cap in drift.js.
+    const decel = profile.active ? .8 * v.spec.stopAccel : Math.min(profile.decel, v.spec.stopAccel * .6)
+    const lateral = profile.active ? .85 * Math.min(13, v.spec.stopAccel) : profile.lateral
     const gapDecel = Math.min(GAP_DECEL, decel)
     const lookAheadM = Math.max(35, speed * speed / (2 * gapDecel) + speed * .7 + 12)
     feedback.following = false
@@ -152,7 +160,14 @@ export function createFollower(route, { mode } = {}) {
     }
 
     const liveLimit = v.limitKmh > 0 ? roadSpeed(v.limitKmh) : Infinity
-    let cruise = Math.min(path[index].limit, liveLimit, v.spec.top ?? Infinity)
+    const sign = Math.min(path[index].limit, liveLimit)
+    let cruise = Math.min(profile.active ? sign : sign * .999, v.spec.top ?? Infinity)
+    // Bleed off excess entry speed progressively. Bends, stops and traffic
+    // below still override this allowance, including on the first frame.
+    if (entrySpeed > cruise) {
+      entrySpeed = Math.min(entrySpeed - elapsed * 2.5, speed)
+      cruise = Math.max(cruise, entrySpeed)
+    } else entrySpeed = 0
     if (v.condition <= 30) cruise = Math.min(cruise, LIMP_KMH / 3.6)
     if (match.error > 1.5 || heading > .45) cruise = Math.min(cruise, 4)
     if (s > cancelAt) turn = 0
@@ -163,8 +178,12 @@ export function createFollower(route, { mode } = {}) {
       if (d >= -2) {
         // Leave a small settling margin before a lower sign. Once across,
         // the new segment owns its exact limit.
-        const limit = p.limit < path[index].limit ? p.limit * .994 : p.limit
-        const capSq = Math.min(limit * limit, Math.max(2.8 ** 2, profile.lateral * p.radius))
+        const limit = p.limit < path[index].limit ? p.limit * (profile.active ? .994 : .994 * .999) : Infinity
+        // On tight U-turns leave steering travel to correct tracking errors.
+        const rack = profile.active && p.radius < 10
+          ? Math.max(2.8, (.55 - Math.atan(v.spec.wheelbase / p.radius) / .96) * 30 / .43)
+          : Infinity
+        const capSq = Math.min(limit * limit, rack * rack, Math.max(2.8 ** 2, lateral * p.radius))
         if (capSq < cruise * cruise) {
           const approach = Math.max(0, d - 2 - .35 * speed)
           cruise = Math.min(cruise, Math.sqrt(capSq + 2 * decel * approach))
@@ -193,7 +212,13 @@ export function createFollower(route, { mode } = {}) {
       checkpoint = s
       stalled = 0
     } else if ((stalled += elapsed) >= 4) return stop('lost')
-    const controls = pedals(v, targetSpeed, room, steering(path, index, s, v), profile)
+    let steer = steering(path, index, s, v, profile.active)
+    if (takeover > 0) {
+      takeover = Math.max(0, takeover - elapsed * 2)
+      const current = clamp(v.steer / (.55 - .43 * Math.min(1, speed / 30)), -1, 1)
+      steer = clamp(steer, current - (1 - takeover), current + (1 - takeover))
+    }
+    const controls = pedals(v, targetSpeed, room, steer, profile, elapsed)
     return { controls, remaining, turn, status, s, targetSpeed, following: status === 'yield' && feedback.following }
   }
   return { step, setMode(next) { profile = profileFor(next) } }

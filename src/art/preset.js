@@ -15,9 +15,11 @@ export const ART_LIST=[
   {id:'neon',label:'C 不夜城',short:'C 霓虹',sub:'雨夜霓虹'},
 ]
 
-const NIGHT={sun:C('#7f9cff'),si:.35,hc:C('#3a3f8a'),hg:C('#2a2350'),hi:.75,fog:C('#100b22'),neon:1}
+// 深圳是不夜城：夜里整体比写实更亮，暗部不压成死黑。
+const NIGHT={sun:C('#7f9cff'),si:.35,hc:C('#3a3f8a'),hg:C('#2a2350'),hi:.82,fog:C('#100b22'),neon:1}
 export const TIMES=[
   {id:'morning',label:'上午',minute:600},
+  {id:'afternoon',label:'下午',minute:900},
   {id:'dusk',label:'黄昏',minute:1105},
   {id:'night',label:'夜晚',minute:1290},
   {id:'cycle',label:'快进',minute:null},
@@ -27,10 +29,10 @@ const presets={
   bc:{
     dynamic:true,
     tone:THREE.NeutralToneMapping,
-    exposure:[1.12,1.0],
+    exposure:[1.12,1.1],
     env:{top:'#9cc6ff',horizon:'#fff1dc',ground:'#c8b8a4',sun:'#fff6e0',sunPower:3,intensity:.35},
-    envNight:{top:'#1c2452',horizon:'#3b2a68',ground:'#0d0c1c',sun:'#000000',sunPower:0,intensity:.85,neon:true},
-    ambient:[.55,.24],ambientColor:['#d9c9ff','#7c84ff'],
+    envNight:{top:'#1c2452',horizon:'#3b2a68',ground:'#0d0c1c',sun:'#000000',sunPower:0,intensity:.9,neon:true},
+    ambient:[.55,.28],ambientColor:['#d9c9ff','#7c84ff'],
     keys:[
       {m:0,...NIGHT},{m:300,...NIGHT},
       {m:360,sun:C('#ffc9a8'),si:1.4,hc:C('#b9a8e8'),hg:C('#8a7aa8'),hi:.85,fog:C('#e8c8d8'),neon:.35},
@@ -47,7 +49,7 @@ const presets={
     bloom:[{strength:.14,radius:.6,threshold:.95},{strength:.48,radius:.42,threshold:.9}],
     grade:[
       {sat:1.28,contrast:1.0,lift:[.035,.02,.05],gain:[1.05,1.0,.96],vignette:.16,grain:.015,outline:1.25,ca:0},
-      {sat:1.16,contrast:1.2,lift:[.006,.0,.02],gain:[.98,.95,1.06],vignette:.42,grain:.026,outline:.55,ca:.0006},
+      {sat:1.16,contrast:1.15,lift:[.01,.005,.025],gain:[.98,.95,1.06],vignette:.34,grain:.026,outline:.55,ca:.0006},
     ],
     aoBlend:[.45,.7],
   },
@@ -111,9 +113,10 @@ const q=new URLSearchParams(location.search).get('artlite')
 const mq=x=>!!globalThis.matchMedia?.(x).matches
 export const artLite=q==='1'||(q!=='0'&&(mq('(pointer:coarse)')||(nav?.maxTouchPoints>0&&!mq('(hover:hover)'))))
 
-// 时段：&t=morning|dusk|night|cycle（只对 B+C 生效，默认黄昏起快进）
+// 时段：&t=morning|afternoon|dusk|night|cycle（只对 B+C 生效）。
+// 开发期默认固定在下午，方便练车；要看昼夜快进用 &t=cycle。
 const tq=new URLSearchParams(location.search).get('t')
-export const artTime=TIMES.find(t=>t.id===tq)||TIMES.find(t=>t.id==='cycle')
+export const artTime=TIMES.find(t=>t.id===tq)||TIMES.find(t=>t.id==='afternoon')
 if(ART?.dynamic)ART.minute=artTime.minute
 
 export const mix=(a,b,t)=>a+(b-a)*t

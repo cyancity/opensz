@@ -1,10 +1,14 @@
 // 漂移 QTE（音游式）：定圆时排出画八字的四个按键，按对一步爆一下、响一声，按错抖一下并说原因。
 import {useEffect,useRef,useState} from 'react'
 import {keys} from '../../drive/input.js'
+import {drive} from '../../drive/store.js'
 import {createCoach,stepCoach} from './driftCoach.js'
+import {createAssist,stepAssist} from './eightAssist.js'
 import './driftCoach.css'
 
 const TOUCH={W:'油门',A:'左',D:'右'}
+const assist={held:false,tap:null}
+const typing=e=>/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||'')||e.target?.isContentEditable
 let audio=null
 function chime(freqs,type='triangle',gain=.05){
   try{
@@ -25,10 +29,19 @@ export default function DriftCoach({v,touch}){
   const last=useRef({id:'',hits:0,misses:0})
   useEffect(()=>{
     if(!v||v.kind!=='car')return
-    const c=createCoach()
-    let raf=0,prev=performance.now()
+    const c=createCoach(),a=createAssist()
+    let raf=0,prev=performance.now(),tapped=false,mine=null
+    // Q 键或屏幕按钮：一键换向，按住连续画八字。只在没有别的辅助接管时生效。
+    const down=e=>{if(e.code==='KeyQ'&&!e.repeat&&drive.vehicle===v&&!typing(e)){tapped=true;assist.held=true}}
+    const up=e=>{if(e.code==='KeyQ')assist.held=false}
+    addEventListener('keydown',down);addEventListener('keyup',up)
+    assist.tap=()=>{tapped=true;assist.held=true}
     const loop=now=>{
       const dt=Math.min(.1,(now-prev)/1000);prev=now
+      const free=!v.controls||v.controls===mine
+      const input=free&&!v.paused?stepAssist(a,v,{held:assist.held,tapped,abort:keys.brake||keys.handbrake},dt):null
+      tapped=false
+      if(input){mine=input;v.controls=input}else if(v.controls&&v.controls===mine){v.controls=null;mine=null}
       const steer=v.controls?.steer
       const k={gas:keys.throttle||(v.controls?.throttle||0)>.05,left:keys.left||steer>0,right:keys.right||steer<0}
       const next=v.paused?null:stepCoach(c,v,k,dt)
@@ -41,7 +54,8 @@ export default function DriftCoach({v,touch}){
       raf=requestAnimationFrame(loop)
     }
     raf=requestAnimationFrame(loop)
-    return()=>cancelAnimationFrame(raf)
+    return()=>{cancelAnimationFrame(raf);removeEventListener('keydown',down);removeEventListener('keyup',up)
+      if(v.controls&&v.controls===mine)v.controls=null}
   },[v])
   if(!p)return null
   const label=key=>touch&&TOUCH[key]||key
@@ -64,5 +78,8 @@ export default function DriftCoach({v,touch}){
       })}
     </ol>
     {p.msg&&<div className="drift-qte-msg" key={p.misses}>{p.msg}</div>}
+    {!p.done&&<button type="button" className="drift-qte-auto" data-hud-control=""
+      onPointerDown={e=>{e.preventDefault();assist.tap?.()}} onPointerUp={()=>{assist.held=false}} onPointerLeave={()=>{assist.held=false}}>
+      <span className="drift-qte-mini">{touch?'换':'Q'}</span>{touch?'按一下自动换向 · 按住连续画八字':'一键换向 · 按住 Q 连续画八字'}</button>}
   </div>
 }

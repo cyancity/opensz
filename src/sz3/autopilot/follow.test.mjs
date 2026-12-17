@@ -132,7 +132,7 @@ test('并线准备段亮灯仍按 60 巡航，同一盏灯下入弯按曲率减�
       straight = true
     }
     if (out.s > 204) {
-      assert.ok(out.targetSpeed > 6 && out.targetSpeed < 6.5 && v.speed < 7)
+      assert.ok(out.targetSpeed > 9.8 && out.targetSpeed < 10.3 && v.speed < 10.5)
       bend = true
       break
     }
@@ -153,7 +153,7 @@ test('默认积极起步更快，车型动力仍限制加速', () => {
   const fast = timeToCruise('gpt-992-gt3')
   const hatch = timeToCruise('city-hatch')
   const smooth = timeToCruise('gpt-992-gt3', 'comfort')
-  assert.ok(fast > 3 && fast < 4 && hatch > fast && hatch < 6 && smooth > 6)
+  assert.ok(fast > 1.7 && fast < 2.1 && hatch > fast && hatch < 6 && smooth > 6)
 })
 
 test('实时标牌、路线、故障和车型上限取低值，无标牌沿用路线', () => {
@@ -174,11 +174,11 @@ test('细采样缓弯依曲率降速，未打灯也不以 80 进弯', () => {
     const a = i / 100
     rows.push([40 * Math.cos(a) - 40, 150 + 40 * Math.sin(a), 80])
   }
-  const { v, drive } = bench(plan(rows), 'gpt-992-gt3', 30)
+  const { v, drive } = bench(plan(rows), 'gpt-992-gt3', 60)
   let samples = 0
   drive(out => {
     if (out.s < 150 || out.s > 185) return
-    assert.ok(v.speed > 11 && v.speed < 12)
+    assert.ok(v.speed > 19 && v.speed < 21)
     assert.ok(Math.abs(Math.hypot(v.x + 40, v.z - 150) - 40) < 1)
     samples++
   })
@@ -198,7 +198,7 @@ test('密集右转标记覆盖出弯直道，弯内受控，出弯及时恢复�
     let recovered = false
     drive(out => {
       if (v.z >= 120 && v.x > -8) {
-        assert.ok(v.speed < 6)
+        assert.ok(v.speed < Math.sqrt(.85 * v.spec.stopAccel * 8) + .2)
         assert.ok(Math.abs(Math.hypot(v.x + 8, v.z - 120) - 8) < 1)
       }
       if (v.x < -12 && v.x > -120) {
@@ -266,7 +266,7 @@ test('both turn directions, early indicator, corner speed and tracking', () => {
       if (out.turn === 1 && v.x > 40 && v.x < 74) right = true
       if (v.z > 95 && !out.turn) cancelled = true
       if (v.z >= 70 && v.x < 9) {
-        assert.ok(v.speed < 6)
+        assert.ok(v.speed < Math.sqrt(.85 * v.spec.stopAccel * 9) + .2)
         error = Math.max(error, Math.abs(Math.hypot(v.x - 9, v.z - 70) - 9))
       }
       if (v.x > 70) error = Math.max(error, Math.min(Math.abs(80 - v.x), Math.abs(79 - v.z)))

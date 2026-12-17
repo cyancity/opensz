@@ -52,9 +52,9 @@ function sunDir(minute, out) {
 }
 
 const NEON_SPOTS = [
-  [-91, 80, -70, '#4f9dff'],  // 平安金融中心上空 蓝
-  [-120, 18, -70, '#ff4fd8'], // 购物公园上空 品红
-  [0, 16, -30, '#3affd2'],    // 会展中心上空 青
+  [-91, 80, -70, '#4f9dff', 1],     // 平安金融中心上空 蓝
+  [-120, 24, -70, '#ff4fd8', .875], // 购物公园上空 品红：抬高并减弱，地面不再出一块刺眼的粉色光斑
+  [0, 16, -30, '#3affd2', 1],       // 会展中心上空 青
 ]
 
 export default function DayNight() {
@@ -183,7 +183,7 @@ export default function DayNight() {
 
     // 霓虹点光源夜间渐亮
     const ni = lerpKey(min, 'neon') * 160
-    for (const r of neonRefs.current) if (r) r.intensity = ni
+    neonRefs.current.forEach((r, i) => { if (r) r.intensity = ni * NEON_SPOTS[i][4] })
     // 立面亮窗：白天 0、夜晚 1（建筑 shader 读 facadeUniforms.uNight）
     facadeUniforms.uNight.value = lerpKey(min, 'neon')
   })

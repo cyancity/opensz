@@ -66,38 +66,52 @@ export function leaveBay(from) {
 }
 
 // 进入车道和预选转向车道均保持端点切向。停车位起步还要保留实际车头方向。
-export function leg(from,to) {
+export function leg(from,to,mode) {
   const {l,t:start}=from, end=to.enter, total=end-start
   const initial=from.side??(from.reverse?l.inner:0)
   const target=to.offset
-  const lead=to.turn && l.h && l.outer?6:0
-  const length=x=>Math.abs(x)<1e-7?0:Math.max(3,4.6*Math.abs(x))
-  let merge=length(initial),change=length(target)
+  const comfort=mode==='comfort'
+  const lead=to.turn && l.h && l.outer?(comfort?6:3):0
+  // Tiny lane corrections need less runway than a full change. The old
+  // 3 u floor rejected even a few centimetres of offset near a pull-over.
+  const length=x=>Math.abs(x)<1e-7?0:comfort?Math.max(3,4.6*Math.abs(x)):
+    Math.max(2.8*Math.sqrt(Math.abs(x)/.72),3.65*Math.abs(x))
+  // Give a moving handover steering preview before crossing a lane line.
+  // For the two parabolas peak curvature is 4 * offset / length² (metres).
+  const speed=from.speed||0
+  let preview=speed>1.5 && Math.abs(initial)>.05 ? speed*.65/5 : 0
+  const shift=comfort?smooth:u=>u<.5?2*u*u:1-2*(1-u)**2
+  // Allow acceleration up to the sign during preview, at 8 m/s² lateral.
+  const approach=preview?Math.max(speed,l.limit/3.6):0
+  let merge=Math.max(length(initial),approach*Math.sqrt(4*Math.abs(initial)/(5*8)))
+  let change=length(target)
   // 福华三路的相邻试驾车位间隔仅 10m，起步即离开停车带。
-  if(from.side>1.3 && l.name==='福华三路')merge=3.8
-  if(from.side>.9 && l.name==='中心四路')merge=3.5
+  const bay=from.side>1.3 && l.name==='福华三路'?3.8:from.side>.9 && l.name==='中心四路'?3.5:0
+  if(bay)merge=bay
+  const mergeShift=bay?smooth:shift
   let cruise=0
-  if(total<merge+change+lead) {
+  if(total<preview+merge+change+lead) {
+    preview=0
     // 短路段只做一次连续并线，不来回换道。
     cruise=target
     merge=length(target-initial)
     change=0
     if(from.side>.9 && l.name==='中心四路')merge=Math.min(merge,5.4)
-    if(total<merge*.7)return null
+    if(total<merge*.7 && Math.abs(target-initial)>.21)return null
     merge=Math.min(merge,total)
   }
-  const shiftAt=Math.max(merge,total-lead-change)
+  const shiftAt=Math.max(preview+merge,total-lead-change)
   const slope=from.slope||0
   const points=[]
   function sample(t,signal) {
     const m=t-start
     let value=cruise,turn=0
-    if(m<merge) {
-      const u=m/merge
-      value=initial+(cruise-initial)*smooth(u)+slope*m*(1-u)**2
+    if(m<preview+merge) {
+      const u=clamp((m-preview)/merge)
+      value=initial+(cruise-initial)*mergeShift(u)+slope*m*(1-m/(preview+merge))**2
       if(Math.abs(cruise-initial)>.08)turn=Math.sign(cruise-initial)
     } else if(change && m>=shiftAt) {
-      value=cruise+(target-cruise)*smooth(clamp((m-shiftAt)/change))
+      value=cruise+(target-cruise)*shift(clamp((m-shiftAt)/change))
       turn=Math.sign(target-cruise)
     }
     if(to.turn && end-t<=2)turn=to.turn
@@ -126,7 +140,7 @@ export function leg(from,to) {
       i++
     }
     if(!points.length || t-l.project(points.at(-1))>.001)points.push(sample(t))
-    const dense=m<merge || (change && m>=shiftAt-.8) || total-m<2
+    const dense=m<preview+merge || (change && m>=shiftAt-.8) || total-m<2
     m+=dense ? .25 : .8
   }
   for(;i<lights.length;i++)points.push(sample(lights[i].t,lights[i].signal))

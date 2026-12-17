@@ -146,7 +146,7 @@ function assemble(parts) {
 }
 
 // 输入和输出位置均为场景单位，heading 与 SzDrive.yaw 相同。只在选点或偏航后调用。
-export function planDrive(start,goal) {
+export function planDrive(start,goal,{mode,speed=0}={}) {
   if(!valid(start) || !valid(goal) || !Number.isFinite(start.heading))return null
   if(!lanes) {
     prepareStreets()
@@ -163,6 +163,7 @@ export function planDrive(start,goal) {
   const departure=leaveBay(initial)
   if(!departure)return null
   const {from}=departure
+  if(!departure.line)from.speed=speed
   const blocked=new Map(),checked=new Map()
   for(let tries=0;tries<24;tries++) {
     const path=search(from,ends,blocked)
@@ -173,7 +174,7 @@ export function planDrive(start,goal) {
       let cache=checked.get(a)
       if(!cache)checked.set(a,cache=new Map())
       if(!cache.has(b)) {
-        const line=leg(a,b)
+        const line=leg(a,b,mode)
         if(!clearLeg(line)) {
           if(!blocked.has(a))blocked.set(a,new Set())
           blocked.get(a).add(b)

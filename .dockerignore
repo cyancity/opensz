@@ -602,6 +602,7 @@
 !src/sz3/motoring/driveProposal.js
 !src/sz3/motoring/driverLook.js
 !src/sz3/motoring/driverView.js
+!src/sz3/motoring/eightAssist.js
 !src/sz3/motoring/exhaust.js
 !src/sz3/motoring/exhaustJet.js
 !src/sz3/motoring/followClearance.js

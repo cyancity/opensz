@@ -40,3 +40,9 @@
 @keyframes qte-shake{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
 @media (prefers-reduced-motion:reduce){.drift-qte *{animation:none!important}}
 @media (max-width:700px){.drift-qte-track{gap:12px;padding:8px 10px}.drift-qte-track li{width:52px}.drift-qte-cap{width:44px;height:44px;font-size:18px}}
+/* 一键换向按钮：键盘提示 Q，触屏可直接按（按住连续画八字） */
+.drift-qte-auto{pointer-events:auto;display:flex;align-items:center;gap:8px;margin-top:2px;padding:6px 14px 6px 6px;border-radius:999px;
+  background:rgba(20,28,40,.62);border:1px solid rgba(143,240,176,.7);color:#8ff0b0;font:inherit;font-size:13px;font-weight:700;cursor:pointer;touch-action:none}
+.drift-qte-auto:active{background:rgba(95,214,139,.35)}
+.drift-qte-mini{position:relative;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#fdfdfd,#cfd6e0);color:#1b2330;font-size:14px;text-shadow:none;box-shadow:0 3px 0 #8c97a8}

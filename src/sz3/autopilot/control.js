@@ -71,10 +71,11 @@ export function createPilot({plan,follow,sense,notify,host,blocked,mode,onModeCh
     if(target.scope==='companion'&&state.pin!==target)return '碰面标记已失效，请重新标记'
     if(blocked(state))return '当前无法自动驾驶，请稍后再试'
     if(!(car.condition>30))return '请先检修车辆'
-    if(car.incident||car.drifting||car.speed<-.05||Math.abs(car.speed)>1.5)return '请先减速停稳再开启'
+    if(car.incident||car.drifting||car.speed<-.05||!Number.isFinite(car.speed))return '请先减速停稳再开启'
+    if(car.speed>80/3.6)return '请减速到 80 km/h 以内再开启'
     const [x,z]=target.raw||target.pos
-    const route=plan({x:car.x/5,z:car.z/5,heading:car.yaw},{x,z})
-    if(!route?.points?.length)return '暂无可用路线，请在主路上顺向停车，再选附近路边'
+    const route=plan({x:car.x/5,z:car.z/5,heading:car.yaw},{x,z},{mode:drivingMode,speed:car.speed})
+    if(!route?.points?.length)return '暂无可用路线，请在主路上顺向行驶，再选附近路边'
     if(route.distance<5)return '距离很近，已经到附近了'
     finish('replace')
     const action=follow(route,{mode:drivingMode})
