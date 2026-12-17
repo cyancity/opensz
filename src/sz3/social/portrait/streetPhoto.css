@@ -1,0 +1,8 @@
+.meet-body .meet-portrait {margin:12px 0 0;scroll-margin:8px}
+.meet-body .meet-portrait:not([data-portrait=near]) {
+  padding:12px 14px;border:var(--city-line);border-radius:18px;background:#071a353d;
+}
+.meet-body .meet-portrait h3 {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}
+.meet-body .meet-portrait time {color:var(--city-accent);font-size:13px;flex:none;font-variant-numeric:tabular-nums}
+.meet-body .meet-portrait small {display:block;margin-top:6px}
+.meet-body .meet-portrait .meet-row button {flex:1;min-height:46px}

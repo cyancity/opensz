@@ -1,0 +1,75 @@
+name: "报告故障 / Report a bug"
+description: "游戏卡住、操作异常或进度不对。Report a crash or unexpected behavior."
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请保留标题前缀，一次描述一个故障。我们会先尝试复现。操作正常但地点有误，请选“地理纠偏”。
+        Keep the title prefix and report one problem. We check reproducibility first. Use the geography form for an inaccurate place.
+
+        **提交后账号和内容公开。** 游戏内反馈默认不上传、不公开，打开本表不会带上草稿或截图。请用脱敏文字重新描述。疑似泄露请走[安全报告](https://github.com/cyancity/opensz/security/policy)。
+        **Your account and report will be public.** The game does not upload or publish feedback by default. This form opens without your draft or screenshot. Describe the issue in your own words and remove sensitive details. Report suspected leaks [privately](https://github.com/cyancity/opensz/security/policy).
+
+        切勿上传原始反馈 JSON、未裁剪的截图或录屏、存档。勿贴完整游戏网址、直连邀请、回执码、网络地址、私聊、密钥或个人信息。
+        Never upload raw feedback JSON, uncropped screenshots or recordings, or saves. Omit full game URLs, direct connection invites, reply codes, network addresses, private chats, credentials and personal information.
+  - type: dropdown
+    id: scenario
+    attributes:
+      label: "复现路径 / Scenario"
+      description: "选最接近的一项。依次是任务、地图操作、驾驶、模组、隐私设置、天台、门店购物与手机、其他。Choose shops for purchases, held items or the in-game phone. Use privacy for settings only."
+      options:
+        - tasks
+        - map
+        - drive
+        - mod
+        - privacy
+        - roof
+        - shops
+        - other
+    validations:
+      required: true
+  - type: dropdown
+    id: viewport
+    attributes:
+      label: "测试视口 / Viewport"
+      description: "浏览器模拟尺寸。选择桌面、手机竖屏、手机横屏或平板。Use the closest browser viewport."
+      options:
+        - desktop
+        - portrait
+        - landscape
+        - tablet
+      default: 0
+  - type: textarea
+    id: steps
+    attributes:
+      label: "复现步骤 / Steps"
+      description: "写下起点和按键或触控顺序。Include your starting point and the exact keys or taps."
+      placeholder: |
+        1. 在福田站徒步打开大地图。Open the map on foot at Futian Station.
+        2. 用鼠标中键标记地点。Middle-click a destination.
+        3. 关闭地图再打开。Close and reopen the map.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: "实际结果 / Actual"
+      description: "发生了什么？频率如何？文字即可。如自愿附图或视频，只附裁剪并脱敏的副本，去掉地址栏、通知、账号、人脸和车牌。What happened and how often? Text is enough. Optional images or videos must be cropped, redacted copies without address bars, notifications, account names, faces or plates."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "期望结果 / Expected"
+      description: "同一步操作应该看到什么？What should happen at that step?"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "版本和设备 / Environment"
+      description: "写游戏版本或游玩日期、设备类型、系统和浏览器版本。画面问题可加分辨率、画质档和横竖屏。Give the game version or play date, device type, OS and browser. For visuals, add resolution, preset and orientation."
+    validations:
+      required: true

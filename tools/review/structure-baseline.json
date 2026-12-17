@@ -1,0 +1,9 @@
+{
+  "schema": "shenzhen-structure/v1",
+  "complete": true,
+  "limits": {
+    "fanOut": 12,
+    "lines": 600
+  },
+  "findings": []
+}

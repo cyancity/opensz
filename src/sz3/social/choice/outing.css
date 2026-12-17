@@ -1,0 +1,40 @@
+.meet-body .cc-itinerary .cc-hop>span:first-child {
+  flex:none;text-align:center;min-width:19px;
+}
+.meet-body .cc-itinerary .cc-hop[data-met=true] {
+  border-color:#67d6bc73;background:linear-gradient(102deg,#0d544e70,#20415355)
+}
+.meet-body .cc-itinerary .cc-hop[data-met=true]>span:first-child {font-size:20px}
+.meet-body .cc-itinerary .cc-hop[data-hello=true]>span:first-child {color:#ffb299}
+.meet-body .cc-itinerary :is(.cc-status,.cc-progress) {
+  color:var(--city-accent);font-size:13px;line-height:1.48
+}
+.meet-body .cc-itinerary .cc-progress {margin:3px 0 9px}
+.meet-body .cc-itinerary .cc-after {
+  margin:4px 0 8px;padding-inline-start:11px;border-inline-start:2px solid var(--city-accent);
+  color:inherit;font-size:14px;line-height:1.55;overflow-wrap:anywhere;text-wrap:balance
+}
+.meet-body .cc-itinerary .cc-after small {display:block;margin-top:4px;color:var(--city-accent)}
+.meet-body:has(.meet-talk input:is(:focus,:not(:placeholder-shown))) .cc-after {display:none}
+.meet-body .cc-itinerary .cc-stub {
+  margin:6px 0 12px;padding:9px 9px 0;overflow:hidden;
+  background:#fcf3db;color:#123746;box-shadow:0 4px 15px #06152847;border-radius:12px;
+}
+.meet-body .cc-stub .cc-strip {display:flex;position:relative;gap:4px}
+.meet-body .cc-stub .cc-strip .cc-scene {width:calc(50% - 2px);border-radius:5px}
+.meet-body .cc-stub i {
+  position:absolute;left:50%;bottom:-5px;transform:translateX(-50%) rotate(-12deg);
+  display:grid;place-content:center;width:46px;height:46px;box-sizing:border-box;
+  border:3px double #b5412c;border-radius:50%;background:#fff2d8f7;color:#962316;
+  font-size:12px;line-height:1.16;letter-spacing:.1em;font-weight:700;font-style:normal;
+}
+.meet-body .cc-stub figcaption {
+  display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;
+  gap:4px;padding:9px 4px 10px;margin-top:10px;
+  color:#123746;border-top:1px dashed #947c55b8;font-size:14px
+}
+.meet-body .cc-stub figcaption span {font-size:12px}
+@media(prefers-reduced-motion:no-preference) {
+  .meet-body .cc-stub i {animation:cc-stamp .28s ease-out}
+}
+@keyframes cc-stamp {from{opacity:.3;transform:translateX(-50%) rotate(-22deg) scale(1.45)}}

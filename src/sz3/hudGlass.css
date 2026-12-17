@@ -1,0 +1,383 @@
+/* 街景 HUD 共用视觉视口和安全区，DriveHud 是 .city-street 的兄弟节点。 */
+:root{
+  --hud-height:36px;
+  --hud-map:72px;
+  --hud-top:calc(var(--sz-vv-top,0px) + var(--city-top));
+  --hud-left:calc(var(--sz-vv-left,0px) + var(--city-left));
+  --hud-width:calc(var(--sz-vw,100vw) - var(--city-left) - var(--city-right));
+  --hud-room:calc(var(--sz-vh,100dvh) - var(--city-top) - var(--city-bottom));
+  --hud-center:calc(var(--hud-left) + var(--hud-width) / 2);
+  --hud-right:calc(100vw - var(--hud-left) - var(--hud-width));
+  --hud-bottom:calc(100dvh - var(--hud-top) - var(--hud-room));
+  --hud-notice:calc(var(--hud-top) + 88px);
+  --hud-alert:#ffad95;
+  --hud-ink:var(--city-accent);
+}
+html.city-touch{--hud-height:32px;--hud-notice:calc(var(--hud-top) + 82px)}
+@media(orientation:portrait){:root{--hud-map:64px}}
+html:is([data-art=bc]:not([data-phase=night]),[data-art=cozy],[data-art=real]){
+  --hud-ink:#963b28;--hud-alert:#b32529
+}
+html[data-art=bc][data-phase=night]{--hud-alert:#ff9ebe}
+body:has(.city-street) :is(.sfb-launch,.szd-meet,#photo-btn,.szscript-fab,.szhud-map-hint,.szhud-legend){display:none!important}
+body.photo-mode :is(.szhud-minimap,.city-vitals,.city-task,.city-tools,.city-bar,.szhud-hints,.szhud-toast,.sz-drive-hint),
+.city-street :is(.szhud-minimap,.city-vitals,.szhud-hints)[hidden]{display:none!important}
+body:has(.city-street) .ride-card{background:var(--city-panel);border:var(--city-edge);box-shadow:var(--city-shadow);backdrop-filter:var(--city-blur)}
+body:has(.city-street) .ride-btn.cancel{background:var(--city-glass);border:var(--city-edge)}
+.city-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+body .city-street .life-ui{z-index:31}
+.city-street:has(.sz-order-card) .szhud-toast{display:none}
+body .city-street :is(.city-vitals,.city-task,.city-tools,.city-bar){
+  position:fixed;top:var(--hud-top);z-index:31;pointer-events:none;color:var(--city-text)
+}
+body .city-street .city-vitals{
+  display:flex;align-items:center;gap:6px;left:var(--hud-left);
+  max-width:calc(var(--hud-width) - var(--hud-map) - 48px)
+}
+.city-screen-slot{flex:none}
+.city-screen-slot:empty{display:none}
+body .city-street .city-vitals .sz-fullscreen{position:static}
+html.city-touch .city-street :is(.city-balance,.city-task-toggle,.city-square,.sz-fullscreen-toggle){position:relative}
+html.city-touch .city-street :is(.city-balance,.city-task-toggle,.city-square,.sz-fullscreen-toggle)::before{
+  content:"";position:absolute;inset:-3px;pointer-events:auto
+}
+body .city-street .city-vitals .sz-fullscreen-toggle{box-sizing:border-box;min-width:32px;min-height:32px;border-radius:999px}
+body .city-street .sz-fullscreen svg{width:16px;height:16px}
+body .city-street .sz-fullscreen .sz-fullscreen-note{box-sizing:border-box;--gap-above:88px}
+body .city-street .sz-fullscreen-note :is(small,li),
+body .city-street .sz-fullscreen-note li+li::before{color:var(--city-text)}
+body .city-street .city-task{left:var(--hud-left);top:calc(var(--hud-top) + var(--hud-height) + 6px)}
+body .city-street .city-tools{right:var(--hud-right)}
+
+/* 由街景和具体控件限定优先级，避免皮肤按钮、触屏面板的通用尺寸回写。 */
+html body .city-street .life-ui :is(.city-tools,.city-bar) button[data-tool],
+html body .city-street .life-ui .city-tools button:not([data-tool]),
+html body .city-street .city-vitals button.city-balance,
+html body .city-street .life-ui .city-task button.city-task-toggle{
+  color:var(--city-text);font-family:inherit;font-size:12px;font-weight:600;line-height:1.25;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:var(--hud-height);min-height:var(--hud-height);min-width:0;
+  padding:0 10px;box-sizing:border-box;cursor:pointer;white-space:nowrap;
+  border:0;border-radius:999px;pointer-events:auto;touch-action:manipulation
+}
+/* 给皮肤的逐项底色留出优先级。 */
+body .life-ui :is(.city-tools,.city-bar) button{background:none}
+html body .city-street :is(.city-vitals,.life-ui,button.szhud-minimap) button:focus-visible,
+html body .city-street button:is(.szhud-minimap,.szhud-hint):focus-visible{
+  outline:2px solid var(--hud-ink);outline-offset:2px
+}
+body .city-street :is(.city-balance,.city-task-toggle,.city-tools,.city-bar) svg{flex:none}
+.city-health{display:flex;align-items:center;gap:4px}
+.city-health svg{color:#ffafa6}
+.city-health[data-low=true]{color:var(--hud-alert)}
+.city-balance .hand-figure{overflow:hidden;text-overflow:ellipsis;min-width:0;border-left:1px solid #ffffff4a;padding-left:6px}
+.city-balance>svg,.city-task-toggle>svg:last-child{opacity:.86;transition:rotate .18s}
+.city-balance[aria-expanded=true]>svg,.city-task-toggle[aria-expanded=true]>svg:last-child{rotate:180deg}
+body .city-street .city-balance .hand-delta{
+  left:0;top:calc(100% + var(--hud-height) + 14px);font-size:12px;padding:5px 9px
+}
+body .city-street:has(.szhud-toast,.sz-guide-tip,.life-track,.szhud-status,.city-drawer,.sz-fullscreen-note) .hand-delta{visibility:hidden}
+html body .city-street .city-task button.city-task-toggle{
+  max-width:min(46vw,var(--hud-width) - var(--hud-map) - 48px)
+}
+.city-task-label{display:flex;align-items:center;gap:3px;min-width:0}
+.city-task-label>span:first-child,.szhud-hint>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.city-task-label>span:last-child{font:700 16px/1 system-ui;color:var(--hud-ink)}
+body .city-street .city-task-toggle>svg:first-child{color:var(--hud-ink)}
+
+/* 绝对定位的抽屉不改变触发器的尺寸，滚动时让出底部安全区。 */
+html body .city-street .city-vitals .szhud-status,
+html body .city-street .city-task .life-track,
+html body .city-street .city-tools .city-drawer{
+  position:absolute;top:calc(100% + 6px);left:0;margin:0;box-sizing:border-box;
+  width:min(316px,var(--hud-width));min-width:0;max-width:none;
+  max-height:calc(var(--hud-room) - var(--hud-height) * 2 - 12px);
+  overflow:auto;overscroll-behavior:contain;pointer-events:auto;scrollbar-width:thin;
+  transform-origin:top;animation:city-enter .16s ease-out both;touch-action:pan-y
+}
+@keyframes city-enter{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+html body .city-street .city-vitals .szhud-status{
+  width:min(216px,var(--hud-width));padding:12px 14px;border-radius:20px;
+  font:600 12px/1.45 system-ui;color:var(--city-text);max-height:calc(var(--hud-room) - 42px)
+}
+body .city-street .szhud-status :is(.szhud-level,.szhud-time){font-size:12px;color:var(--hud-ink);margin:5px 0 0}
+body .city-street .szhud-bar-row{display:flex;align-items:center;gap:6px;margin-top:6px}
+body .city-street .szhud-bar-label{font-size:12px;width:58px;flex:none}
+body .city-street .szhud-bar-track,.szhud-job-track{flex:1;height:6px;border-radius:6px;background:#93818a44;overflow:hidden}
+.szhud-bar-fill,.szhud-job-fill{height:100%;border-radius:6px;transition:width .25s linear}
+.szhud-bar-low,.sz-drive-hint[data-critical=true] svg{animation:szhud-blink 1s ease-in-out infinite}
+@keyframes szhud-blink{50%{opacity:.3}}
+html body .city-street .city-task .life-track{padding:4px 4px 8px;grid-template-columns:minmax(0,1fr)}
+html body .city-street .city-task .life-track:has(.life-intro){width:max-content;max-width:var(--hud-width)}
+body .city-street .life-ui :is(.life-route,.life-intro){
+  box-sizing:border-box;max-width:100%;border-radius:19px;padding:13px;pointer-events:auto;color:var(--city-text)
+}
+body .city-street .life-ui .life-route{background:var(--city-panel)!important}
+body .city-street .life-ui :is(.life-intro span,.life-route small,.life-route p,.life-route strong,.life-time){color:var(--hud-ink)}
+body .city-street .life-route .life-actions{gap:6px}
+body .city-street .life-route .life-actions button{min-height:44px;min-width:54px;font-size:12px;border-radius:999px!important}
+html[data-art=bc]:not([data-phase=night]) body .city-street .life-route button.life-primary{color:#441e19!important}
+
+/* 桌面保留快捷栏。窄屏、触屏与精简模式将相同入口放进菜单。 */
+html body .city-street .life-ui nav.city-bar{
+  display:flex;align-items:center;gap:6px;left:var(--hud-center);transform:translateX(-50%);
+  padding:0;border-radius:999px;pointer-events:auto
+}
+html body .city-street .life-ui .city-bar button{position:relative}
+@media(min-width:1021px){
+  body .city-street .city-vitals{max-width:min(232px,var(--hud-width) - 120px)}
+}
+html body .city-street .life-ui .city-bar button svg{width:16px;height:16px}
+html[data-art=bc]:not([data-phase=night]) body .city-street .life-ui .city-bar button:first-child{color:#441e19}
+html[data-art=bc] body .city-street .life-ui .city-bar button:first-child svg{color:inherit}
+body .life-ui .city-new{position:relative}
+.city-new::after{content:'';width:6px;height:6px;border-radius:50%;position:absolute;right:5px;top:6px;background:#ed6646;box-shadow:0 0 0 1px white}
+html body .city-street .life-ui .city-tools button.city-square{
+  width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border-radius:999px
+}
+html body .city-street .city-tools .city-drawer{
+  left:auto;right:0;width:min(340px,var(--hud-width));max-height:calc(var(--hud-room) - 42px);padding:12px
+}
+.city-drawer header{display:flex;justify-content:space-between;align-items:center;padding:0 4px 6px}
+body .city-drawer header strong{font-size:15px;color:var(--city-text)}
+html body .city-street .life-ui .city-tools .city-disclosure{height:44px;padding:0 5px;color:var(--hud-ink)}
+.city-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+html body .city-street .life-ui .city-tools .city-grid button{
+  flex-direction:column;gap:6px;height:60px;min-height:44px;padding:0;
+  background:var(--city-soft);box-shadow:inset 0 1px #fff2;border-radius:16px
+}
+body .city-street .life-ui .city-grid button svg{color:var(--hud-ink)}
+.city-grid.city-primary{display:none;border-bottom:var(--city-line);padding-bottom:10px;margin-bottom:10px}
+html.city-touch body .city-street .life-ui nav.city-bar,
+html body .city-street:has(.city-vitals[data-quiet=true]) .life-ui nav.city-bar{display:none}
+html.city-touch .city-grid.city-primary,.city-street:has(.city-vitals[data-quiet=true]) .city-grid.city-primary{display:grid}
+@media(max-width:1020px),(max-height:560px),(pointer:coarse){
+  html body .city-street .life-ui nav.city-bar{display:none}
+  .city-grid.city-primary{display:grid}
+}
+@media(orientation:landscape) and (max-height:545px){
+  html body .city-street .city-tools .city-drawer{width:min(570px,var(--hud-width));padding:8px 12px}
+  .city-grid{grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:5px}
+  html body .city-street .life-ui .city-tools .city-grid button{height:48px;gap:3px}
+  body .city-grid.city-primary{margin-bottom:6px;padding-bottom:6px}
+  .city-drawer header{padding:0}
+}
+@media(hover:hover){
+  body .city-street button:not(:disabled):is(.lens,.city-grid button,.city-bar button):hover{filter:brightness(.94)}
+}
+
+/* 小地图外径包括描边，canvas 与按钮等比例缩放。 */
+html body .city-street button.szhud-minimap.lens{
+  position:fixed;top:var(--hud-top);right:calc(var(--hud-right) + 42px);z-index:30;
+  width:var(--hud-map);height:var(--hud-map);padding:2px;box-sizing:border-box;
+  overflow:visible;cursor:pointer;border-radius:50%;pointer-events:auto;appearance:none;
+  touch-action:manipulation;isolation:isolate
+}
+html body .city-street button.szhud-minimap.lens canvas{
+  display:block;border-radius:50%;width:100%;height:100%;box-shadow:inset 0 0 0 1px #09192930;pointer-events:none
+}
+.city-north{
+  position:absolute;left:50%;top:0;transform:translate(-50%,-25%);background:#1a354b;
+  color:white;border:1px solid #ffffff80;border-radius:50%;font:700 10px/14px system-ui;width:14px
+}
+html[data-art=bc]:not([data-phase=night]) body .city-street .city-north{color:#46170b}
+html body .city-street .szhud-hints,html body .sz-drive-hint,html body .city-street .szhud-toast{
+  position:fixed;left:var(--hud-center);transform:translateX(-50%);z-index:22;
+  max-width:var(--hud-width);width:max-content;pointer-events:none;color:var(--city-text);
+  font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;text-align:center
+}
+html body .city-street .szhud-hints{
+  bottom:var(--hud-bottom);display:flex;flex-direction:column;align-items:center;gap:6px
+}
+html body .city-street .szhud-hint{
+  display:flex;align-items:center;gap:4px;max-width:100%;white-space:nowrap;overflow:hidden;
+  border-radius:999px;height:var(--hud-height);padding:0 10px;font:inherit;color:inherit;
+  pointer-events:none;cursor:default
+}
+html body .city-street button.szhud-hint{display:block;text-overflow:ellipsis;cursor:pointer;pointer-events:auto}
+html body .city-street .szhud-hint-red{color:var(--hud-alert)}
+html.city-touch body .city-street button.szhud-hint{display:none}
+html body .city-street .szhud-job{width:min(260px,var(--hud-width));border-radius:18px;padding:8px 12px}
+.szhud-job-row{display:flex;justify-content:space-between;gap:6px;margin-bottom:6px}
+.szhud-job-fill{background:linear-gradient(90deg,#4f9dff,#52c67a)}
+html body .city-street .szhud-toast{
+  top:var(--hud-notice);max-width:min(460px,var(--hud-width));padding:7px 12px;
+  line-height:1.45;text-wrap:balance;overflow-wrap:anywhere;border-radius:18px;
+  animation:hud-appear .18s ease-out
+}
+@keyframes hud-appear{from{opacity:0}to{opacity:1}}
+html body .city-street .sz-guide .sz-guide-tip{
+  background:var(--city-glass);border:var(--city-edge);box-shadow:var(--city-shadow);
+  color:var(--city-text);font-size:12px;font-weight:600
+}
+/* 叫车到达引导自带方向与距离，优先于同一条到车通知。 */
+.city-street:has(.sz-guide:not([hidden]) .sz-guide-tip[data-id="arrival"]) .szhud-toast[data-arrival=true],
+.city-street:has(.szhud-toast[data-arrival=false]) .sz-guide .sz-guide-tip,
+.city-street:has(.city-drawer,.life-track,.szhud-status,.sz-fullscreen-note,.hand-receipt) :is(.szhud-toast,.sz-guide-tip),
+.city-street:has(.city-drawer,.life-track,.szhud-status) .sz-fullscreen-note{display:none}
+body:has(.mod-status) .city-street .szhud-toast{top:calc(var(--hud-top) + 130px)}
+
+/* 数字始终同排。警告和键盘说明分别占用完整的一行。 */
+html body .sz-drive-hint{
+  bottom:var(--hud-bottom)!important;padding:0 10px!important;font-size:12px!important;
+  border-radius:999px;white-space:nowrap;line-height:1.45;box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:var(--hud-height)
+}
+html body .sz-drive-hint:has(.sz-drive-warning:not(:empty),.sz-drive-keys){border-radius:18px;padding-block:5px!important}
+.sz-drive-gauge{display:flex;align-items:center;gap:6px}
+.sz-drive-gauge svg{color:var(--hud-ink)}
+.sz-drive-warning:empty{display:none}
+.sz-drive-warning,.sz-drive-hint[data-critical=true] :is(.sz-drive-gauge,svg){color:var(--hud-alert)}
+.sz-drive-keys{color:var(--city-text)}
+body:has(.sz-drive-hint) .city-street .szhud-hints{bottom:calc(var(--hud-bottom) + 96px)}
+html.city-touch body:has(.sz-drive-hint) .city-street .szhud-hints{bottom:calc(var(--hud-bottom) + 66px)}
+@media(orientation:portrait){
+  /* 兼顾 130% 踏板和左手镜像。车况与倒计时共用一列。 */
+  html.city-touch{--hud-road-gap:min(clamp(300px,36dvh,320px),max(0px,var(--hud-room) - 198px))}
+  html.city-touch body .sz-drive-hint{
+    bottom:calc(var(--hud-bottom) + var(--hud-road-gap))!important;
+    left:calc(var(--hud-center) - 34px)
+  }
+  html.city-touch body .city-street .szhud-hints:has(.szhud-hint){
+    left:calc(var(--hud-center) - 34px);max-width:calc(var(--hud-width) - 98px)
+  }
+  html.city-touch body:has(.sz-drive-hint) .city-street .szhud-hints:has(.szhud-hint){
+    bottom:calc(var(--hud-bottom) + var(--hud-road-gap) + 62px)
+  }
+  html.city-touch body:not(:has(.sz-drive-hint)) .city-street .szhud-hints:has(.szhud-hint){
+    bottom:calc(var(--hud-bottom) + 38dvh)
+  }
+  html.city-touch body:has(.sz-touch[data-mirror=true]) :is(.sz-drive-hint,.city-street .szhud-hints:has(.szhud-hint)){
+    left:calc(var(--hud-center) + 34px)
+  }
+}
+@media(orientation:portrait) and (min-height:620px){
+  /* 小屏上右侧地图下方还有执法徽标，通知移到整行空出的高度。 */
+  html:root{--hud-notice:calc(var(--hud-top) + clamp(84px,21vmin,118px) + 44px)}
+  html body .city-street .sz-guide .sz-guide-tip{top:var(--hud-notice)}
+  body .city-street .sz-fullscreen .sz-fullscreen-note{--gap-above:calc(clamp(84px,21vmin,118px) + 44px)}
+}
+@media(orientation:landscape){
+  html.city-touch body .city-street .szhud-toast{max-width:min(440px,var(--hud-width) - 180px)}
+  html.city-touch body .city-street .szhud-hints:has(.szhud-hint){max-width:min(36vw,300px)}
+}
+@media(max-width:600px) and (orientation:landscape){
+  html.city-touch body .sz-drive-hint{left:calc(var(--hud-center) - 24px)}
+  html.city-touch body:has(.sz-touch[data-mirror=true]) .sz-drive-hint{left:calc(var(--hud-center) + 24px)}
+}
+@media(max-width:440px){
+  body .city-street:has(.szhud-status,.life-track) button.szhud-minimap.lens{visibility:hidden}
+}
+@media(max-height:560px),(max-width:600px){
+  html.city-touch body:has(.city-drawer,.life-track,.szhud-status) :is(.sz-drive-hint,.szhud-hints){visibility:hidden}
+  html.city-touch body:has(.city-drawer) .sz-touch{visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+  body .city-street :is(.szhud-toast,.city-drawer,.szhud-status,.life-track,.szhud-bar-low,.hand-delta),
+  body .sz-drive-hint[data-critical=true] svg{animation:none!important}
+}
+
+/* Keep disabled jobs distinct from payable work, and switch both removal colours in one frame. */
+body .life-panel .life-job button.life-primary:disabled{
+  background:#263d50!important;color:#c7d7e6!important;border:1px dashed #9ab3c677!important;
+  opacity:1;box-shadow:none;cursor:default
+}
+body .mod-lab footer button.mod-remove{transition-property:box-shadow,scale}
+html body .sz-touch{--edge:clamp(18px,4.4vmin,35px);--pane:var(--city-glass)}
+body .sz-touch :is(.sz-touch-stick,.sz-touch-actions button){
+  background:linear-gradient(140deg,#ffffff29,#ffffff03 50%,#ffffff15),#081b3085;
+  border:var(--city-edge);box-shadow:var(--city-shadow);
+  -webkit-backdrop-filter:blur(6px) saturate(130%);backdrop-filter:blur(6px) saturate(130%)
+}
+body .sz-touch .sz-touch-stick{background:radial-gradient(circle,#1b334c45 43%,#182c4470 45%,#162d4780);border-color:#ffffff8a}
+body .sz-touch .sz-touch-stick i{background:linear-gradient(148deg,#fff,#effaff9e);border:1px solid white;box-shadow:0 3px 10px #0d233833,inset 1px 1px white}
+body .sz-touch .sz-touch-actions [data-accent]{color:#d0fff1;border-color:#aaffebce;background:linear-gradient(140deg,#fff3,#caffef11),#083d40b0}
+body .sz-touch .sz-touch-actions [data-ptr]{background:#c3fff2;color:#0b373e}
+html.city-touch .sz-touch-actions button{font-size:clamp(12px,2.6vmin,13px)}
+body .city-street .debug-frame-stats{
+  inset:calc(var(--hud-notice) + 66px) auto auto var(--hud-left)!important;z-index:17!important;
+  border-radius:14px!important;box-shadow:var(--city-shadow);border:var(--city-edge);background:#081a2ecc!important;pointer-events:none
+}
+html.city-touch body .city-street .debug-frame-stats{font-size:9px!important}
+body .city-street:has(.city-drawer,.szhud-status,.life-track) .debug-frame-stats{display:none}
+body:has(.city-street) .ds-monitor{background:var(--city-glass);border:var(--city-edge);border-radius:18px;box-shadow:var(--city-shadow);backdrop-filter:var(--city-blur)}
+
+/* 旧大地图基础规则，具体布局仍由 cityMap.css 提供。 */
+.szhud-overlay{position:fixed;inset:0;z-index:40;background:rgba(4,7,12,.72);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+.szhud-bigmap{position:relative;width:min(90vw,1100px);height:min(80vh,760px)}
+.szhud-bigmap canvas{border-radius:14px;box-shadow:0 8px 40px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.16);display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.szhud-bigmap canvas.szhud-dragging{cursor:grabbing}
+.szhud-bigmap-tip{position:absolute;bottom:-30px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,255,255,.55)}
+.szhud-map-btns{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.szhud-map-btn{width:34px;height:34px;border:none;border-radius:8px;background:rgba(255,255,255,.92);color:#333;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);line-height:1;display:flex;align-items:center;justify-content:center}
+.szhud-map-btn:hover{background:#fff}
+.szhud-map-legend{position:absolute;left:10px;bottom:10px;z-index:2;background:rgba(255,255,255,.88);border-radius:8px;padding:7px 10px;font-size:11px;color:#444;display:flex;flex-wrap:wrap;gap:4px 12px;max-width:60%;box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:none}
+.szhud-map-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.szhud-map-north{position:absolute;top:10px;left:10px;z-index:2;background:rgba(255,255,255,.88);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#c04030;box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:none}
+
+/* The art director zooms .city-street. VisualViewport sizes, unlike fixed
+   percentages, are already in browser pixels. Convert exactly once. */
+html[data-art] body .city-street{
+  --hud-width:calc(var(--sz-vw,100vw) / var(--ui-scale,1) - var(--city-left) - var(--city-right));
+  --hud-room:calc(var(--sz-vh,100dvh) / var(--ui-scale,1) - var(--city-top) - var(--city-bottom));
+  --hud-center:calc(var(--hud-left) + var(--hud-width) / 2);
+}
+html[data-art=bc] body .city-street{
+  --city-edge:1px solid #fff9;
+  --city-shadow:0 2px 8px #36231e24,0 6px 20px #34232714;
+}
+html[data-art=bc][data-phase=night] body .city-street{
+  --city-edge:1px solid #b3adff55;
+  --city-shadow:0 3px 14px #08071c40
+}
+/* The foreground never swaps from dark to light mid-fade. Only the tint
+   of the glass and the accent changes. Keep text, icon and border stable. */
+html[data-art=bc] body .city-street .life-ui nav.city-bar{
+  --rail-accent:#ffab91;
+  --rail-surface:rgba(43,35,51,.90);
+  --city-glass:var(--rail-surface);--city-edge:1px solid #ffffff52;--city-shadow:0 3px 14px #0b14252e;
+  box-sizing:border-box;gap:3px;padding:3px;
+  backdrop-filter:blur(16px) saturate(125%);-webkit-backdrop-filter:blur(16px) saturate(125%);
+  transition:background-color .7s ease;
+}
+html[data-art=bc][data-phase=night] body .city-street .life-ui nav.city-bar{
+  --rail-accent:#53edfa;--rail-surface:rgba(23,19,51,.91)
+}
+html[data-art=bc] body .city-street .life-ui nav.city-bar button[data-tool]{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:34px;min-height:34px;padding:0 12px;gap:7px;
+  background:#ffffff0c;color:#fffaf6;text-shadow:none;box-shadow:none;
+  font-weight:650;line-height:1;transition:background-color .55s ease;
+}
+html[data-art=bc] body .city-street .life-ui nav.city-bar button[data-tool] span{
+  display:flex;align-items:center;height:100%;line-height:1.25
+}
+html[data-art=bc] body .city-street .life-ui nav.city-bar button[data-tool] svg{
+  color:var(--rail-accent);transition:color .55s ease
+}
+html[data-art=bc] body .city-street .life-ui nav.city-bar button[data-tool]:first-child{
+  background:var(--rail-accent);color:#161834
+}
+html[data-art=bc] body .city-street .life-ui nav.city-bar button[data-tool]:first-child svg{color:inherit}
+html[data-art=bc] body .city-street .life-ui nav.city-bar button[data-tool]:not(:first-child):hover{background:#ffffff24}
+@media(prefers-reduced-motion:reduce){
+  html[data-art=bc] body .city-street .life-ui nav.city-bar,
+  html[data-art=bc] body .city-street .life-ui nav.city-bar :is(button[data-tool],svg){transition:none}
+}
+html body .sz-drive-hint[data-parked=true]{padding:6px 14px!important;border-radius:20px;white-space:normal}
+/* Field hints share the same glass fill as their parent task capsule.
+   Keep the arrow and the action readable across every story and art skin. */
+html body .city-street .life-ui .city-task :is([data-hud-control] button.lens,button.lens[data-hud-control]){
+  color:var(--city-text);transition:box-shadow .15s ease;
+}
+html body .city-street .life-ui .city-task [data-hud-control] button.lens :is(b,[aria-hidden=true]){
+  color:var(--hud-ink)
+}
+html body .city-street .life-ui .city-task [data-hud-control] button.lens[data-ready=true]{
+  --city-glass:#95f5d9;--city-text:#10384a;color:var(--city-text);
+}
+.sz-park-exit{
+  pointer-events:auto;touch-action:manipulation;min-width:85px;min-height:44px;
+  font:700 14px/1.3 system-ui;cursor:pointer;background:var(--city-accent);color:#131731;
+  border:0;border-radius:24px;margin:4px;padding:6px 18px
+}

@@ -1,0 +1,47 @@
+.hand-phone .rescue {
+  display:grid;
+  gap:10px;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+.hand-phone .rescue p {margin:0}
+.rescue-card {
+  display:grid;
+  gap:4px;
+  background:linear-gradient(125deg,#136f69,#164659);
+  border:1px solid #a4f8e54a;
+  border-radius:18px;
+  padding:13px 14px;
+}
+.rescue-card strong {font-size:18px;line-height:1.35}
+.rescue-card span,.rescue-option span {font-size:12px}
+.rescue-check {display:grid;gap:6px;font-size:13px}
+.rescue-check b {font-size:16px}
+.rescue-check span,.rescue-option span {color:var(--muted)}
+.hand-phone .rescue button {
+  min-height:46px;
+  padding:10px 12px;
+  border-radius:14px;
+  width:100%;
+}
+.hand-phone .rescue .rescue-option {
+  display:grid;
+  text-align:left;
+  grid-template-columns:1fr auto;
+  gap:5px;
+  background:#ffffff0e;
+  border:1px solid var(--line);
+}
+.rescue-option span {grid-column:1/-1}
+.rescue-option b:last-of-type {color:var(--aqua)}
+.hand-phone .rescue .rescue-pay {
+  background:var(--aqua);
+  color:#113b3c;
+  font-weight:700;
+}
+.hand-phone .rescue .rescue-back {color:var(--aqua);background:#102535}
+.hand-phone .rescue button:disabled {opacity:.55}
+@media (max-height:450px) {
+  .hand-phone .rescue {gap:6px}
+  .rescue-card {padding:9px 12px;gap:2px}
+}

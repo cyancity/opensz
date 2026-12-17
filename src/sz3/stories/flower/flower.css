@@ -1,0 +1,138 @@
+.florist {
+  --fl-pink:#ffc0b7;--fl-mint:var(--city-accent,#90f1da);--fl-line:1px solid #dbf0ff35;
+  --fl-muted:#cfdee7;--fl-tone:linear-gradient(164deg,#193549df 8%,#13243bee 80%);
+  --fl-glow:radial-gradient(ellipse at 9% 6%,#f39e9f1a,transparent 52%);
+  width:min(740px,100%);max-width:100%;min-width:0;max-height:calc(var(--hud-room,100dvh) - 28px);
+  margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:15px;padding:21px;
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b8f8e966 transparent;
+  box-sizing:border-box;pointer-events:auto;user-select:none;container-type:inline-size;text-align:left;
+  background:var(--fl-glow),var(--fl-tone),var(--city-glass,#102638db);border:var(--city-edge,1px solid #def5ff47);
+  backdrop-filter:var(--city-blur,blur(18px) saturate(150%));-webkit-backdrop-filter:var(--city-blur,blur(18px) saturate(150%));
+  box-shadow:var(--city-shadow,0 18px 52px #09142740);border-radius:27px;
+  color:#f9fcff;font:500 14px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+}
+.florist * {box-sizing:border-box;min-width:0}
+.florist :is(.fl-header,.fl-fold,.fl-peer,.fl-pick,.fl-remove,.fl-foot,figcaption) {display:flex;align-items:center;gap:7px}
+.florist .fl-header>div {margin-right:auto}
+.florist .fl-header h2 {font-size:clamp(18px,3vw,23px);font-weight:750;letter-spacing:.025em;line-height:1.3;color:inherit;margin:3px 0 0}
+.florist .fl-header span,.florist .fl-details .fl-quote small {font-size:12px;letter-spacing:.06em;color:var(--fl-pink);font-weight:630}
+.florist .fl-steps {display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.florist .fl-steps span {font-size:11px;padding-top:4px;border-top:3px solid #eaffff2b;color:var(--fl-muted)}
+.florist .fl-steps span[data-lit=true] {border-color:var(--fl-mint)}
+.florist .fl-steps span[aria-current=step] {color:var(--fl-mint);font-weight:740}
+.florist .fl-content {display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:17px}
+.florist .fl-preview {
+  width:100%;margin:0;align-self:start;overflow:hidden;position:sticky;top:0;
+  border-radius:18px;border:1px solid #fff0df4f;background:#142d40;box-shadow:0 8px 19px #060c2230;
+}
+.florist .flower-sketch svg {display:block;width:100%;height:auto;aspect-ratio:360/246;overflow:hidden;pointer-events:none}
+.florist figcaption {padding:10px 12px;font-size:12px;color:var(--fl-muted);line-height:1.4;justify-content:space-between;flex-wrap:wrap}
+.florist figcaption strong {font-weight:680;color:#fff8e8}
+.florist figcaption .fl-cells {display:flex;gap:7px}
+.florist .fl-cells span {white-space:nowrap;color:var(--fl-pink)}
+.florist .fl-cells span[data-fit=true] {color:var(--fl-mint)}
+.florist .fl-details {display:grid;align-content:start;gap:10px;font-size:13px}
+.florist .fl-details p,.florist small,.florist .fl-peer {margin:0;color:var(--fl-muted);line-height:1.55;font-weight:500;white-space:normal}
+.florist small,.florist .fl-peer {font-size:12px}
+.florist .fl-details p {font-size:13px}
+.florist .fl-details .fl-quote {font-size:14px;color:#fff;font-weight:590}
+.florist .fl-details .fl-quote small {display:block;margin-bottom:3px}
+.florist .fl-last {font-size:16px;line-height:1.45;color:var(--fl-pink);font-weight:680}
+.florist .fl-route {padding-left:9px;border-left:2px solid var(--fl-mint)}
+.florist .fl-route strong,.florist .fl-details .fl-resume {color:var(--fl-mint);font-weight:610}
+.florist .fl-route p {font-size:12px;margin:3px 0}
+.florist .fl-foot {justify-content:space-between;border-top:var(--fl-line);padding-top:9px}
+.florist .fl-status {color:#ffd3b8;font-size:13px;line-height:1.45}
+.florist .fl-status[data-ok=true] {color:var(--fl-mint)}
+.florist .fl-pick>span {flex:none;width:3.3em;color:var(--fl-muted);font-size:12px}
+.florist .fl-pick i {height:12px;width:12px;border-radius:4px;background:#ffc493;box-shadow:inset 0 0 0 1px #ffffff44}
+.florist .fl-pick [data-fl-value="1"] i {background:#90d8c0}
+html body .florist button,html body .life-ui .flower-hint button {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;flex:none;
+  min-width:44px;min-height:44px;height:auto;line-height:1.4;font-family:inherit;font-size:13px;font-weight:650;
+  padding:7px 11px;border-radius:14px;border:var(--fl-line,1px solid #c3e7ff33);color:#f7faff;
+  background:#f6ffff0b;box-shadow:inset 0 1px 0 #ffffff09;pointer-events:auto;touch-action:manipulation;
+  cursor:pointer;letter-spacing:0;white-space:normal;
+}
+html body .florist button:disabled {opacity:.5;cursor:default}
+html body .florist button.fl-primary {
+  font-weight:720;color:#092e32;border-color:#efffffa0;
+  background:linear-gradient(120deg,#c7fcee,var(--fl-mint));box-shadow:0 3px 9px #0b223a38;
+}
+html body .florist button:focus-visible,html body .life-ui .flower-hint button:focus-visible {
+  outline:2px solid var(--fl-pink,#ffc0b7);outline-offset:2px;
+}
+html body .florist .fl-header button {padding:5px 11px;border-radius:28px}
+html body .florist .fl-header button[data-fl-action=exit] {width:44px;font-size:22px;padding:5px;font-weight:460}
+html body .florist :is(.fl-pick,.fl-fold) button {flex:1 1 0;padding:6px 3px}
+html body .florist button[aria-pressed=true] {color:var(--fl-mint);background:#84ecd91b;border-color:#84ecd9a3}
+html body .florist button[data-fl-action=fold]:disabled {opacity:1;background:#ffcead0d;color:#ffd8c6}
+html body .florist :is(.fl-foot,.fl-peer,.fl-remove) button {background:none;box-shadow:none;color:var(--fl-mint)}
+html body .florist :is(.fl-remove button,button[data-fl-action=back]) {font-size:12px;background:transparent;padding:3px;border:0;color:var(--fl-muted);box-shadow:none}
+.flower-hint {
+  position:absolute;top:calc(100% + 7px);left:0;display:flex;align-items:center;gap:4px;width:max-content;
+  max-width:min(330px,calc(var(--hud-width,100vw) - var(--hud-map,72px) - 30px));pointer-events:none;
+}
+html body .life-ui .flower-hint button {border-radius:30px;background:#102b40ed;padding:0 8px;flex:none;font-size:16px;min-height:44px}
+html body .life-ui .flower-hint button:first-child {font-size:12px;flex:1;min-width:52px}
+.flower-hint button span:nth-child(2) {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flower-hint button b,.flower-hint button span:first-child {color:#ffc3b6;font-size:16px}
+@container (max-width:565px) {
+  .florist .fl-content {grid-template-columns:minmax(0,1fr);gap:12px}
+  .florist .fl-preview {position:static;max-width:342px;justify-self:center}
+  .florist .fl-details {gap:8px}
+}
+@container (max-width:295px) {
+  .florist .fl-pick>span {width:3em}
+  .florist .fl-pick i {display:none}
+  .florist figcaption {gap:3px;padding:7px 9px}
+  .florist :is(.fl-header,.fl-pick,.fl-fold) {gap:4px}
+  html body .florist .fl-header button {padding:3px}
+  html body .florist :is(.fl-pick,.fl-fold) button {font-size:12px;padding:5px 1px}
+}
+@media(max-width:610px),(max-height:595px) {
+  .florist {padding:13px;gap:10px;border-radius:21px;max-height:min(var(--book-h,100dvh),calc(var(--hud-room,100dvh) - 12px))}
+  .florist .fl-header h2 {font-size:18px}
+  .florist .fl-header span {font-size:11px}
+  .florist .fl-details {gap:7px}
+  .florist .fl-steps span {font-size:10px;padding-top:2px}
+  .florist .fl-details .fl-quote {font-size:13px}
+  html body .florist button {padding:5px 8px;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:595px) {
+  .florist .fl-preview {max-width:min(338px,calc((var(--hud-room,100dvh) - 90px) * 1.36));justify-self:center}
+  .florist .fl-content {gap:12px}
+  .florist figcaption {gap:3px;padding:7px 9px}
+}
+@media(hover:hover) {
+  html body .florist button:not(:disabled):hover,html body .life-ui .flower-hint button:hover {
+    border-color:#ffdfcd;filter:brightness(1.09)
+  }
+}
+
+.florist .flower-rack {transform-origin:180px 145px}
+@media(prefers-reduced-motion:no-preference) {
+  .florist :is(.flower-flap,.flower-bunch,.flower-loop,.flower-phone,.flower-slot,.flower-rack) {
+    transition:transform .42s cubic-bezier(.25,.75,.25,1.13);
+  }
+  .florist .flower-guest {transition:transform .55s cubic-bezier(.2,.6,.1,1)}
+  .florist [data-fl-play=true] .flower-maker {animation:fl-release 1.15s ease-in-out both}
+  .florist [data-fl-play=true] :is(.flower-taken,.flower-guest) {animation:fl-transfer 1.15s ease-in-out both}
+  .florist [data-fl-play=true] .flower-set-down {animation:fl-shelf .85s cubic-bezier(.32,.68,.24,1) both}
+}
+@keyframes fl-release {
+  0%,16% {transform:translate(0,0)}
+  38% {transform:translate(15px,3px)}
+  100% {transform:translate(230px,41px)}
+}
+@keyframes fl-transfer {
+  0%,30% {transform:translate(0,0)}
+  70% {transform:translate(-24px,-6px)}
+  100% {transform:translate(-26px,0)}
+}
+@keyframes fl-shelf {
+  0% {transform:translateY(-15px)}
+  75% {transform:translateY(0)}
+  85% {transform:translateY(-2px)}
+  100% {transform:translateY(0)}
+}

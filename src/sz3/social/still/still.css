@@ -1,0 +1,87 @@
+/* Only a mounted restore button can collapse its own scene. Keep all
+   unknown controls, warnings, countdowns, help, exit and dialogs visible. */
+.city-street:has([data-sz-still="street"]) :is(
+  .city-bar,.city-task,.szhud-minimap,.debug-frame-stats,
+  .sz-order:not(:has(.sz-order-lock)) .sz-order-badge,.szhud-toast[data-task-accepted="true"],
+  .city-balance:not(:has(.city-health[data-low="true"])),
+  .szhud-hints>button.szhud-hint,.sz-guide-marker,
+  .sz-touch[data-mode="walk"] .sz-touch-actions button:enabled:not([data-ptr]):is(
+    [data-slot="left"],[data-slot="right"],[data-slot="view"],[data-slot="gesture"],
+    [data-slot="run"],[data-slot="car"],[data-slot="talk"]
+  )
+),
+.city-street:has([data-sz-still="street"]) ~ .sz-quick-bar .sz-quick-tips {
+  display:none!important;
+}
+/* The joystick still owns its original area, even in fixed mode. */
+.city-street:has([data-sz-still="street"]) .sz-touch[data-mode="walk"] .sz-touch-stick:not([data-ptr]) {
+  opacity:.065;
+}
+
+.rg[data-view="walk"]:has([data-sz-still="roof"]) > header :is(nav,.rg-logo) {
+  visibility:hidden;
+}
+.rg[data-view="walk"]:has([data-sz-still="roof"]) > .rg-shade,
+.rg[data-view="walk"] .rg-coffee:has([data-sz-still="roof"]) > :is(small,p,.rg-local,.rg-memory),
+.rg[data-view="walk"] .rg-cafe:has([data-sz-still-seat]) .rg-dpad {
+  display:none;
+}
+.rg[data-view="walk"] .rg-cafe:has([data-sz-still="roof"]:not([data-sz-still-seat])) .rg-dpad {
+  opacity:.35;
+}
+
+.rg .rg-coffee h2 button.sz-still-button {
+  padding:0;
+  min-height:36px;
+  max-width:100%;
+  color:inherit;
+  text-shadow:inherit;
+  font:inherit;
+  white-space:normal;
+  text-align:left;
+}
+.rg .rg-coffee h2 button.sz-still-button svg {
+  flex:none;
+  color:var(--mint);
+}
+.city-street .life-ui button.sz-still-button[data-sz-still],
+.rg .rg-coffee button.sz-still-button[data-sz-still] {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:0 10px;
+  min-height:36px;
+  box-sizing:border-box;
+  border:1px solid #ffffff53;
+  border-radius:999px;
+  background:#102638d9;
+  color:#f5fbff;
+  font:600 12px/1.25 system-ui,sans-serif;
+  white-space:nowrap;
+  box-shadow:0 2px 8px #00162629;
+  pointer-events:auto;
+  touch-action:manipulation;
+  cursor:pointer;
+}
+.city-street .life-ui button.sz-still-button[data-sz-still] {
+  position:fixed;
+  z-index:32;
+  top:var(--hud-top);
+  right:calc(var(--hud-right) + 48px);
+}
+.city-street .life-ui button.sz-still-button[data-sz-still] svg,
+.rg .rg-coffee button.sz-still-button[data-sz-still] svg { color:#96f2dd }
+.rg .rg-coffee button.sz-still-button:focus-visible,
+.city-street .life-ui button.sz-still-button:focus-visible { outline:2px solid #96f2dd;outline-offset:2px }
+@media (pointer:coarse) {
+  .rg .rg-coffee button.sz-still-button[data-sz-still],
+  .rg .rg-coffee h2 button.sz-still-button { min-height:44px }
+}
+@media (max-width:370px) {
+  .rg .rg-coffee h2 button.sz-still-button { font-size:13px;gap:4px }
+}
+html.city-touch .city-street .life-ui button.sz-still-button[data-sz-still] {
+  min-height:44px;
+  right:calc(var(--hud-right) + 52px);
+}

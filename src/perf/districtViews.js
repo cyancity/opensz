@@ -1,0 +1,25 @@
+// Street coordinates in 5 m units. At yaw 0 the lens points north (−Z).
+// Heights include the raised road, pavement or platform above the scene origin.
+export const districtViews = {
+  exchange: {name:'深交所 · 东望南方博时基金大厦',pos:[-133.4,.454,-195.0],yaw:-1.1121,pitch:.3267,fov:87},
+  stationWest: {name:'投资大厦 · 沿深南大道东望',pos:[-133.4004,.455,-195.0148],yaw:-1.39,pitch:.03,fov:66},
+  stationEast: {name:'福田站 · 西望站台',pos:[-94.95,.454,-195.68],yaw:1.33,pitch:.035,fov:62},
+  yitian: {name:'益田路口 · 东行',pos:[-88,.37,-197.71],yaw:-1.578,pitch:.047,fov:62},
+  central: {name:'市民广场 · 西行',pos:[44.8,.367,-207.34],yaw:1.25,pitch:.101,fov:64},
+  hotel: {name:'中心四路口 · 四季酒店',pos:[-47.8,.40,-37.45],yaw:-.608,pitch:.43,fov:73},
+  eastHotel: {name:'四季酒店 · 东南立面',pos:[-14.6,1,-43.8],yaw:1.145,pitch:.317,fov:61},
+  hotelSign: {name:'四季酒店 · 石牌',pos:[-37.34,.396,-44.68],yaw:0,pitch:.022,fov:59},
+  hotelDoor: {name:'四季酒店 · 落客区',pos:[-43.2,.396,-46.4],yaw:-.983,pitch:.207,fov:66},
+  court: {name:'福华三路 · 皇庭广场南面',pos:[-1.23,.404,-37.35],yaw:.006,pitch:.14,fov:62},
+  east: {name:'皇庭广场 · 向西看四季酒店',pos:[7.4,.398,-44.24],yaw:1.358,pitch:.127,fov:59},
+  lower: {name:'皇庭广场 · 西侧下沉庭院',pos:[-21.6,.404,-66.93],yaw:-2.875,pitch:-.115,fov:69},
+  westBridge: {name:'皇庭广场 · 西桥',pos:[-23.78,.396,-66.9],yaw:-1.558,pitch:.078,fov:68},
+  eastBridge: {name:'皇庭广场 · 东桥',pos:[19.8,.396,-72.02],yaw:2.295,pitch:.068,fov:68},
+  expo: {name:'福华三路 · 会展中心北广场',pos:[-.54,.398,-37.1],yaw:-3.131,pitch:.152,fov:58},
+  steps: {name:'会展中心 · 北入口石阶',pos:[-.39,.398,-24],yaw:-3.1314,pitch:.232,fov:60},
+  terrace: {name:'会展中心 · 二层平台北望',pos:[-.28,1.898,-12.4],yaw:.0102,pitch:-.05,fov:66},
+  southDoor: {name:'皇庭广场 · 南门',pos:[-1,.396,-44.9],yaw:.043,pitch:.142,fov:67},
+  northCourt: {name:'会展中心 · 北广场俯视',pos:[-.68,14.2,-50.6],yaw:-3.13,pitch:-.378,fov:47},
+  roofCourt: {name:'皇庭广场 · 南向高位',pos:[-1,22,-22.4],yaw:.005,pitch:-.48,fov:57},
+  ridge: {name:'会展中心 · 北侧高位俯瞰',pos:[-.7,58,-68],yaw:-3.131,pitch:-.641,fov:53},
+}

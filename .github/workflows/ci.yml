@@ -1,0 +1,120 @@
+name: Verify city
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft, edited]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 19 * * 0'
+
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+env:
+  CITY_CHANNEL: chrome
+  RAYON_NUM_THREADS: '2'
+  UV_THREADPOOL_SIZE: '2'
+
+jobs:
+  verify:
+    name: Build, review and play
+    runs-on: ubuntu-24.04
+    timeout-minutes: 38
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies without lifecycle hooks
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Test city, tools, assets and community flows
+        run: npm run test:all
+      - name: Review module boundaries and changes in complexity
+        shell: bash
+        run: |
+          set -eo pipefail
+          node tools/review/structure.mjs --self-test
+          baseline=tools/review/structure-baseline.json
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            git show 'HEAD^1:tools/review/structure-baseline.json' > "$RUNNER_TEMP/base.json"
+            baseline="$RUNNER_TEMP/base.json"
+          fi
+          node tools/review/structure.mjs --baseline "$baseline" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Production build
+        run: npm run build
+      - name: Confirm packaged assets, attribution and entry points
+        run: npm run audit:release
+      - name: Install Chinese fonts for street and HUD captures
+        run: |
+          google-chrome --version
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y fonts-noto-cjk
+      - name: Drive and repair on both phone orientations
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p inbox/verification
+          npm run --silent test:mobile | tee inbox/verification/mobile-p0.json
+      - name: Verify the production game through its controls
+        run: |
+          npm run verify -- all desktop
+          npm run verify -- all portrait
+          npm run verify -- all landscape
+          npm run verify -- all tablet
+      - name: Test shop, wallet, phone, camera and touch input
+        env:
+          SHOP_PROOF: inbox/verification/shops
+        run: |
+          npm run test:shops -- desktop
+          npm run test:shops -- portrait
+          npm run test:shops -- landscape
+          npm run test:shops -- tablet
+      - name: Weekly city player and streaming checks
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          CITY_ROUNDS: '8'
+          CITY_PAUSE_MS: '500'
+        run: npm run test:bot
+      - name: Verification evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: city-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            inbox/verification/
+            inbox/city-bot-shots/
+            inbox/city-bot.jsonl
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Save exactly the verified build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+  publish:
+    name: Publish verified main
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'cyancity/opensz'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    concurrency:
+      group: opensz-pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy GitHub Pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: release

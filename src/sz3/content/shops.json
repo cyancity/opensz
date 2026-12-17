@@ -1,0 +1,789 @@
+[
+  {
+    "id": "maidanglao",
+    "name": "麦当劳",
+    "kind": "fast_food",
+    "hours": "06:00-24:00",
+    "greeting": "早晨！返工前食个猪柳蛋堡，饮杯咖啡醒下神先啦。",
+    "items": [
+      { "name": "猪柳蛋麦满分", "price": 19, "satiety": 26, "stamina": 10, "mood": 8 },
+      { "name": "板烧鸡腿堡", "price": 28, "satiety": 38, "stamina": 6, "mood": 10 },
+      { "name": "大薯条", "price": 14, "satiety": 16, "stamina": 2, "mood": 10 },
+      { "name": "麦辣鸡翅两块", "price": 15, "satiety": 14, "stamina": 2, "mood": 9 },
+      { "name": "冰可乐中杯", "price": 10, "satiety": 2, "stamina": 4, "mood": 10 }
+    ]
+  },
+  {
+    "id": "kfc",
+    "name": "肯德基",
+    "kind": "fast_food",
+    "hours": "06:00-24:00",
+    "greeting": "老友，今日疯狂星期四，不如整份热辣香骨鸡犒劳下自己？",
+    "items": [
+      { "name": "香辣鸡腿堡", "price": 25, "satiety": 36, "stamina": 6, "mood": 10 },
+      { "name": "吮指原味鸡一块", "price": 13, "satiety": 20, "stamina": 4, "mood": 9 },
+      { "name": "葡式蛋挞两只", "price": 12, "satiety": 14, "stamina": 2, "mood": 11 },
+      { "name": "皮蛋瘦肉粥", "price": 12, "satiety": 22, "stamina": 6, "mood": 6 },
+      { "name": "热拿铁", "price": 18, "satiety": 4, "stamina": 12, "mood": 9 }
+    ]
+  },
+  {
+    "id": "hanbaowang",
+    "name": "汉堡王",
+    "kind": "fast_food",
+    "hours": "10:00-22:00",
+    "greeting": "欢迎光临，皇堡现点现做，加班嘅朋友记得食饱啲先好返工。",
+    "items": [
+      { "name": "经典皇堡", "price": 30, "satiety": 42, "stamina": 6, "mood": 10 },
+      { "name": "脆鸡堡", "price": 24, "satiety": 34, "stamina": 5, "mood": 9 },
+      { "name": "洋葱圈", "price": 12, "satiety": 12, "stamina": 2, "mood": 8 },
+      { "name": "薯条大份", "price": 13, "satiety": 16, "stamina": 2, "mood": 9 }
+    ]
+  },
+  {
+    "id": "dajiale",
+    "name": "大家乐",
+    "kind": "fast_food",
+    "hours": "07:00-22:00",
+    "greeting": "早安，快靓正嘅港式快餐，赶住返工都食得安心。",
+    "items": [
+      { "name": "焗猪扒饭", "price": 38, "satiety": 45, "stamina": 8, "mood": 11 },
+      { "name": "黑椒牛柳饭", "price": 40, "satiety": 46, "stamina": 9, "mood": 10 },
+      { "name": "厚切猪扒包", "price": 26, "satiety": 30, "stamina": 5, "mood": 9 },
+      { "name": "港式热奶茶", "price": 12, "satiety": 4, "stamina": 10, "mood": 10 }
+    ]
+  },
+  {
+    "id": "shiqijia",
+    "name": "食其家",
+    "kind": "fast_food",
+    "hours": "10:00-22:00",
+    "greeting": "欢迎光临，一碗热腾腾嘅牛丼，打工仔快食之选。",
+    "items": [
+      { "name": "招牌牛丼中碗", "price": 24, "satiety": 34, "stamina": 8, "mood": 8 },
+      { "name": "特大牛丼", "price": 36, "satiety": 50, "stamina": 10, "mood": 10 },
+      { "name": "芝士牛丼", "price": 30, "satiety": 40, "stamina": 8, "mood": 10 },
+      { "name": "味噌汤", "price": 6, "satiety": 8, "stamina": 3, "mood": 5 }
+    ]
+  },
+  {
+    "id": "jiyenio",
+    "name": "吉野家",
+    "kind": "fast_food",
+    "hours": "10:00-22:00",
+    "greeting": "午市繁忙，落单即整，食碗牛肉饭补充体力继续搏杀。",
+    "items": [
+      { "name": "招牌牛肉饭", "price": 26, "satiety": 36, "stamina": 8, "mood": 8 },
+      { "name": "大碗牛肉饭", "price": 34, "satiety": 48, "stamina": 10, "mood": 9 },
+      { "name": "双拼饭", "price": 38, "satiety": 46, "stamina": 10, "mood": 10 },
+      { "name": "茶碗蒸", "price": 9, "satiety": 8, "stamina": 3, "mood": 6 }
+    ]
+  },
+  {
+    "id": "miandianwang",
+    "name": "面点王",
+    "kind": "fast_food",
+    "hours": "07:00-22:00",
+    "greeting": "深圳老字号，一碗手擀面一笼蒸饺，食过都说正。",
+    "items": [
+      { "name": "骨头汤拉面", "price": 26, "satiety": 36, "stamina": 8, "mood": 8 },
+      { "name": "猪肉白菜蒸饺", "price": 18, "satiety": 22, "stamina": 4, "mood": 8 },
+      { "name": "炸酱面", "price": 24, "satiety": 34, "stamina": 7, "mood": 9 },
+      { "name": "小米粥", "price": 5, "satiety": 10, "stamina": 4, "mood": 5 }
+    ]
+  },
+  {
+    "id": "zunbaopisa",
+    "name": "尊宝比萨",
+    "kind": "fast_food",
+    "hours": "10:00-23:00",
+    "greeting": "外卖现烤，加班团建叫个比萨，人均几十蚊搞掂。",
+    "items": [
+      { "name": "9寸超级至尊比萨", "price": 49, "satiety": 50, "stamina": 8, "mood": 12 },
+      { "name": "9寸榴莲比萨", "price": 55, "satiety": 46, "stamina": 8, "mood": 14 },
+      { "name": "新奥尔良烤翅", "price": 22, "satiety": 18, "stamina": 4, "mood": 9 },
+      { "name": "芝士焗饭", "price": 28, "satiety": 34, "stamina": 6, "mood": 9 }
+    ]
+  },
+  {
+    "id": "bishike",
+    "name": "必胜客",
+    "kind": "fast_food",
+    "hours": "10:00-22:00",
+    "greeting": "欢迎光临，周末同屋企人嚟食个比萨意面，慢慢叹。",
+    "items": [
+      { "name": "超级至尊比萨", "price": 69, "satiety": 52, "stamina": 8, "mood": 13 },
+      { "name": "意式肉酱面", "price": 38, "satiety": 36, "stamina": 7, "mood": 10 },
+      { "name": "香草凤尾虾", "price": 29, "satiety": 16, "stamina": 4, "mood": 9 },
+      { "name": "冰柠檬红茶", "price": 16, "satiety": 2, "stamina": 5, "mood": 10 }
+    ]
+  },
+  {
+    "id": "yonghedawang",
+    "name": "永和大王",
+    "kind": "fast_food",
+    "hours": "06:00-22:00",
+    "greeting": "早餐时段豆浆现磨，油条酥脆，食得暖胃又踏实。",
+    "items": [
+      { "name": "现磨豆浆", "price": 6, "satiety": 10, "stamina": 6, "mood": 6 },
+      { "name": "招牌油条", "price": 5, "satiety": 12, "stamina": 2, "mood": 7 },
+      { "name": "卤肉饭", "price": 24, "satiety": 32, "stamina": 7, "mood": 8 },
+      { "name": "皮蛋瘦肉粥", "price": 14, "satiety": 22, "stamina": 6, "mood": 6 }
+    ]
+  },
+  {
+    "id": "haidilao",
+    "name": "海底捞火锅",
+    "kind": "restaurant",
+    "hours": "10:00-06:00",
+    "greeting": "欢迎光临海底捞！等位嗰阵可以食下小食，今晚开心打边炉。",
+    "items": [
+      { "name": "番茄锅底", "price": 48, "satiety": 10, "stamina": 4, "mood": 8 },
+      { "name": "捞派嫩牛肉", "price": 52, "satiety": 34, "stamina": 12, "mood": 12 },
+      { "name": "虾滑", "price": 46, "satiety": 26, "stamina": 10, "mood": 12 },
+      { "name": "毛肚", "price": 42, "satiety": 20, "stamina": 8, "mood": 10 },
+      { "name": "手工扯面", "price": 12, "satiety": 22, "stamina": 6, "mood": 9 }
+    ]
+  },
+  {
+    "id": "lekaisa",
+    "name": "乐凯撒比萨",
+    "kind": "restaurant",
+    "hours": "10:00-22:00",
+    "greeting": "深圳本土比萨品牌，榴莲控闻到香味就唔舍得走啦。",
+    "items": [
+      { "name": "金枕榴莲比萨", "price": 78, "satiety": 48, "stamina": 8, "mood": 15 },
+      { "name": "黑松露牛肉比萨", "price": 82, "satiety": 50, "stamina": 10, "mood": 13 },
+      { "name": "双拼鸡翅", "price": 34, "satiety": 22, "stamina": 5, "mood": 10 },
+      { "name": "凯撒沙拉", "price": 32, "satiety": 16, "stamina": 6, "mood": 8 }
+    ]
+  },
+  {
+    "id": "yuanqishousi",
+    "name": "元气寿司",
+    "kind": "restaurant",
+    "hours": "11:00-22:00",
+    "greeting": "欢迎光临，回转带上面新鲜到货，落班嚟食几碟放松下。",
+    "items": [
+      { "name": "三文鱼寿司两贯", "price": 18, "satiety": 14, "stamina": 5, "mood": 9 },
+      { "name": "炙烧鳗鱼寿司", "price": 22, "satiety": 16, "stamina": 5, "mood": 10 },
+      { "name": "刺身拼盘", "price": 68, "satiety": 34, "stamina": 10, "mood": 14 },
+      { "name": "日式味噌汤", "price": 8, "satiety": 8, "stamina": 3, "mood": 5 },
+      { "name": "抹茶冰淇淋", "price": 16, "satiety": 8, "stamina": 2, "mood": 12 }
+    ]
+  },
+  {
+    "id": "shaxianxiaochi",
+    "name": "沙县小吃",
+    "kind": "restaurant",
+    "hours": "07:00-23:00",
+    "greeting": "食咩？拌面蒸饺扁食三件套，二十蚊食到饱晒。",
+    "items": [
+      { "name": "花生酱拌面", "price": 10, "satiety": 26, "stamina": 5, "mood": 7 },
+      { "name": "柳叶蒸饺", "price": 9, "satiety": 20, "stamina": 4, "mood": 7 },
+      { "name": "扁食汤", "price": 12, "satiety": 24, "stamina": 5, "mood": 7 },
+      { "name": "卤鸭腿", "price": 15, "satiety": 20, "stamina": 6, "mood": 9 },
+      { "name": "炖罐乌鸡汤", "price": 18, "satiety": 18, "stamina": 12, "mood": 8 }
+    ]
+  },
+  {
+    "id": "honglicun",
+    "name": "红荔村肠粉王",
+    "kind": "restaurant",
+    "hours": "06:30-22:00",
+    "greeting": "肠粉即拉即蒸，米浆够滑，广式早餐就系呢个味。",
+    "items": [
+      { "name": "鲜虾肠粉", "price": 16, "satiety": 24, "stamina": 5, "mood": 9 },
+      { "name": "牛肉肠粉", "price": 15, "satiety": 26, "stamina": 6, "mood": 8 },
+      { "name": "及第粥", "price": 14, "satiety": 26, "stamina": 6, "mood": 7 },
+      { "name": "油条", "price": 4, "satiety": 10, "stamina": 2, "mood": 6 }
+    ]
+  },
+  {
+    "id": "feidachu",
+    "name": "费大厨·辣椒炒肉",
+    "kind": "restaurant",
+    "hours": "10:30-22:00",
+    "greeting": "招牌辣椒炒肉上桌，配碗白饭，湘味够镬气，打工人食得痛快。",
+    "items": [
+      { "name": "招牌辣椒炒肉", "price": 58, "satiety": 42, "stamina": 12, "mood": 13 },
+      { "name": "香芋蒸排骨", "price": 48, "satiety": 34, "stamina": 9, "mood": 10 },
+      { "name": "皮蛋辣椒擂茄子", "price": 28, "satiety": 20, "stamina": 5, "mood": 9 },
+      { "name": "米饭", "price": 4, "satiety": 16, "stamina": 4, "mood": 4 }
+    ]
+  },
+  {
+    "id": "tanyu",
+    "name": "探鱼",
+    "kind": "restaurant",
+    "hours": "11:00-23:00",
+    "greeting": "烤鱼现杀现烤，约齐同事要一条麻辣味，越食越滋味。",
+    "items": [
+      { "name": "重庆豆花烤鱼", "price": 138, "satiety": 54, "stamina": 12, "mood": 14 },
+      { "name": "至尊蒜香烤鱼", "price": 148, "satiety": 54, "stamina": 12, "mood": 15 },
+      { "name": "烤脑花", "price": 26, "satiety": 16, "stamina": 4, "mood": 9 },
+      { "name": "红糖糍粑", "price": 22, "satiety": 18, "stamina": 3, "mood": 11 }
+    ]
+  },
+  {
+    "id": "shousilang",
+    "name": "寿司郎",
+    "kind": "restaurant",
+    "hours": "11:00-22:00",
+    "greeting": "寿司十蚊起，手机落单送上门，样样新鲜唔怕试多几碟。",
+    "items": [
+      { "name": "三文鱼腩两贯", "price": 20, "satiety": 14, "stamina": 5, "mood": 10 },
+      { "name": "厚切鳗鱼", "price": 24, "satiety": 16, "stamina": 5, "mood": 10 },
+      { "name": "吞拿鱼寿司", "price": 14, "satiety": 12, "stamina": 4, "mood": 8 },
+      { "name": "茶碗蒸", "price": 18, "satiety": 12, "stamina": 5, "mood": 3 },
+      { "name": "焦糖布甸", "price": 20, "satiety": 10, "stamina": 2, "mood": 12 }
+    ]
+  },
+  {
+    "id": "zhengxian",
+    "name": "争鲜",
+    "kind": "restaurant",
+    "hours": "10:00-22:00",
+    "greeting": "回转寿司六蚊一碟，平靓正，食多几碟都唔肉赤。",
+    "items": [
+      { "name": "三文鱼寿司两贯", "price": 14, "satiety": 12, "stamina": 4, "mood": 8 },
+      { "name": "蟹柳寿司两贯", "price": 12, "satiety": 12, "stamina": 4, "mood": 8 },
+      { "name": "炙烧三文鱼", "price": 16, "satiety": 14, "stamina": 4, "mood": 9 },
+      { "name": "味噌汤", "price": 6, "satiety": 8, "stamina": 3, "mood": 5 }
+    ]
+  },
+  {
+    "id": "yushangxiaomian",
+    "name": "遇尚小面",
+    "kind": "restaurant",
+    "hours": "10:00-22:00",
+    "greeting": "重庆小面麻辣鲜香，落班嚟一碗，成日疲劳都冲走晒。",
+    "items": [
+      { "name": "招牌牛肉小面", "price": 24, "satiety": 34, "stamina": 8, "mood": 9 },
+      { "name": "豌杂面", "price": 20, "satiety": 30, "stamina": 7, "mood": 9 },
+      { "name": "酸辣粉", "price": 18, "satiety": 28, "stamina": 6, "mood": 9 },
+      { "name": "冰粉", "price": 10, "satiety": 8, "stamina": 2, "mood": 10 }
+    ]
+  },
+  {
+    "id": "panggelia",
+    "name": "胖哥俩·肉蟹煲",
+    "kind": "restaurant",
+    "hours": "11:00-22:30",
+    "greeting": "肉蟹煲份量够晒大，三五知己围埋一煲，边食边倾最写意。",
+    "items": [
+      { "name": "招牌肉蟹煲", "price": 168, "satiety": 56, "stamina": 12, "mood": 15 },
+      { "name": "明虾鸡爪煲", "price": 128, "satiety": 52, "stamina": 12, "mood": 13 },
+      { "name": "凉拌木耳", "price": 22, "satiety": 12, "stamina": 4, "mood": 8 },
+      { "name": "酸梅汤", "price": 16, "satiety": 4, "stamina": 3, "mood": 10 }
+    ]
+  },
+  {
+    "id": "shundegong",
+    "name": "顺德公广东猪肚鸡",
+    "kind": "restaurant",
+    "hours": "11:00-23:00",
+    "greeting": "胡椒猪肚鸡汤滚起先饮汤，暖胃驱寒，广东人最识补。",
+    "items": [
+      { "name": "胡椒猪肚鸡煲", "price": 138, "satiety": 52, "stamina": 15, "mood": 13 },
+      { "name": "顺德均安蒸猪", "price": 58, "satiety": 36, "stamina": 10, "mood": 11 },
+      { "name": "腊味煲仔饭", "price": 42, "satiety": 42, "stamina": 9, "mood": 12 },
+      { "name": "蒜蓉炒菜心", "price": 28, "satiety": 16, "stamina": 5, "mood": 8 }
+    ]
+  },
+  {
+    "id": "xinfashaola",
+    "name": "香港新发烧腊茶餐厅",
+    "kind": "restaurant",
+    "hours": "07:00-23:00",
+    "greeting": "靓仔入嚟坐，叉烧饭加只太阳蛋，冻柠茶走甜，港式味道。",
+    "items": [
+      { "name": "蜜汁叉烧饭", "price": 36, "satiety": 42, "stamina": 9, "mood": 12 },
+      { "name": "烧鹅腿饭", "price": 48, "satiety": 46, "stamina": 10, "mood": 13 },
+      { "name": "干炒牛河", "price": 34, "satiety": 40, "stamina": 8, "mood": 11 },
+      { "name": "冰镇冻柠茶", "price": 15, "satiety": 2, "stamina": 6, "mood": 11 }
+    ]
+  },
+  {
+    "id": "jindaoyuan",
+    "name": "金稻园砂锅粥",
+    "kind": "restaurant",
+    "hours": "11:00-03:00",
+    "greeting": "砂锅粥现点现煲，宵夜嚟碗虾蟹粥，鲜甜到连碗都想舔埋。",
+    "items": [
+      { "name": "虾蟹砂锅粥", "price": 98, "satiety": 48, "stamina": 10, "mood": 14 },
+      { "name": "田鸡砂锅粥", "price": 68, "satiety": 44, "stamina": 10, "mood": 12 },
+      { "name": "普宁炸豆腐", "price": 24, "satiety": 18, "stamina": 4, "mood": 10 },
+      { "name": "潮汕蚝烙", "price": 38, "satiety": 26, "stamina": 6, "mood": 11 }
+    ]
+  },
+  {
+    "id": "yuwengji",
+    "name": "渔翁记潮汕大排档",
+    "kind": "restaurant",
+    "hours": "17:00-03:00",
+    "greeting": "潮汕大排档够镬气，打冷卤水拼盘配啤酒，夜晚先有灵魂。",
+    "items": [
+      { "name": "卤水拼盘", "price": 68, "satiety": 36, "stamina": 9, "mood": 12 },
+      { "name": "潮汕蚝仔烙", "price": 38, "satiety": 26, "stamina": 6, "mood": 11 },
+      { "name": "生腌虾姑", "price": 58, "satiety": 22, "stamina": 6, "mood": 13 },
+      { "name": "炒薄壳", "price": 32, "satiety": 18, "stamina": 5, "mood": 10 }
+    ]
+  },
+  {
+    "id": "muwushaokao",
+    "name": "木屋烧烤",
+    "kind": "restaurant",
+    "hours": "17:00-03:00",
+    "greeting": "烧烤配冰啤，加班之后同兄弟吹下水，咩烦恼都抛诸脑后。",
+    "items": [
+      { "name": "招牌羊肉串五串", "price": 30, "satiety": 24, "stamina": 6, "mood": 12 },
+      { "name": "烤生蚝两只", "price": 24, "satiety": 16, "stamina": 6, "mood": 11 },
+      { "name": "烤茄子", "price": 16, "satiety": 14, "stamina": 3, "mood": 9 },
+      { "name": "烤鸡翅两只", "price": 18, "satiety": 18, "stamina": 5, "mood": 10 },
+      { "name": "冰镇啤酒", "price": 15, "satiety": 2, "stamina": 2, "mood": 12 }
+    ]
+  },
+  {
+    "id": "walada",
+    "name": "蛙来哒",
+    "kind": "restaurant",
+    "hours": "11:00-22:30",
+    "greeting": "炭烧牛蛙嫩滑弹牙，紫苏味最受欢迎，试过就知正。",
+    "items": [
+      { "name": "紫苏牛蛙锅", "price": 108, "satiety": 50, "stamina": 12, "mood": 14 },
+      { "name": "香辣牛蛙锅", "price": 108, "satiety": 50, "stamina": 12, "mood": 14 },
+      { "name": "配菜拼盘", "price": 26, "satiety": 18, "stamina": 4, "mood": 9 },
+      { "name": "红糖冰粉", "price": 12, "satiety": 8, "stamina": 2, "mood": 10 }
+    ]
+  },
+  {
+    "id": "taier",
+    "name": "太二酸菜鱼",
+    "kind": "restaurant",
+    "hours": "11:00-22:00",
+    "greeting": "酸菜比鱼好吃！四人以上不接待，认真做鱼嘅店就系咁有个性。",
+    "items": [
+      { "name": "老坛子酸菜鱼", "price": 128, "satiety": 50, "stamina": 12, "mood": 14 },
+      { "name": "没头没尾酸菜鱼", "price": 98, "satiety": 40, "stamina": 10, "mood": 12 },
+      { "name": "芥末虾球", "price": 38, "satiety": 18, "stamina": 5, "mood": 10 },
+      { "name": "米饭", "price": 5, "satiety": 16, "stamina": 4, "mood": 4 }
+    ]
+  },
+  {
+    "id": "85du",
+    "name": "85度C",
+    "kind": "coffee",
+    "hours": "07:00-22:30",
+    "greeting": "早晨，新鲜面包出炉啦，配杯美式醒神返工啱啱好。",
+    "items": [
+      { "name": "美式咖啡", "price": 12, "satiety": 2, "stamina": 12, "mood": 8 },
+      { "name": "拿铁咖啡", "price": 16, "satiety": 4, "stamina": 12, "mood": 9 },
+      { "name": "海盐芝士软欧", "price": 13, "satiety": 18, "stamina": 4, "mood": 9 },
+      { "name": "葡式蛋挞", "price": 7, "satiety": 10, "stamina": 3, "mood": 9 }
+    ]
+  },
+  {
+    "id": "qiudashu",
+    "name": "丘大叔",
+    "kind": "milk_tea",
+    "hours": "10:00-22:30",
+    "greeting": "柠檬茶手打够香，饮一啖即刻透心凉，广东人至爱。",
+    "items": [
+      { "name": "鸭屎香柠檬茶", "price": 18, "satiety": 2, "stamina": 6, "mood": 12 },
+      { "name": "招牌手打柠檬茶", "price": 16, "satiety": 2, "stamina": 6, "mood": 12 },
+      { "name": "白桃乌龙柠檬茶", "price": 19, "satiety": 2, "stamina": 5, "mood": 12 },
+      { "name": "鸡蛋仔", "price": 12, "satiety": 16, "stamina": 3, "mood": 10 }
+    ]
+  },
+  {
+    "id": "shiritan",
+    "name": "十日谈咖啡",
+    "kind": "coffee",
+    "hours": "08:00-22:00",
+    "greeting": "欢迎光临，手冲豆子每日更新，找个位坐下慢慢叹杯咖啡。",
+    "items": [
+      { "name": "手冲耶加雪菲", "price": 32, "satiety": 2, "stamina": 14, "mood": 12 },
+      { "name": "冰美式", "price": 22, "satiety": 2, "stamina": 13, "mood": 10 },
+      { "name": "燕麦拿铁", "price": 28, "satiety": 5, "stamina": 13, "mood": 12 },
+      { "name": "可颂", "price": 18, "satiety": 18, "stamina": 4, "mood": 10 }
+    ]
+  },
+  {
+    "id": "xicha",
+    "name": "喜茶",
+    "kind": "milk_tea",
+    "hours": "10:00-22:30",
+    "greeting": "多肉葡萄今日新鲜到货，扫码落单，等阵叫号先好拎啊。",
+    "items": [
+      { "name": "多肉葡萄", "price": 29, "satiety": 4, "stamina": 4, "mood": 16 },
+      { "name": "芝芝芒芒", "price": 28, "satiety": 4, "stamina": 4, "mood": 15 },
+      { "name": "烤黑糖波波牛乳", "price": 23, "satiety": 10, "stamina": 6, "mood": 14 },
+      { "name": "轻乳茶", "price": 19, "satiety": 3, "stamina": 5, "mood": 12 }
+    ]
+  },
+  {
+    "id": "naixuedecha",
+    "name": "奈雪的茶",
+    "kind": "milk_tea",
+    "hours": "10:00-22:30",
+    "greeting": "茶配软欧包，闺蜜叹下午茶至合适，记得试下霸气芝士草莓。",
+    "items": [
+      { "name": "霸气芝士草莓", "price": 32, "satiety": 4, "stamina": 4, "mood": 16 },
+      { "name": "霸气橙子", "price": 25, "satiety": 3, "stamina": 5, "mood": 14 },
+      { "name": "鸭屎香宝藏茶", "price": 22, "satiety": 4, "stamina": 6, "mood": 13 },
+      { "name": "草莓魔法棒", "price": 18, "satiety": 20, "stamina": 4, "mood": 12 }
+    ]
+  },
+  {
+    "id": "xingbake",
+    "name": "星巴克",
+    "kind": "coffee",
+    "hours": "07:00-22:00",
+    "greeting": "早晨，照旧冰美式少冰？打工人的续命水已经帮你准备好。",
+    "items": [
+      { "name": "冰美式", "price": 30, "satiety": 2, "stamina": 15, "mood": 10 },
+      { "name": "拿铁", "price": 33, "satiety": 5, "stamina": 14, "mood": 11 },
+      { "name": "生椰拿铁", "price": 36, "satiety": 6, "stamina": 14, "mood": 12 },
+      { "name": "火腿芝士吐司", "price": 26, "satiety": 22, "stamina": 5, "mood": 9 }
+    ]
+  },
+  {
+    "id": "xingbakezhenxuan",
+    "name": "星巴克·臻选",
+    "kind": "coffee",
+    "hours": "08:00-22:00",
+    "greeting": "欢迎体验臻选门店，手冲咖啡香气醇厚，坐低慢慢享受下。",
+    "items": [
+      { "name": "臻选手冲咖啡", "price": 48, "satiety": 2, "stamina": 16, "mood": 14 },
+      { "name": "烟熏司考奇拿铁", "price": 42, "satiety": 6, "stamina": 14, "mood": 13 },
+      { "name": "冷萃咖啡", "price": 38, "satiety": 2, "stamina": 15, "mood": 12 },
+      { "name": "臻选牛角包", "price": 24, "satiety": 18, "stamina": 4, "mood": 11 }
+    ]
+  },
+  {
+    "id": "ruixing",
+    "name": "瑞幸咖啡",
+    "kind": "coffee",
+    "hours": "07:00-21:00",
+    "greeting": "九块九券今日照用，手机落单到店即取，返工提神最抵。",
+    "items": [
+      { "name": "生椰拿铁", "price": 13, "satiety": 5, "stamina": 13, "mood": 11 },
+      { "name": "美式咖啡", "price": 9, "satiety": 2, "stamina": 12, "mood": 8 },
+      { "name": "丝绒拿铁", "price": 15, "satiety": 6, "stamina": 13, "mood": 11 },
+      { "name": "生酪拿铁", "price": 16, "satiety": 6, "stamina": 13, "mood": 12 }
+    ]
+  },
+  {
+    "id": "huaxiangcoffee",
+    "name": "花香咖啡厅",
+    "kind": "coffee",
+    "hours": "09:00-22:00",
+    "greeting": "店里摆满鲜花，饮杯咖啡放空一阵，成个人都轻松晒。",
+    "items": [
+      { "name": "玫瑰拿铁", "price": 28, "satiety": 5, "stamina": 12, "mood": 13 },
+      { "name": "桂花美式", "price": 24, "satiety": 2, "stamina": 12, "mood": 11 },
+      { "name": "茉莉花茶", "price": 20, "satiety": 2, "stamina": 6, "mood": 11 },
+      { "name": "巴斯克芝士蛋糕", "price": 30, "satiety": 16, "stamina": 4, "mood": 13 }
+    ]
+  },
+  {
+    "id": "molinairen",
+    "name": "茉莉奶白",
+    "kind": "milk_tea",
+    "hours": "10:00-22:00",
+    "greeting": "茉莉花香配鲜奶，清爽唔腻，饮完个口都是香的。",
+    "items": [
+      { "name": "茉莉奶白", "price": 16, "satiety": 4, "stamina": 5, "mood": 13 },
+      { "name": "鸭屎香鲜奶茶", "price": 18, "satiety": 5, "stamina": 5, "mood": 13 },
+      { "name": "一朵茉莉花", "price": 19, "satiety": 4, "stamina": 5, "mood": 14 },
+      { "name": "白桃乌龙轻乳茶", "price": 17, "satiety": 3, "stamina": 5, "mood": 12 }
+    ]
+  },
+  {
+    "id": "chabaidao",
+    "name": "茶百道",
+    "kind": "milk_tea",
+    "hours": "10:00-22:30",
+    "greeting": "欢迎光临茶百道，杨枝甘露料足，半糖少冰好饮到停唔到。",
+    "items": [
+      { "name": "杨枝甘露", "price": 18, "satiety": 8, "stamina": 4, "mood": 13 },
+      { "name": "豆乳玉麒麟", "price": 16, "satiety": 6, "stamina": 5, "mood": 12 },
+      { "name": "桂花酒酿奶茶", "price": 15, "satiety": 5, "stamina": 4, "mood": 12 },
+      { "name": "手捣芋泥奶茶", "price": 17, "satiety": 10, "stamina": 5, "mood": 13 }
+    ]
+  },
+  {
+    "id": "mixue",
+    "name": "蜜雪冰城",
+    "kind": "milk_tea",
+    "hours": "10:00-23:00",
+    "greeting": "你爱我我爱你，蜜雪冰城甜蜜蜜，四蚊柠檬水真系平到笑。",
+    "items": [
+      { "name": "冰鲜柠檬水", "price": 4, "satiety": 2, "stamina": 4, "mood": 10 },
+      { "name": "珍珠奶茶", "price": 8, "satiety": 6, "stamina": 4, "mood": 11 },
+      { "name": "摇摇奶昔", "price": 9, "satiety": 6, "stamina": 4, "mood": 12 },
+      { "name": "圣代", "price": 6, "satiety": 8, "stamina": 2, "mood": 11 }
+    ]
+  },
+  {
+    "id": "amashouzuo",
+    "name": "阿嬷手作",
+    "kind": "milk_tea",
+    "hours": "11:00-22:00",
+    "greeting": "现煮芋泥现熬麻薯，等耐少少都值得，真材实料饮得出。",
+    "items": [
+      { "name": "打·米麻薯奶茶", "price": 28, "satiety": 10, "stamina": 6, "mood": 15 },
+      { "name": "煮·荔浦芋泥", "price": 26, "satiety": 10, "stamina": 5, "mood": 14 },
+      { "name": "蒸·超厚芋圆", "price": 24, "satiety": 9, "stamina": 4, "mood": 13 },
+      { "name": "茉莉清茶", "price": 18, "satiety": 2, "stamina": 5, "mood": 11 }
+    ]
+  },
+  {
+    "id": "yucafe",
+    "name": "隅Cafe",
+    "kind": "coffee",
+    "hours": "08:30-21:30",
+    "greeting": "角落头嘅小店，安静又舒服，嚟杯 Dirty 叉下电再出发。",
+    "items": [
+      { "name": "Dirty咖啡", "price": 28, "satiety": 4, "stamina": 14, "mood": 12 },
+      { "name": "西柚气泡美式", "price": 26, "satiety": 2, "stamina": 13, "mood": 12 },
+      { "name": "肉桂拿铁", "price": 30, "satiety": 5, "stamina": 13, "mood": 13 },
+      { "name": "原味司康", "price": 16, "satiety": 16, "stamina": 4, "mood": 10 }
+    ]
+  },
+  {
+    "id": "leqibianli",
+    "name": "乐奇便利超市",
+    "kind": "convenience",
+    "hours": "24小时",
+    "greeting": "二十四小时营业，夜里肚饿随时落嚟，关东煮通宵都有得食。",
+    "items": [
+      { "name": "关东煮萝卜鱼蛋", "price": 12, "satiety": 18, "stamina": 4, "mood": 9 },
+      { "name": "饭团两个", "price": 10, "satiety": 20, "stamina": 4, "mood": 7 },
+      { "name": "冰镇运动饮料", "price": 7, "satiety": 2, "stamina": 12, "mood": 8 },
+      { "name": "三文治", "price": 9, "satiety": 16, "stamina": 4, "mood": 7 }
+    ]
+  },
+  {
+    "id": "quanjia",
+    "name": "全家",
+    "kind": "convenience",
+    "hours": "24小时",
+    "greeting": "欢迎光临全家，鲜食便当日日新鲜，加班返屋企前记得买份宵夜。",
+    "items": [
+      { "name": "照烧鸡排便当", "price": 19, "satiety": 34, "stamina": 7, "mood": 9 },
+      { "name": "三明治", "price": 11, "satiety": 18, "stamina": 4, "mood": 8 },
+      { "name": "烤肠一串", "price": 6, "satiety": 10, "stamina": 2, "mood": 8 },
+      { "name": "现磨热咖啡", "price": 10, "satiety": 2, "stamina": 11, "mood": 9 }
+    ]
+  },
+  {
+    "id": "luosen",
+    "name": "罗森",
+    "kind": "convenience",
+    "hours": "24小时",
+    "greeting": "罗森甜品上新啦，返夜班嘅朋友，甜食可以治愈一整晚嘅疲惫。",
+    "items": [
+      { "name": "冰皮月亮蛋糕", "price": 12, "satiety": 12, "stamina": 3, "mood": 12 },
+      { "name": "脆皮泡芙", "price": 9, "satiety": 10, "stamina": 2, "mood": 10 },
+      { "name": "金枪鱼饭团", "price": 8, "satiety": 16, "stamina": 4, "mood": 7 },
+      { "name": "乌龙茶饮料", "price": 6, "satiety": 2, "stamina": 5, "mood": 8 }
+    ]
+  },
+  {
+    "id": "meiyijia",
+    "name": "美宜佳",
+    "kind": "convenience",
+    "hours": "24小时",
+    "greeting": "街坊便利店，买支水买包烟都方便，得闲坐低吹下水啦。",
+    "items": [
+      { "name": "车仔面", "price": 10, "satiety": 20, "stamina": 4, "mood": 8 },
+      { "name": "茶叶蛋", "price": 3, "satiety": 8, "stamina": 2, "mood": 6 },
+      { "name": "瓶装柠檬茶", "price": 5, "satiety": 2, "stamina": 4, "mood": 9 },
+      { "name": "薯片", "price": 8, "satiety": 8, "stamina": 1, "mood": 9 }
+    ]
+  },
+  {
+    "id": "sevenfresh",
+    "name": "7FRESH七鲜京东自营超市(深圳福田趣坊水围店)",
+    "kind": "supermarket",
+    "hours": "08:00-22:00",
+    "greeting": "七鲜生鲜日日直采，海鲜可以现场加工，扫码埋单够方便。",
+    "items": [
+      { "name": "新鲜三文鱼刺身", "price": 58, "satiety": 26, "stamina": 12, "mood": 13 },
+      { "name": "精选鸡蛋十只", "price": 18, "satiety": 20, "stamina": 8, "mood": 7 },
+      { "name": "当季水果拼盘", "price": 25, "satiety": 14, "stamina": 8, "mood": 11 },
+      { "name": "鲜牛奶一升", "price": 16, "satiety": 10, "stamina": 10, "mood": 8 }
+    ]
+  },
+  {
+    "id": "v24shengxian",
+    "name": "V24生鲜时选",
+    "kind": "supermarket",
+    "hours": "07:30-22:30",
+    "greeting": "街坊生鲜店，蔬菜肉类新鲜到货，煮饭嘅食材一次过买齐。",
+    "items": [
+      { "name": "本地菜心一把", "price": 8, "satiety": 12, "stamina": 6, "mood": 7 },
+      { "name": "土猪五花肉", "price": 32, "satiety": 30, "stamina": 8, "mood": 8 },
+      { "name": "鲜活基围虾", "price": 45, "satiety": 24, "stamina": 10, "mood": 11 },
+      { "name": "东北大米五斤", "price": 29, "satiety": 20, "stamina": 6, "mood": 5 }
+    ]
+  },
+  {
+    "id": "huarunwanjia",
+    "name": "华润万家",
+    "kind": "supermarket",
+    "hours": "08:00-22:00",
+    "greeting": "欢迎光临华润万家，周末采购日用品，记得带埋会员卡积分。",
+    "items": [
+      { "name": "维他奶六连包", "price": 21, "satiety": 12, "stamina": 8, "mood": 9 },
+      { "name": "速冻水饺", "price": 26, "satiety": 30, "stamina": 7, "mood": 9 },
+      { "name": "方便面五连包", "price": 22, "satiety": 24, "stamina": 5, "mood": 8 },
+      { "name": "抽纸一提", "price": 25, "satiety": 0, "stamina": 4, "mood": 7 }
+    ]
+  },
+  {
+    "id": "yonghuichaoshi",
+    "name": "永辉超市",
+    "kind": "supermarket",
+    "hours": "08:00-22:00",
+    "greeting": "永辉生鲜价格实惠，街坊买餸至爱，晚市还有特价菜。",
+    "items": [
+      { "name": "广东丝苗米十斤", "price": 52, "satiety": 24, "stamina": 8, "mood": 6 },
+      { "name": "新鲜排骨一斤", "price": 38, "satiety": 32, "stamina": 10, "mood": 8 },
+      { "name": "时令水果三斤", "price": 28, "satiety": 18, "stamina": 8, "mood": 10 },
+      { "name": "速食煲仔饭", "price": 18, "satiety": 30, "stamina": 6, "mood": 8 }
+    ]
+  },
+  {
+    "id": "hemaxian",
+    "name": "盒马鲜生",
+    "kind": "supermarket",
+    "hours": "08:30-22:00",
+    "greeting": "盒马日日鲜，海鲜可以即买即煮，三十分钟送到屋企都得。",
+    "items": [
+      { "name": "盒马工坊熟食拼盘", "price": 39, "satiety": 34, "stamina": 9, "mood": 11 },
+      { "name": "鲜活小龙虾一斤", "price": 68, "satiety": 32, "stamina": 10, "mood": 13 },
+      { "name": "日日鲜牛奶", "price": 15, "satiety": 10, "stamina": 10, "mood": 8 },
+      { "name": "现烤瑞士卷", "price": 22, "satiety": 18, "stamina": 4, "mood": 12 }
+    ]
+  },
+  {
+    "id": "feilanshucai",
+    "name": "飞兰蔬菜店",
+    "kind": "supermarket",
+    "hours": "06:30-20:30",
+    "greeting": "阿姐，今日啲菜好靓，买两把返去煲汤，平靓正又健康。",
+    "items": [
+      { "name": "西洋菜一把", "price": 6, "satiety": 10, "stamina": 5, "mood": 6 },
+      { "name": "本地番茄", "price": 9, "satiety": 12, "stamina": 5, "mood": 7 },
+      { "name": "新鲜玉米两根", "price": 8, "satiety": 14, "stamina": 5, "mood": 7 },
+      { "name": "土鸡蛋十只", "price": 16, "satiety": 18, "stamina": 8, "mood": 7 }
+    ]
+  },
+  {
+    "id": "donghaichengshi",
+    "name": "东海城市广场",
+    "kind": "mall",
+    "hours": "10:00-22:00",
+    "greeting": "欢迎嚟东海城市广场，行街食饭睇戏一条龙，周末消遣好去处。",
+    "items": [
+      { "name": "咖啡店饮品券", "price": 25, "satiety": 4, "stamina": 8, "mood": 12 },
+      { "name": "电影票", "price": 45, "satiety": 0, "stamina": 2, "mood": 16 },
+      { "name": "服饰店T恤", "price": 99, "satiety": 0, "stamina": 4, "mood": 12 },
+      { "name": "电玩城游戏币", "price": 30, "satiety": 0, "stamina": 3, "mood": 14 }
+    ]
+  },
+  {
+    "id": "zhuoyueintown",
+    "name": "卓越 Intown",
+    "kind": "mall",
+    "hours": "10:00-22:00",
+    "greeting": "卓越Intown潮流品牌多，落班嚟行下街，放松下心情。",
+    "items": [
+      { "name": "奶茶兑换券", "price": 18, "satiety": 3, "stamina": 5, "mood": 12 },
+      { "name": "时尚配饰", "price": 68, "satiety": 0, "stamina": 2, "mood": 11 },
+      { "name": "简餐套餐券", "price": 38, "satiety": 32, "stamina": 8, "mood": 10 },
+      { "name": "书店咖啡", "price": 32, "satiety": 4, "stamina": 10, "mood": 12 }
+    ]
+  },
+  {
+    "id": "huangtingguangchang",
+    "name": "皇庭广场",
+    "kind": "mall",
+    "hours": "10:00-22:00",
+    "greeting": "皇庭广场就喺会展中心旁，食肆林立，商务聚餐至方便。",
+    "items": [
+      { "name": "餐饮代金券", "price": 50, "satiety": 36, "stamina": 8, "mood": 11 },
+      { "name": "精品咖啡券", "price": 28, "satiety": 4, "stamina": 10, "mood": 12 },
+      { "name": "电影票", "price": 48, "satiety": 0, "stamina": 2, "mood": 15 },
+      { "name": "香薰蜡烛", "price": 88, "satiety": 0, "stamina": 4, "mood": 13 }
+    ]
+  },
+  {
+    "id": "cocopark",
+    "name": "福田 COCO Park",
+    "kind": "mall",
+    "hours": "10:00-22:30",
+    "greeting": "COCO Park 夜生活最旺，购物公园地铁站直达，晚黑嚟叹杯嘢啦。",
+    "items": [
+      { "name": "清吧特调饮品", "price": 58, "satiety": 4, "stamina": 3, "mood": 15 },
+      { "name": "餐饮套餐券", "price": 58, "satiety": 40, "stamina": 9, "mood": 12 },
+      { "name": "潮流卫衣", "price": 159, "satiety": 0, "stamina": 4, "mood": 13 },
+      { "name": "电影票", "price": 52, "satiety": 0, "stamina": 2, "mood": 16 }
+    ]
+  },
+  {
+    "id": "lingzhanzhongxincheng",
+    "name": "领展中心城",
+    "kind": "mall",
+    "hours": "10:00-22:00",
+    "greeting": "中心城家庭客至多，亲子娱乐餐饮样样齐，周日带埋细路嚟玩啦。",
+    "items": [
+      { "name": "亲子乐园门票", "price": 68, "satiety": 0, "stamina": 6, "mood": 16 },
+      { "name": "餐饮套餐券", "price": 48, "satiety": 36, "stamina": 8, "mood": 11 },
+      { "name": "甜品下午茶券", "price": 35, "satiety": 14, "stamina": 4, "mood": 13 },
+      { "name": "生活家居小物", "price": 59, "satiety": 0, "stamina": 3, "mood": 11 }
+    ]
+  },
+  {
+    "id": "pinganjinrongzhongxin",
+    "name": "平安金融中心商场",
+    "kind": "mall",
+    "hours": "10:00-22:00",
+    "greeting": "喺深圳第一高楼脚下行街，打工仔嚟食个商务午餐，仪式感拉满。",
+    "items": [
+      { "name": "商务午市套餐", "price": 62, "satiety": 40, "stamina": 10, "mood": 12 },
+      { "name": "手冲咖啡券", "price": 38, "satiety": 3, "stamina": 12, "mood": 13 },
+      { "name": "观景台门票", "price": 120, "satiety": 0, "stamina": 3, "mood": 16 },
+      { "name": "轻奢香氛", "price": 199, "satiety": 0, "stamina": 4, "mood": 14 }
+    ]
+  },
+  {
+    "id": "xinghedi3kongjian",
+    "name": "星河·第3空间",
+    "kind": "mall",
+    "hours": "10:00-22:00",
+    "greeting": "第3空间潮玩小店多，年轻人嚟打卡影相，逛一日都唔会闷。",
+    "items": [
+      { "name": "潮玩盲盒", "price": 69, "satiety": 0, "stamina": 2, "mood": 15 },
+      { "name": "茶饮券", "price": 20, "satiety": 3, "stamina": 5, "mood": 12 },
+      { "name": "快剪造型", "price": 49, "satiety": 0, "stamina": 6, "mood": 12 },
+      { "name": "小吃套餐", "price": 28, "satiety": 22, "stamina": 5, "mood": 10 }
+    ]
+  },
+  {
+    "id": "xiangmihusijihuagu",
+    "name": "香蜜湖四季花谷",
+    "kind": "mall",
+    "hours": "09:00-21:30",
+    "greeting": "四季花谷周末好热闹，饮茶买花食嘢，一家大细叹个慢活下午。",
+    "items": [
+      { "name": "早茶点心套餐", "price": 58, "satiety": 38, "stamina": 9, "mood": 13 },
+      { "name": "鲜花花束", "price": 68, "satiety": 0, "stamina": 3, "mood": 15 },
+      { "name": "手作甜品", "price": 26, "satiety": 14, "stamina": 3, "mood": 12 },
+      { "name": "新鲜水果茶", "price": 22, "satiety": 4, "stamina": 5, "mood": 12 }
+    ]
+  }
+]

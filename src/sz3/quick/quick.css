@@ -1,0 +1,121 @@
+.sz-quick-bar,.sz-quick-wheel,.sz-quick-feedback{
+  --q-paper:#fff7eaf5;--q-ink:#38273b;--q-muted:#785a58;--q-key:#f2ddd0;
+  --q-accent:#ad432e;--q-active:#ffab8e;--q-edge:#ffd5bc;--q-shadow:#2c172d30;
+  color:var(--q-ink);font-family:inherit;
+  position:fixed;user-select:none;box-sizing:border-box
+}
+html[data-phase=night] :is(.sz-quick-bar,.sz-quick-wheel,.sz-quick-feedback){
+  --q-paper:#201c40f5;--q-ink:#f7f3ff;--q-muted:#cac3e8;--q-key:#42376c;
+  --q-accent:#74eceb;--q-active:#77eeea;--q-edge:#7461ae;--q-shadow:#100b2e57
+}
+.sz-quick-bar{
+  bottom:var(--hud-bottom,16px);right:var(--hud-right,16px);z-index:23;
+  display:flex;flex-direction:column-reverse;align-items:flex-end;gap:6px;
+  font-size:12px;font-weight:600;line-height:1;white-space:nowrap;pointer-events:none
+}
+.sz-quick-tips,.sz-quick-links,.sz-quick-links button{
+  display:flex;align-items:center;gap:6px
+}
+.sz-quick-tips,.sz-quick-links button{
+  border-radius:999px;color:inherit;background:var(--q-paper);
+  border:1px solid var(--q-edge);box-shadow:0 3px 12px var(--q-shadow);
+  padding:5px 10px;font:inherit;box-sizing:border-box
+}
+.sz-quick-links button{
+  pointer-events:auto;cursor:pointer;min-height:32px;padding-inline:11px
+}
+.sz-quick-links button:is(:hover,:focus-visible){background:var(--q-active);color:#242035}
+.sz-quick-links button:focus-visible{outline:2px solid var(--q-accent);outline-offset:2px}
+.sz-quick-tips{gap:10px;font-size:11px}
+.sz-quick-bar kbd{
+  display:inline-grid;place-items:center;min-width:17px;height:18px;padding-inline:3px;
+  box-sizing:border-box;border-radius:5px;font:700 11px/1.1 system-ui;
+  background:var(--q-key);color:var(--q-ink);box-shadow:inset 0 -1px #24133422
+}
+.sz-quick-tips kbd{margin-right:4px}
+body:has(.city-vitals[data-quiet=true]) .sz-quick-tips,
+body:has(dialog[open],.city-drawer,.szd-chat,.sz-fullscreen-note) .sz-quick-bar,
+.city-touch :is(.sz-quick-bar,.sz-quick-wheel,.sz-quick-feedback),body.photo-mode .sz-quick-bar{display:none}
+/* Leave the centre column to vehicle condition, boarding and hand actions. */
+@media(max-width:1599px),(max-height:600px){
+  .sz-quick-extra{display:none}
+  .sz-quick-tips{gap:7px;padding:4px 8px}
+  .sz-quick-tips kbd{margin-right:2px}
+}
+@media(max-width:960px){
+  .sz-quick-tips{flex-direction:column;align-items:flex-start;gap:3px;border-radius:12px;padding:6px 8px}
+  .sz-quick-links button{padding-inline:8px}
+}
+/* Keep the cycling action visible in the narrower desktop layout too.
+   Very small or intentionally quiet layouts still hide the whole bar. */
+.sz-quick-bar[data-near-bike] .sz-quick-extra[data-key=F],
+.sz-quick-bar[data-mode=bicycle] .sz-quick-extra{display:inline-flex;align-items:center}
+@media(min-width:961px) and (max-width:1149px) and (min-height:421px){
+  .sz-quick-bar[data-mode=bicycle] .sz-quick-tips{
+    display:grid;grid-template-columns:repeat(3,max-content);border-radius:14px
+  }
+}
+@media(max-width:700px),(max-height:420px){
+  .sz-quick-tips{display:none}
+}
+@media(max-width:700px){
+  .sz-quick-bar{bottom:calc(var(--hud-bottom,16px) + 82px)}
+  body:has(.szhud-hint) .sz-quick-bar{bottom:calc(var(--hud-bottom,16px) + 132px)}
+}
+.sz-quick-wheel[open]{
+  z-index:60;inset:0;margin:auto;padding:0;border:0;border-radius:50%;
+  --q-size:min(420px,94vw,94dvh);width:var(--q-size);height:var(--q-size);
+  max-width:none;max-height:none;overflow:hidden;background:transparent;
+  filter:drop-shadow(0 8px 15px var(--q-shadow));cursor:default
+}
+.sz-quick-wheel svg{display:block;width:100%;height:100%;outline:none}
+.sz-quick-wheel text{
+  text-anchor:middle;fill:currentColor;font-family:inherit;
+  font-weight:700;font-size:16px;pointer-events:none
+}
+.sz-quick-wheel .sz-quick-code,.sz-quick-wheel .sz-quick-reason{font-size:13px}
+.sz-quick-wheel .sz-quick-mode{font-size:14px;fill:var(--q-accent)}
+.sz-quick-wheel rect{fill:var(--q-key)}
+.sz-quick-rim{fill:#32203955;stroke:var(--q-edge);stroke-width:2}
+.sz-quick-sector,.sz-quick-center{outline:none;cursor:pointer}
+.sz-quick-slice,.sz-quick-center circle{
+  fill:var(--q-paper);stroke:var(--q-edge);stroke-width:1.5;stroke-linejoin:round;
+  transition:fill .1s,stroke .1s
+}
+.sz-quick-slice{stroke:#392740aa;stroke-width:3}
+.sz-quick-icon{
+  fill:none;stroke:var(--q-accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round
+}
+.sz-quick-sector[aria-disabled=true]{cursor:default;color:var(--q-muted)}
+.sz-quick-sector[aria-disabled=true] .sz-quick-icon{stroke:currentColor}
+.sz-quick-sector[aria-disabled=true] .sz-quick-slice{fill:var(--q-key)}
+.sz-quick-projecting,.sz-quick-pinned{display:contents}
+.sz-quick-sector[aria-disabled=false]:is([data-aimed],.sz-quick-pinned :is(:hover,:focus-visible)){
+  color:#242035;--q-fill:var(--q-active);--q-line:currentColor;--q-cap:#ffffff85
+}
+.sz-quick-sector[aria-disabled=false] .sz-quick-slice{fill:var(--q-fill,var(--q-paper))}
+.sz-quick-sector[aria-disabled=false] .sz-quick-icon{stroke:var(--q-line,var(--q-accent))}
+.sz-quick-sector rect{fill:var(--q-cap,var(--q-key))}
+.sz-quick-sector[data-aimed] .sz-quick-slice,
+.sz-quick-pinned .sz-quick-center:is(:hover,:focus-visible) circle{stroke:var(--q-accent);stroke-width:4}
+.sz-quick-projecting .sz-quick-center text{visibility:hidden}
+.sz-quick-feedback{
+  inset:0;margin:auto;width:max-content;height:max-content;z-index:61;pointer-events:none;
+  display:grid;justify-items:center;font-size:min(13px,2.9vw,2.9dvh);
+  font-weight:600;line-height:1.7;white-space:nowrap;color:var(--q-muted)
+}
+.sz-quick-feedback strong{color:var(--q-ink);font-size:1.26em}
+.sz-quick-feedback span:first-child{color:var(--q-accent)}
+@media(prefers-reduced-motion:no-preference){
+  .sz-quick-wheel[open]{animation:sz-quick-enter .105s ease-out}
+  @keyframes sz-quick-enter{from{transform:scale(.965)}}
+}
+@media(prefers-reduced-motion:reduce){
+  .sz-quick-slice,.sz-quick-center circle{transition:none}
+}
+
+.sz-quick-resume{display:none}
+body:has(canvas[data-resume="click"]) .sz-quick-resume{
+  display:inline-block;border:1px solid var(--q-edge);background:var(--q-paper);border-radius:99px;padding:8px 11px
+}
+body:has(canvas[data-resume="click"]) .sz-quick-tips>span:first-child{display:none}

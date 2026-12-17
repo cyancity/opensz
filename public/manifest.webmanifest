@@ -1,0 +1,15 @@
+{
+  "name": "来了就是深圳人 · 福田",
+  "short_name": "OpenSZ",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#081c2d",
+  "background_color": "#081c2d",
+  "icons": [
+    { "src": "./opensz-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./opensz-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./opensz-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

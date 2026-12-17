@@ -1,0 +1,183 @@
+/* 展会签到与引导 · 独立样式（全部使用 ex- 前缀，不修改 work.css） */
+
+/* ---- 开场过场 ---- */
+.ex-intro{width:min(680px,92vw);display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px}
+.ex-intro-stage{width:100%;border-radius:16px;overflow:hidden;border:1px solid rgba(90,218,240,.28);
+  box-shadow:0 18px 50px rgba(0,0,0,.48);background:#0c1c33}
+.ex-intro-svg{display:block;width:100%;height:auto}
+.ex-intro-caption{text-align:center;max-width:560px;animation:ex-fade-up .55s ease-out both}
+.ex-intro-tag{display:inline-block;padding:3px 12px;border-radius:999px;font-size:12px;letter-spacing:.08em;
+  color:#89ecfa;background:rgba(42,199,224,.15);border:1px solid rgba(82,224,242,.35);margin-bottom:6px}
+.ex-intro-caption h2{margin:4px 0;font-size:24px;letter-spacing:.04em}
+.ex-intro-caption p{margin:4px 0 0;font-size:14.5px;opacity:.88;line-height:1.55}
+
+.ex-intro-rise{animation:ex-rise .95s cubic-bezier(.2,.85,.3,1) both}
+.ex-intro-walk-l{animation:ex-walk-l 1.4s ease-out both}
+.ex-intro-walk-r{animation:ex-walk-r 1.4s ease-out both}
+.ex-intro-belt{animation:ex-belt-pop .9s .35s ease-out both;transform-origin:320px 245px}
+.ex-intro.is-reduced *{animation:none!important}
+
+/* ---- 收工卡 ---- */
+.ex-outro{width:min(480px,90vw);padding:24px 28px;border-radius:18px;text-align:center;
+  background:linear-gradient(160deg,rgba(19,38,64,.92),rgba(11,22,38,.96));
+  border:1px solid rgba(72,222,162,.38);box-shadow:0 18px 52px rgba(0,0,0,.5);
+  animation:ex-fade-up .45s ease-out both}
+.ex-outro.is-reduced{animation:none}
+.ex-outro-svg{width:min(280px,78vw);height:auto;display:block;margin:0 auto 10px}
+.ex-outro-badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ex-outro-pill{font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);color:#c8e4f7}
+.ex-outro-pill.is-gold{background:rgba(245,176,65,.18);border-color:rgba(245,190,85,.5);color:#ffe09c}
+.ex-outro h2{margin:4px 0 8px;font-size:22px;color:#eaf9ff}
+.ex-outro p{margin:0;font-size:14px;line-height:1.6;color:#bad4ea}
+
+/* ---- 工作区主体 ---- */
+.ex-root{display:flex;flex-direction:column;height:100%;min-height:0;color:#ecf5ff;background:rgba(10,20,35,.4)}
+.ex-subbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;
+  border-bottom:1px solid rgba(255,255,255,.08);background:rgba(15,28,48,.75);flex-wrap:wrap}
+.ex-subbar-title{display:flex;align-items:center;gap:10px;min-width:0}
+.ex-step-badge{padding:3px 9px;border-radius:6px;font-size:12px;font-weight:700;
+  background:rgba(52,210,230,.16);color:#78ecfa;border:1px solid rgba(52,210,230,.36);white-space:nowrap}
+.ex-subbar-title strong{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-subbar-title span{font-size:12.5px;color:#8eb1d1;white-space:nowrap}
+
+.ex-dots{display:flex;align-items:center;gap:8px}
+.ex-dot{display:flex;align-items:center;gap:5px;font-size:12px;color:#7899b8;padding:3px 9px;border-radius:999px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.ex-dot.is-active{color:#84f0fc;background:rgba(52,210,230,.14);border-color:rgba(52,210,230,.45)}
+.ex-dot.is-done{color:#8bf4c4;background:rgba(57,217,138,.14);border-color:rgba(57,217,138,.4)}
+
+.ex-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:16px;padding:16px 18px;overflow:hidden}
+.ex-visual{display:flex;flex-direction:column;gap:10px;min-height:0}
+.ex-canvas-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;border-radius:14px;
+  overflow:hidden;background:#0a1628;border:1px solid rgba(114,200,232,.2);position:relative}
+.ex-scene-svg{width:100%;height:100%;max-height:100%;display:block}
+.ex-svg-bar{transition:width .35s ease}
+.ex-hotspot{cursor:pointer}
+.ex-hotspot:hover rect{filter:brightness(1.18)}
+.ex-guest-flow{animation:ex-bob 1.5s ease-in-out infinite alternate}
+.ex-root.is-reduced .ex-guest-flow,.ex-root.is-reduced .ex-shake{animation:none!important}
+
+.ex-status-strip{padding:9px 13px;border-radius:10px;font-size:13px;line-height:1.45;
+  background:rgba(21,39,65,.85);border:1px solid rgba(110,164,212,.22);color:#c7dff2}
+.ex-status-strip.is-ok{background:rgba(20,66,52,.78);border-color:rgba(57,217,138,.45);color:#9bf7c9}
+.ex-status-strip.is-warn{background:rgba(82,26,34,.82);border-color:rgba(242,109,109,.55);color:#ffb8b8}
+
+/* ---- 右侧交互控制台 ---- */
+.ex-console{display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto;padding-right:2px}
+.ex-card{padding:15px 16px;border-radius:14px;background:rgba(19,34,56,.82);
+  border:1px solid rgba(132,188,232,.18);display:flex;flex-direction:column;gap:11px}
+.ex-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ex-card-head h3{margin:0;font-size:16px;color:#edf7ff}
+.ex-card-head small{font-size:12px;color:#8cb3d4}
+.ex-prompt{margin:0;font-size:13.5px;line-height:1.58;color:#c2d9ee}
+
+/* 选择题（保留原题对错判断） */
+.ex-choices{display:grid;gap:9px}
+.ex-choice{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:12px 14px;
+  min-height:48px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+  color:#eef7ff;font-size:14.5px;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.ex-choice:hover{background:rgba(52,210,230,.12);border-color:rgba(76,222,240,.42)}
+.ex-choice:active{transform:scale(.99)}
+.ex-choice b{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:13px;
+  background:rgba(52,210,230,.18);color:#78ecfa;flex-shrink:0}
+.ex-choice.is-miss{border-color:#f26d6d;background:rgba(242,109,109,.14)}
+.ex-shake{animation:ex-shake .3s ease}
+
+/* 工牌提示条 + 临时账号按钮 + 数字键盘 */
+.ex-badge-hint{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;
+  border-radius:10px;background:rgba(24,137,163,.16);border:1px solid rgba(54,212,230,.36);font-size:13px}
+.ex-badge-hint strong{color:#84f0fc;font-size:14px;letter-spacing:.04em}
+.ex-pill-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ex-acct-pill{padding:9px 8px;min-height:48px;border-radius:10px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.15);color:#e4f2ff;cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:700}
+.ex-acct-pill small{font-size:10.5px;font-weight:500;color:#93b4d2}
+.ex-acct-pill.is-sel{background:rgba(52,210,230,.2);border-color:#4ae2f5;color:#fff}
+.ex-acct-pill.is-miss{border-color:#f26d6d;background:rgba(242,109,109,.15)}
+
+.ex-pin-slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ex-pin-slot{height:40px;border-radius:9px;display:grid;place-items:center;font-size:18px;font-weight:800;
+  background:#0a1729;border:1px solid rgba(90,156,204,.35);color:#8af1fc}
+.ex-pin-slot.is-filled{border-color:#36d4e6;background:rgba(52,210,230,.12)}
+
+.ex-keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.ex-key{height:42px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);
+  color:#eff8ff;font-size:16px;font-weight:700;cursor:pointer}
+.ex-key:hover{background:rgba(52,210,230,.18);border-color:rgba(76,222,240,.4)}
+.ex-key.is-fn{font-size:13px;font-weight:600;color:#b2d1eb;background:rgba(255,255,255,.04)}
+
+/* 名单同步列表 & 道具布置列表 */
+.ex-list{display:grid;gap:8px}
+.ex-item-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;
+  min-height:50px;border-radius:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+  color:#eef7ff;cursor:pointer;text-align:left}
+.ex-item-btn:hover:not(:disabled){background:rgba(52,210,230,.14);border-color:rgba(72,222,240,.42)}
+.ex-item-btn.is-done{background:rgba(30,110,88,.28);border-color:rgba(57,217,138,.48);cursor:default}
+.ex-item-main{display:flex;flex-direction:column;gap:2px}
+.ex-item-main strong{font-size:14px}
+.ex-item-main small{font-size:12px;color:#93b6d4}
+.ex-item-tag{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap;
+  background:rgba(52,210,230,.16);color:#80eefc}
+.ex-item-btn.is-done .ex-item-tag{background:rgba(57,217,138,.22);color:#8df6c5}
+
+/* 环节 1：来宾分流卡 */
+.ex-visitor-card{padding:13px 14px;border-radius:12px;background:rgba(12,26,45,.9);
+  border:1px solid rgba(90,210,236,.32);display:flex;flex-direction:column;gap:8px}
+.ex-visitor-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ex-visitor-top strong{font-size:16px;color:#f0f9ff}
+.ex-vtag{padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700}
+.ex-vtag.is-book{background:rgba(52,210,230,.2);color:#78effc}
+.ex-vtag.is-walk{background:rgba(245,176,65,.2);color:#ffd585}
+.ex-lane-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex-lane-btn{padding:13px 10px;min-height:54px;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;border:1.5px solid transparent}
+.ex-lane-btn small{font-size:11.5px;font-weight:500;opacity:.85}
+.ex-lane-btn.is-book{background:rgba(24,146,168,.25);border-color:rgba(58,218,238,.55);color:#9ef5ff}
+.ex-lane-btn.is-book:hover{background:rgba(24,146,168,.42)}
+.ex-lane-btn.is-walk{background:rgba(196,126,34,.24);border-color:rgba(245,180,72,.55);color:#ffe09c}
+.ex-lane-btn.is-walk:hover{background:rgba(196,126,34,.4)}
+
+/* 环节 2：签到册清点网格 */
+.ex-roster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ex-guest-chip{padding:9px 8px;min-height:56px;border-radius:10px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.05);color:#e7f3ff;cursor:pointer;display:flex;flex-direction:column;
+  align-items:flex-start;justify-content:center;gap:2px;text-align:left}
+.ex-guest-chip strong{font-size:13px}
+.ex-guest-chip small{font-size:11px;color:#93b4d2}
+.ex-guest-chip.is-arrived{background:rgba(36,110,88,.18);border-color:rgba(66,184,132,.32);color:#b9edd4}
+.ex-guest-chip.is-absent{background:rgba(186,122,38,.16);border-color:rgba(245,176,65,.42)}
+.ex-guest-chip.is-marked{background:rgba(245,176,65,.28);border-color:#ffd073;color:#fff6dc}
+.ex-guest-chip.is-miss{border-color:#f26d6d;background:rgba(242,109,109,.18)}
+
+/* 主操作按钮 */
+.ex-primary{width:100%;padding:12px 16px;min-height:46px;border-radius:11px;border:none;font-size:15px;font-weight:800;
+  cursor:pointer;color:#061a24;background:linear-gradient(135deg,#38d9eb,#4ae8b5);box-shadow:0 6px 18px rgba(48,214,226,.24)}
+.ex-primary:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.ex-primary.is-warm{background:linear-gradient(135deg,#f5b94d,#f08d49);color:#1f1205;box-shadow:0 6px 18px rgba(245,170,70,.24)}
+.ex-progress-line{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.ex-progress-line i{display:block;height:100%;background:linear-gradient(90deg,#34d2e6,#39d98a);transition:width .25s ease}
+
+/* ---- 动效 ---- */
+@keyframes ex-fade-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ex-rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes ex-walk-l{from{opacity:0;transform:translate(-34px,16px)}to{opacity:1;transform:none}}
+@keyframes ex-walk-r{from{opacity:0;transform:translate(34px,16px)}to{opacity:1;transform:none}}
+@keyframes ex-belt-pop{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:scaleX(1)}}
+@keyframes ex-bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+@keyframes ex-shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* ---- 手机竖屏与窄屏适配 ---- */
+@media (max-width:760px){
+  .ex-subbar{padding:8px 12px;gap:6px}
+  .ex-subbar-title span{display:none}
+  .ex-dots{width:100%;justify-content:space-between}
+  .ex-dot{font-size:11px;padding:2px 7px}
+  .ex-layout{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:10px 12px}
+  .ex-canvas-wrap{height:192px;flex:none}
+  .ex-status-strip{padding:7px 10px;font-size:12px}
+  .ex-card{padding:12px}
+  .ex-roster-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .ex-guest-chip{min-height:50px;padding:7px 6px}
+  .ex-key{height:40px}
+}

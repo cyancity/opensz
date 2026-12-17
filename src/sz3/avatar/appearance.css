@@ -1,0 +1,116 @@
+body:has(.portrait-ui) :is(.szhud-status,.szhud-minimap,.szhud-toast,.szhud-legend,.szhud-hints,.szscript-fab){display:none!important}
+.portrait-ui{display:flex;justify-content:flex-end;align-items:flex-start;box-sizing:border-box;padding:calc(16px + env(safe-area-inset-top,0px)) calc(20px + env(safe-area-inset-right,0px)) 0 0}
+.portrait-ui button{border-radius:22px;background:#091a2ce8}
+@media(max-width:680px){.portrait-ui{padding-top:calc(8px + env(safe-area-inset-top,0px))}}
+.av-mask{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);box-sizing:border-box;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.av-mask .av-panel{width:min(950px,96%);height:min(792px,95dvh);max-height:100%;padding:16px 20px 0}
+.av-panel .av-body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 56%;gap:18px;min-height:0}
+.av-mask .av-panel :is(header,footer){flex:none;flex-wrap:nowrap}
+.av-panel .av-sidebar{display:flex;flex-direction:column;min-width:0;min-height:0;container-type:inline-size}
+.av-panel .av-tabs{display:flex;gap:4px;padding:3px;background:#071521;border-radius:12px}
+.av-panel .av-tabs button{flex:1;background:none;border:none;font-weight:600;color:#a5becb}
+.av-panel .av-tabs button[aria-pressed=true]{background:#244059;color:#f0f8ff}
+.av-panel .av-filter{display:flex;gap:7px;flex:none;align-items:center;padding:8px 0}
+.av-panel .av-filter>div{display:flex;gap:4px}
+.av-panel .av-filter button{padding:7px 12px}
+.av-panel .av-filter button[aria-pressed=true]{background:#153d46;border-color:#57bdb0;color:var(--mint)}
+.av-panel .av-filter select{padding:7px 9px;min-width:0}
+.av-panel .av-filter small{margin-left:auto;white-space:nowrap}
+.av-panel .av-cards{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));grid-auto-rows:max-content;gap:7px;align-content:start;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#47677f transparent;padding:2px 4px 3px 2px;min-height:0}
+.av-panel .av-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:6px 0 7px;min-width:0;line-height:1.32;background:radial-gradient(ellipse at 50% 33%,#496579,#233b50 63%,#172c40);border-radius:12px}
+.av-panel .av-card b{font-size:13px;font-weight:600;white-space:nowrap}
+.av-panel .av-card small{font-size:11px;color:#adc3d1}
+.av-panel .av-card:hover{background-color:#2b4e67}
+.av-panel .av-card[aria-pressed=true]{border-color:var(--mint);background:radial-gradient(ellipse at 50% 30%,#547a80,#244c58 58%,#123942);box-shadow:inset 0 0 0 1px var(--mint)}
+.av-panel .av-card:focus-visible{outline:2px solid var(--gold);outline-offset:0}
+.av-panel .av-check{position:absolute;right:6px;top:6px;display:grid;place-items:center;background:var(--mint);color:#0c2a2b;border-radius:50%;height:18px;width:18px;font-weight:800;font-size:13px}
+/* Single atlas of bind-pose renders, in the same order as the catalogue.
+   The live preview remains the only WebGL scene mounted by this dialog. */
+.av-panel .av-thumb{flex:none;height:124px;aspect-ratio:132/290;background-image:url('./looks.webp');background-repeat:no-repeat;background-size:600% 500%;filter:drop-shadow(0 3px 3px #03111a80)}
+.av-panel .av-stage{position:relative;min-height:0;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 85%,#375d68,#243c52 54%,#152b42);border-radius:14px}
+.av-panel .av-stage:active{cursor:grabbing}
+.av-panel .av-stage>div{position:absolute!important;inset:0}
+.av-panel .av-stage button{position:absolute;top:9px;left:9px;padding:5px 10px;background:#10263a99}
+.av-panel .av-stage small{position:absolute;bottom:7px;left:10px;white-space:nowrap;pointer-events:none;text-shadow:0 1px 4px #0c2337}
+.av-panel .av-options{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:0 5px 7px 3px;container-type:inline-size;min-width:0;min-height:0}
+.av-panel .av-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--thin);gap:6px}
+.av-panel .av-row:last-of-type{margin-bottom:10px}
+.av-panel .av-row h3{font-size:13px;white-space:nowrap}
+.av-panel .av-row>div{display:flex;gap:5px}
+.av-panel .av-hair>div{display:grid;grid-template-columns:repeat(4,minmax(43px,1fr))}
+.av-panel .av-row button{padding:6px 10px;white-space:nowrap}
+.av-panel .av-row button[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#1b4046}
+.av-panel .av-palette>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;width:min(100%,294px)}
+.av-panel .av-row .av-swatch{display:grid;place-items:center;gap:3px;padding:5px 0 3px;font-size:12px;line-height:16px;background:transparent;border-color:transparent}
+.av-panel .av-swatch span{display:grid;place-items:center;background:var(--swatch);border-radius:50%;height:24px;width:24px;box-shadow:0 0 0 1px #e0e7f294;color:#fff;font-size:16px;font-weight:800;text-shadow:0 1px 3px #000,0 0 3px #000}
+.av-panel .av-row .av-swatch[aria-pressed=true]{border-color:var(--mint);background:#183941}
+.av-panel .av-swatch[aria-pressed=true] span{position:relative;align-items:end;justify-items:end;box-shadow:0 0 0 1px #ffffff94;font-size:13px;line-height:14px;isolation:isolate}
+.av-panel .av-swatch[aria-pressed=true] span::before{content:'';position:absolute;bottom:-1px;right:-2px;width:16px;height:16px;border-radius:50%;background:#102534;z-index:-1}
+.av-panel .av-row input[type=range]{width:60%;max-width:none;min-width:0;cursor:pointer;margin:0;height:44px;padding:0;accent-color:var(--mint);touch-action:pan-y}
+.av-panel footer{justify-content:space-between;padding:12px 0}
+@container (max-width:397px){
+  .av-panel .av-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .av-panel .av-filter :is(button,select){padding:6px}
+  .av-panel .av-filter{gap:5px}
+  .av-panel .av-card b{font-size:12px}
+  .av-panel .av-thumb{height:105px}
+}
+@container (max-width:315px){
+  .av-panel .av-palette{display:grid;grid-template-columns:1fr;gap:4px}
+  .av-panel .av-palette>div{width:100%;gap:1px}
+  .av-panel .av-row button{padding:6px;font-size:12px}
+  .av-panel .av-filter small{font-size:11px}
+  .av-panel .av-card b{font-size:11px}
+  .av-panel .av-cards{gap:4px}
+}
+@container (max-width:283px){
+  .av-panel .av-filter select{margin-left:auto}
+  .av-panel .av-row>div{flex-wrap:wrap;justify-content:flex-end}
+  .av-panel .av-row{flex-wrap:wrap}
+}
+@container (max-width:252px){
+  .av-panel .av-filter small{display:none}
+  .av-panel .av-row{display:grid;grid-template-columns:1fr;gap:4px}
+  .av-panel .av-row input[type=range]{width:100%}
+  .av-panel .av-palette>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (any-pointer:coarse),(max-width:750px){
+  .av-mask .av-panel :is(button,select){min-height:44px;min-width:44px}
+  .av-mask .av-panel .av-swatch{min-width:0}
+  .av-mask .av-panel{padding:10px 12px 0}
+  .av-panel .av-options{scroll-padding-block:6px}
+  .av-panel .av-row{padding:6px 0}
+  .av-panel .av-filter{padding:5px 0}
+  .av-mask .av-panel header{margin-bottom:6px}
+  .av-panel footer{padding:7px 0}
+}
+@media(max-width:750px){
+  .av-panel .av-body{gap:10px}
+  .av-panel .av-row button{font-size:12px;padding:6px 7px}
+}
+@media(max-width:660px) and (orientation:portrait){
+  .av-panel .av-body{display:flex;flex-direction:column}
+  .av-panel .av-stage{height:min(31dvh,41%);flex:none}
+  .av-panel .av-sidebar{flex:1}
+  .av-panel .av-row{padding:5px 0}
+  .av-mask .av-panel header h2{font-size:18px;letter-spacing:0}
+  .av-panel header span{font-size:12px}
+  .av-panel .av-tabs button{padding:5px 0}
+}
+@media(max-width:380px){
+  .av-panel footer small{display:none}
+  .av-panel .av-stage{height:27dvh}
+  .av-mask .av-panel header h2{font-size:16px}
+  .av-panel .av-thumb{height:94px}
+  .av-panel .av-card small{display:none}
+}
+@media(max-height:520px){
+  .av-mask .av-panel{padding:5px 10px 0}
+  .av-mask .av-panel header{margin-bottom:4px}
+  .av-panel footer{padding:5px 0}
+  .av-panel .av-thumb{height:clamp(60px,calc(95dvh - 264px),110px)}
+  .av-panel .av-card{padding:4px 0 6px}
+  .av-panel .av-card small{display:none}
+  .av-panel .av-filter{padding:4px 0}
+  .av-panel .av-body{gap:9px}
+}

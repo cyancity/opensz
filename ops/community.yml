@@ -1,0 +1,56 @@
+# Install only in the sanitized public GitHub repository.
+name: Community mirror
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17,47 * * * *"
+permissions:
+  contents: read
+concurrency:
+  group: community-mirror
+  cancel-in-progress: false
+jobs:
+  public-code:
+    if: github.event_name != 'schedule' && github.ref == 'refs/heads/main' && vars.ENABLE_CITY_SYNC == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Advance Gitee main only on a fast forward
+        env:
+          DEST: ${{ vars.CITY_GITEE_REPO }}
+          GITEE_PUSH: ${{ secrets.CITY_GITEE_PUSH }}
+        shell: bash
+        run: |
+          set -eu
+          [[ "$DEST" =~ ^[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+$ && "$DEST" != *..* ]]
+          test -n "$GITEE_PUSH"
+          test "$(node -p 'require("./package.json").name')" = opensz
+          git -c credential.helper= -c 'credential.helper=!f(){ if [ "$1" = get ]; then printf "username=oauth2\npassword=%s\n" "$GITEE_PUSH"; fi; }; f' \
+            -c http.followRedirects=false push "https://gitee.com/$DEST.git" HEAD:refs/heads/main
+  intake:
+    if: github.event_name != 'push' && github.ref == 'refs/heads/main' && vars.ENABLE_CITY_SYNC == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node tools/mirror.mjs --remote --apply
+        env:
+          MIRROR_ALLOWED_REPO: ${{ vars.CITY_GITEE_REPO }}
+          MIRROR_GITHUB_REPO: ${{ github.repository }}
+          MIRROR_BOT_ID: ${{ vars.CITY_BOT_USER_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITEE_TOKEN: ${{ secrets.CITY_GITEE_READ }}

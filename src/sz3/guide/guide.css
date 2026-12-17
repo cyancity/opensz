@@ -1,0 +1,113 @@
+.city-street .sz-guide {
+  --guide-left: env(safe-area-inset-left, 0px);
+  --guide-right: env(safe-area-inset-right, 0px);
+  --guide-inset: max(var(--guide-left), var(--guide-right));
+  --guide-gap: 14px;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0px) var(--guide-right) env(safe-area-inset-bottom, 0px) var(--guide-left);
+  z-index: 21;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  color: #fff;
+  font: 600 14px/1.45 "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.sz-guide *, .sz-guide *::after { pointer-events: none }
+.sz-guide[hidden], .sz-guide [hidden] { display: none }
+.sz-guide-tip, .sz-guide-marker {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: rgba(28, 32, 57, .9);
+  border: 1px solid rgba(255,255,255,.34);
+  box-shadow: 0 2px 8px #1213274a;
+}
+.sz-guide-tip {
+  top: var(--guide-top, calc(env(safe-area-inset-top, 0px) + 96px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(424px, 100% - 2 * (var(--guide-inset) + var(--guide-gap)));
+  padding: 8px 16px;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+/* Wrap at phrase boundaries first, but allow a long vehicle name to fit. */
+.sz-guide-tip > span { display: inline-block; max-width: 100%; vertical-align: top }
+/* The shared portrait HUD reserves room for the enforcement badge. A live
+   toast can extend below that baseline, especially when its text wraps. */
+html body .city-street .sz-guide .sz-guide-tip[data-id] {
+  top: max(var(--guide-top, 0px), var(--hud-notice, 0px));
+  /* A measured lane is only needed when the rendered lines reach a key. */
+  left: var(--guide-center, 50%);
+  max-width: min(var(--guide-width, 424px), 100% - 2 * (var(--guide-inset) + var(--guide-gap)));
+  margin-top: var(--guide-drop, 0px);
+}
+@media (orientation:landscape) and (max-height:610px) {
+  html body .city-street .sz-guide .sz-guide-tip:is([data-id=rules],[data-id=gas],[data-id=brake],[data-id=exit]){
+    top:var(--guide-road,max(var(--guide-top,0px),var(--hud-notice,0px)));
+    line-height:1.32; font-size:13px; padding:8px 12px; border-radius:18px
+  }
+}
+@media (max-width: 600px) and (max-height: 619px) {
+  .city-street .sz-guide {
+    --hud-notice: calc(var(--hud-top, 12px) + clamp(84px, 21vmin, 118px) + 44px);
+  }
+}
+.sz-guide-tip[data-id="arrival"] { border-color: #8bf5da; color: #cdfff3 }
+.sz-guide-tip[data-id="rules"] { border-color: #ffc584 }
+/* Hide during the frame between toast insertion and measurement. Only an
+   arrival can share the screen, below the measured bottom of that toast. */
+.city-street:has(.szhud-toast) .sz-guide:not([data-toast]) .sz-guide-tip,
+.city-street:has(.szhud-toast) .sz-guide-tip:not([data-id="arrival"]) { visibility: hidden }
+.city-street:has(.szhud-toast[data-arrival="false"]) .sz-guide[data-toast] .sz-guide-tip[data-id="arrival"] {
+  display: block;
+}
+.sz-guide-marker {
+  --ink: #ffc496;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  border-color: var(--ink);
+}
+.sz-guide-marker[data-kind="car"] { --ink: #8bf5da }
+.sz-guide-marker[data-kind="person"] { --ink: #cfc1ff }
+.sz-guide-marker svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sz-guide-marker:not([data-edge]) svg + svg,
+.sz-guide-marker[data-edge] svg:first-child { display: none }
+.sz-guide-marker[data-edge] svg + svg { transform: rotate(var(--direction)) }
+.sz-guide-marker:not([data-edge])::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  border: 5px solid transparent;
+  border-top-color: var(--ink);
+}
+@media (orientation: portrait) and (max-width: 600px) {
+  .city-street .sz-guide { --guide-gap: 12px; font-size: 13px }
+  .sz-guide-tip { padding: 7px 12px; border-radius: 18px }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .city-street .sz-guide { --guide-gap: 22px; font-size: 12px }
+  .sz-guide-tip { padding: 5px 12px }
+  .sz-guide-marker { padding: 3px 7px }
+}

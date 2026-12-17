@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "私下报告安全问题 / Report a security concern privately"
+    url: https://github.com/cyancity/opensz/security/policy
+    about: "怀疑存在泄露或越权时，先看报告方式。Read these instructions before sharing sensitive details."
+  - name: "如何参与 / How to contribute"
+    url: https://github.com/cyancity/opensz/blob/main/CONTRIBUTING.md
+    about: "了解试玩、证据、素材许可和提交步骤。Find play tests, evidence, asset licensing and PR guidance in Chinese and English."

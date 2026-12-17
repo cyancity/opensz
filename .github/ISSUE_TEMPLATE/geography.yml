@@ -1,0 +1,40 @@
+name: "地理纠偏 / Correct a place"
+description: "路口、入口、楼层、距离或地标与现实不符。Flag an inaccurate street, entrance, level, distance or landmark."
+title: "[Map] "
+labels: ["geography"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        每次报告一个地点。地图按钮失灵请选择“报告故障”。
+        Report one place at a time. Use the bug form for broken controls.
+
+        **内容公开。** 用脱敏文字写公共地标和朝向即可。勿分享真实定位、行程、个人信息、原始反馈 JSON、直连邀请、回执码或网络地址。
+        **This report is public.** A redacted description with a public landmark and direction is enough. Omit your location, travel history, personal information, raw feedback JSON, direct connection invites, reply codes and network addresses.
+  - type: textarea
+    id: location
+    attributes:
+      label: "公共地标与朝向 / Landmark and direction"
+      description: "从哪儿出发，往哪看？如果给坐标，请注明游戏坐标或坐标系。Where are you looking from and in which direction? Identify the coordinate system if known."
+      placeholder: "福华三路南侧，面向会展中心北门。South side of Fuhua 3rd Road, facing the north entrance of the Futian exhibition center."
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: "游戏里看到的情况 / In the game"
+      description: "哪里不对？可写行走路线、楼层或相对距离。Describe the mismatch, including the route or level if relevant."
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: "现场情况与核对方法 / On site and how to check"
+      description: "实际顺序、高低关系或方向是什么？标出观察日期和不确定的地方。Give the correct order, level or direction. Mention the observation date and any uncertainty."
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "参考资料（可选） / References (optional)"
+      description: "可贴官方介绍或开放地图链接。如自愿附图，只附有权分享、已裁剪并脱敏的副本，去掉地址栏、通知、人脸、车牌和定位元数据。Link a public venue page or open map object. Optional images must be cropped, redacted copies you have permission to share. Remove address bars, notifications, faces, plates and location metadata."

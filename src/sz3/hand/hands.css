@@ -1,0 +1,279 @@
+/* Street purchases, pocket and phone share the same glass surface. */
+.hand-shop,.hand-phone,.hand-receipt,.hand-actions{
+  --ink:#f4faff;--aqua:#88f3dc;--muted:#c4d2df;--line:#e2f4ff30;
+  color:var(--ink);color-scheme:dark;box-sizing:border-box;
+  font:500 14px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;pointer-events:auto;
+  background:#1b3046df;border:1px solid #f4fbff54;
+  box-shadow:0 5px 18px #00162838;
+  backdrop-filter:blur(20px) saturate(1.27);-webkit-backdrop-filter:blur(20px) saturate(1.27)
+}
+:is(.hand-shop,.hand-phone,.hand-actions) :is(button,a){
+  color:inherit;font:inherit;border:none;background:none;text-decoration:none;cursor:pointer;
+  align-items:center;justify-content:center;display:inline-flex;transition:filter .12s,background-color .12s,transform .12s;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation
+}
+:is(.hand-shop,.hand-phone,.hand-actions) :is(button,a):focus-visible{outline:3px solid #a8f8ff;outline-offset:1px}
+:is(.hand-shop,.hand-phone,.hand-actions) :is(button,a):active:not(:disabled){transform:scale(.96)}
+:is(.hand-shop,.hand-phone,.hand-actions) button:disabled{cursor:default}
+:is(.hand-shop,.hand-phone){padding:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  margin:auto;max-height:calc(100dvh - 28px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  max-width:calc(100vw - 24px - env(safe-area-inset-right) - env(safe-area-inset-left));outline:none}
+/* Keep the glass shell stable during camera switches and animate the receipt itself. */
+.hand-shop{border-radius:26px;width:444px}
+.hand-sheet{padding:23px}
+.hand-shop::backdrop{background:#06132466}
+.hand-phone::backdrop{background:#0a182517}
+:is(.hand-shop,.hand-phone) header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+:is(.hand-shop,.hand-phone) h2{color:var(--ink);font-weight:750;margin:0;font-size:22px;line-height:1.35}
+:is(.hand-shop,.hand-phone) small{font-size:12px;letter-spacing:.04em;color:var(--aqua)}
+:is(.hand-shop,.hand-phone) p{font-size:12px;line-height:1.6;color:var(--muted);margin:14px 0 0}
+:is(.hand-shop,.hand-phone) p[role=alert]{color:#ffd3a7}
+:is(.hand-shop,.hand-phone) .hand-x{border-radius:50%;width:40px;height:40px;padding:0;background:#ffffff17;flex-shrink:0}
+.hand-credit{display:flex;align-items:center;justify-content:space-between;color:var(--muted);margin:18px 0 6px}
+.hand-credit b{color:var(--aqua);font-weight:720;font-size:18px}
+.hand-row{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:15px 0}
+.hand-row:last-child{border-bottom:1px solid var(--line)}
+.hand-row>div{flex:1;min-width:0}
+.hand-row strong{font-weight:650;font-size:16px}
+.hand-row p{margin:3px 0 0;line-height:1.45;text-wrap:pretty}
+.hand-row p span{display:inline-block;white-space:nowrap;margin-right:8px}
+.hand-row p span:last-child{margin-right:0}
+.hand-row i,.hand-receipt i,.phone-app i{
+  display:grid;place-items:center;flex-shrink:0;border:1px solid #fff2;
+  width:44px;height:44px;border-radius:15px;
+  background:linear-gradient(145deg,#ffffff30,#ffffff02),color-mix(in srgb,var(--swatch) 67%,#17324c);
+  outline:1px solid #ffffff26;outline-offset:-1px
+}
+.hand-row button,.hand-shop .hand-link,.phone-save a,.phone-save button{
+  border-radius:14px;padding:0 15px;min-height:44px;font-size:14px;font-weight:700;white-space:nowrap;
+  background:linear-gradient(150deg,#adffeb,#76e8d4);color:#092c30
+}
+.hand-row button:disabled{background:#ffffff13;color:#d4ddec;box-shadow:none}
+.hand-shop .hand-link{margin-top:12px;width:100%;box-sizing:border-box}
+body .city-vitals[hidden]{display:none!important}
+.hand-figure{font-variant-numeric:tabular-nums}
+.hand-delta{position:absolute;pointer-events:none;left:calc(100% + 6px);white-space:nowrap;padding:6px 10px;
+  border-radius:28px;background:#391d18ed;color:#ffb19e;font-size:15px;font-weight:750;
+  animation:hand-count 1.46s ease-out forwards;box-shadow:0 4px 16px #001b372b}
+.hand-delta[data-credit=true]{color:#a8ffde;background:#123934ed}
+.hand-receipt,.hand-actions{position:fixed;z-index:32;left:50%;translate:-50% 0;display:flex;align-items:center}
+.hand-receipt{
+  top:calc(var(--city-top,14px) + 59px);pointer-events:none;border-radius:20px;min-width:200px;
+  max-width:min(94vw,400px);gap:13px;padding:12px 19px 12px 14px;
+  animation:hand-confirm 2.7s both
+}
+.hand-receipt i{width:34px;height:34px;border-radius:50%;background:var(--aqua);color:#124538;animation:hand-tick .42s ease-out}
+.hand-receipt p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.hand-receipt strong{font-weight:700;color:var(--aqua);font-size:15px}
+.hand-actions{bottom:calc(var(--city-bottom,14px) + 66px);padding:4px;border-radius:26px;gap:2px;white-space:nowrap}
+.hand-actions span{width:34px;display:grid;place-items:center;color:var(--aqua)}
+.hand-actions button{min-height:38px;padding:0 11px;font-size:13px;border-radius:22px;gap:5px;font-weight:650}
+.hand-actions button:first-of-type{background:#aeffed;color:#113334}
+.hand-actions button:disabled{opacity:.56}
+.hand-actions kbd{font:600 11px system-ui;opacity:.78;line-height:16px;padding:0 4px;border-radius:5px;border:1px solid}
+body:has(.city-drawer,.life-track,.sfb[open]) .hand-actions{display:none}
+@keyframes hand-count{0%{opacity:0;transform:translateY(12px)}15%,74%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-12px)}}
+@keyframes hand-tick{0%{transform:scale(.5) rotate(-14deg)}65%{transform:scale(1.09)}}
+@keyframes hand-confirm{0%{opacity:0;transform:translateY(-10px) scale(.96)}9%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+
+.stroll-window{
+  --book-h:calc(100dvh - max(10px,env(safe-area-inset-top)) - max(10px,env(safe-area-inset-bottom)));
+  max-width:none;max-height:var(--book-h);margin:auto;inset:env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:auto;scrollbar-width:none;
+  padding:0;border:none;pointer-events:auto;background:transparent;color:#fff;
+  box-sizing:border-box;width:min(720px,calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 24px))
+}
+.stroll-window::backdrop{background:#0613265c}
+.stroll-window button{touch-action:manipulation}
+.stroll-note{display:flex;justify-content:center;align-items:center;gap:14px;border-radius:20px;background:#102638f7;padding:20px;color:#ecf8ff}
+.stroll-note button{min-height:44px;background:#8beed7;color:#163646;border:none;border-radius:14px;cursor:pointer;padding:8px 16px}
+.hand-phone{
+  width:304px;margin-right:max(5vw,calc(env(safe-area-inset-right) + 16px));
+  border-radius:38px;border:3px solid #8298ac;
+  background:#142c40f5;box-shadow:0 14px 44px #00162855
+}
+@media(min-width:701px){
+  .hand-phone[data-first=true]{margin-right:auto;margin-left:max(5vw,calc(env(safe-area-inset-left) + 16px))}
+}
+.phone-body{padding:18px 20px 28px;min-height:340px}
+.phone-body:after{position:absolute;bottom:9px;content:"";height:4px;width:82px;border-radius:3px;left:50%;translate:-50% 0;background:#ffffff96}
+.hand-phone:not([data-page=start]) .phone-body:after{display:none}
+.phone-status{position:relative;display:flex;justify-content:space-between;font-size:12px;align-items:center;padding:0 8px;color:#dcebf5;margin-bottom:15px}
+.phone-status:after{position:absolute;left:50%;translate:-50%;content:"";border-radius:20px;background:#0c1521;width:67px;height:16px}
+.hand-phone h2{font-size:18px;flex:1}
+.hand-phone header{margin-bottom:13px}
+.hand-phone .phone-money{box-sizing:border-box;padding:16px 17px;display:block;text-align:left;
+  color:#eafff9;width:100%;background:linear-gradient(122deg,#168476,#145655);border:1px solid #bcffff44;
+  box-shadow:inset 0 1px 1px #dbfffb40;border-radius:20px}
+.phone-money span{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+.phone-money b{font-size:28px;letter-spacing:.015em}
+.phone-apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:19px -5px 0}
+.phone-apps .phone-app{padding:0;min-width:0;flex-direction:column;gap:6px;font-size:12px;font-weight:600;white-space:nowrap}
+.phone-apps .app-pin i{background:linear-gradient(142deg,#f2ab4f,#b75322)}
+.phone-app i{width:48px;height:48px;background:linear-gradient(142deg,#4fd4ba,#118879);color:white}
+.app-bag i{background:linear-gradient(142deg,#ffa87e,#e05f45)}
+.app-photo i{background:linear-gradient(142deg,#76b5f5,#4066ac)}
+.hand-phone .phone-line{display:flex;justify-content:space-between;text-align:left;width:100%;border-top:1px solid var(--line);
+  gap:9px;min-height:54px;align-items:center;padding:8px 1px;box-sizing:border-box;font-size:14px}
+.hand-phone[data-page=start] .phone-line{margin-top:13px;border:none;background:#ffffff0f;border-radius:15px;padding:10px 13px}
+.phone-line span{flex:1}
+.phone-line b{color:var(--aqua);white-space:nowrap;font-size:13px}
+.phone-line b[data-credit=false]{color:#ffb69e}
+.phone-line small{display:block;color:var(--muted);letter-spacing:0}
+.phone-body p+.phone-line{margin-top:8px}
+.phone-friends input{width:100%;box-sizing:border-box;padding:9px;border:1px solid var(--line);border-radius:10px;font-size:16px}
+.phone-shot{display:block;width:100%;max-height:40dvh;object-fit:contain;background:#06142499}
+.phone-save{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.phone-save button{background:#ffffff19;color:var(--ink)}
+.hand-phone .phone-flash{position:absolute;inset:0;display:grid;place-items:center;animation:hand-flash .48s ease-out;background:#07162499}
+@keyframes hand-flash{0%,52%{background:#07162499}68%{background:white}100%{background:#07162499}}
+@media (hover:hover){
+  :is(.hand-shop,.hand-phone,.hand-actions) :is(button,a):hover:not(:disabled){filter:brightness(1.12);background-color:#ffffff1e}
+  .hand-actions button:first-of-type:hover:not(:disabled){background-color:#a2f7e6}
+}
+.city-touch .hand-actions kbd{display:none}
+.city-touch .hand-actions button{min-height:44px}
+@media(max-width:700px){
+  .hand-phone{margin:auto}
+  .hand-phone[data-first=true]{margin-top:calc(12px + env(safe-area-inset-top))}
+  .hand-sheet{padding:18px}
+  .hand-sheet h2{font-size:19px}
+  .hand-row{gap:9px;padding:12px 0}
+  .hand-row i{width:38px;height:38px}
+  .hand-row strong{font-size:14px}
+  .hand-row button{padding:0 10px;font-size:13px}
+  .hand-receipt{top:calc(var(--city-top,14px) + 118px);width:max-content;padding:9px 14px;gap:10px}
+  .hand-receipt strong{font-size:14px}
+  .hand-actions{bottom:calc(var(--city-bottom,14px) + 50px)}
+  .hand-actions button{padding:0 9px}
+  .hand-actions span{width:27px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .hand-sheet{padding:14px 20px}
+  .hand-sheet h2{font-size:18px}
+  .hand-sheet header small,.phone-status,.phone-body:after{display:none}
+  .hand-credit{margin:4px 0}
+  .hand-row{padding:7px 0}
+  .hand-row strong{font-size:14px}
+  .hand-sheet>p{margin:8px 0 0}
+  .hand-phone{margin-right:calc(env(safe-area-inset-right) + 19px);border-radius:27px}
+  .phone-body{padding:12px 17px 16px;min-height:0}
+  .hand-phone .phone-money{padding:8px 14px}
+  .phone-money b{font-size:22px}
+  .hand-phone header{margin-bottom:6px}
+  .hand-phone[data-page=start] .phone-line{margin-top:6px;padding:6px 11px}
+  .phone-apps{margin-top:8px}
+  .phone-app i{width:41px;height:41px}
+  .hand-receipt{top:calc(var(--city-top,12px) + 5px);width:max-content;padding:7px 12px}
+  .hand-actions{bottom:calc(var(--city-bottom,12px) + 48px)}
+  .hand-actions button{padding:0 8px}
+}
+/* Keep every action clear of both thumbs, including 320px phones. */
+@media (max-width:610px) and (orientation:portrait) {
+  .city-touch .hand-actions{bottom:calc(env(safe-area-inset-bottom) + clamp(150px,38vmin,204px))}
+  .city-touch .hand-actions button{padding-inline:12px}
+  .city-touch .hand-delta{left:70%;top:calc(100% + 5px)}
+  .city-touch .hand-receipt{min-width:min(232px,90vw)}
+}
+@media (orientation:landscape) and (max-height:560px) {
+  .city-touch .hand-actions{bottom:calc(env(safe-area-inset-bottom) + 9px)}
+}
+html.city-touch .sz-touch-actions button[data-place] span{font-size:clamp(10px,2.75vmin,12px);font-weight:700;white-space:nowrap}
+.hand-actions[data-first=true]{transition:opacity .15s}
+.hand-actions[data-first=true]:is([data-using=sip],[data-using=shake],[data-using=lift],[data-using=eat]){opacity:0;pointer-events:none}
+@media (max-width:610px) and (orientation:portrait){
+  .city-touch .hand-actions[data-first=true]{translate:0 0;left:var(--city-left,12px)}
+  .city-touch .hand-actions[data-first=true][data-side=left]{left:auto;right:var(--city-right,12px)}
+  .city-touch .hand-actions[data-first=true] button{padding-inline:9px}
+  .city-touch .hand-actions[data-first=true][data-side=right] span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .hand-actions[data-first=true]{transition:none}
+  .hand-receipt,.hand-receipt i,.hand-delta,.hand-phone .phone-flash{animation:none}
+}
+
+.hand-receipt > div{min-width:0;text-wrap:balance}
+.hand-receipt p span{display:inline-block;white-space:nowrap}
+.hand-actions [data-action=cycle] {position:relative;background:#9ad8dd24}
+.hand-actions [data-action=cycle] i {
+  position:absolute;top:-3px;right:1px;
+  width:15px;line-height:15px;font:700 11px/15px system-ui;
+  border-radius:50%;color:#112a31;background:var(--aqua)
+}
+.hand-actions .hand-selected {
+  pointer-events:none;position:absolute;bottom:calc(100% + 4px);left:50%;translate:-50% 0;
+  width:max-content;max-width:100%;box-sizing:border-box;text-align:center;
+  white-space:normal;text-wrap:balance;line-break:strict;word-break:keep-all;overflow-wrap:break-word;
+  border-radius:13px;background:#102333ee;color:#e7fff8;padding:3px 9px;
+  font-size:12px;animation:hand-confirm 2s both
+}
+html.city-touch body .hand-actions[data-first][data-multi] button {
+  min-width:44px;padding-inline:4px!important;font-size:12px;font-weight:650
+}
+/* A 130% stick and jump key leave only 179 px at 568 × 320. Keep four
+   full targets below the contextual car key, offset toward the joystick. */
+html.city-touch:has(.sz-touch[data-compact=true]) body .hand-actions[data-first][data-multi] {
+  --hand-nudge:-17px;
+  display:grid;grid-template-columns:repeat(2,44px);grid-auto-rows:44px;
+  gap:1px;padding:0 5px;border-radius:18px;
+  left:calc(env(safe-area-inset-left,0px) + var(--touch-hand-x,50%) + var(--hand-nudge))!important;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 3px)!important
+}
+html.city-touch:has(.sz-touch[data-compact=true][data-mirror=true]) body .hand-actions[data-first][data-multi] {
+  --hand-nudge:17px
+}
+@media (prefers-reduced-motion:reduce) {
+  .hand-actions .hand-selected {animation:none}
+}
+.hand-phone[data-page=view]{
+  max-width:none;width:100%;height:100%;max-height:none;border:0;margin:0;inset:0;border-radius:0;
+  backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;animation:none;overflow:hidden;background:transparent
+}
+.hand-phone[data-page=view]::backdrop{background:transparent}
+.phone-frame{position:absolute;inset:0;cursor:grab;touch-action:none}
+.phone-frame:active{cursor:grabbing}
+.hand-phone[data-clean=true] .phone-frame>*,.hand-phone[data-clean=true] .phone-flash{display:none}
+.hand-phone .frame-stick{position:absolute;z-index:auto;bottom:env(safe-area-inset-bottom);top:auto;height:0}
+.hand-phone .frame-last{
+  position:absolute;right:calc(env(safe-area-inset-right) + 16px);top:calc(env(safe-area-inset-top) + 14px);
+  display:flex;flex-direction:column;align-items:center;padding:4px 5px 0;background:#10263bcc;
+  border:1px solid #fff5;border-radius:14px;font-size:12px;color:white
+}
+.frame-last img{display:block;width:72px;height:46px;object-fit:cover;border-radius:10px}
+.hand-phone .frame-last button{padding:0}
+.frame-last a{min-height:36px}
+@media (orientation:portrait){
+  .hand-phone .frame-stick{bottom:calc(env(safe-area-inset-bottom) + 96px)}
+}
+@media (max-width:680px){
+  .hand-phone .frame-last{top:calc(env(safe-area-inset-top) + 64px)}
+  .hand-phone .frame-note{white-space:normal;max-width:calc(100% - 42px);width:max-content;text-align:center}
+}
+@media (orientation:landscape) and (max-height:560px){
+  .hand-phone .frame-last{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);right:calc(env(safe-area-inset-right) + 110px)}
+}
+.frame-guide{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent calc(33.33% - .5px),#fff5 33.33%,transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),#fff5 66.66%,transparent calc(66.66% + .5px)),
+  linear-gradient(0deg,transparent calc(33.33% - .5px),#fff5 33.33%,transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),#fff5 66.66%,transparent calc(66.66% + .5px))}
+.phone-frame[data-square=true][data-close=true] .frame-guide{
+  inset:50% 0 auto;translate:0 -50%;aspect-ratio:1;outline:1px solid #ffffffab;
+  box-shadow:0 0 0 150vmax rgb(6 17 31 / 76%);
+}
+.phone-frame[data-square=true][data-close=true] .frame-guide:before{
+  content:"近景 · 1∶1";position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50% 0;
+  font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 4px #1119
+}
+.frame-guide:after{content:"";position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:44px;height:44px;border:1px solid #fff6b5;border-radius:12px;box-shadow:0 0 2px #11233966}
+.frame-controls,.frame-note{position:absolute;left:50%;translate:-50% 0;display:flex;align-items:center;
+  gap:14px;padding:8px 14px;border-radius:40px;color:white;border:1px solid #fff4;background:#10263baf;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);white-space:nowrap}
+.frame-note{top:calc(env(safe-area-inset-top) + 14px);font-size:13px;pointer-events:none}
+.frame-controls{bottom:calc(env(safe-area-inset-bottom) + 14px)}
+.frame-controls .frame-secondary{min-height:44px;min-width:52px;border-radius:20px;font-weight:650}
+.frame-controls .frame-shutter{border:3px solid #21374a;outline:2px solid white;border-radius:50%;background:#fff;color:#233648;width:58px;height:58px}
+.frame-controls .frame-shutter:active:not(:disabled){background:#84eddb}
+.frame-controls .frame-shutter:hover:not(:disabled){background:#ddfffb!important}
+@media (orientation:landscape) and (max-height:560px){
+  .frame-controls{flex-direction:column;left:auto;right:calc(env(safe-area-inset-right) + 15px);bottom:auto;top:50%;translate:0 -50%;padding:8px;gap:10px}
+}

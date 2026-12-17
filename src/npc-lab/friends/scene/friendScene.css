@@ -1,0 +1,161 @@
+/* 交换游戏名片过场。顶层 popover，覆盖整屏；点任意处或 Esc/Enter/空格跳过。 */
+.nearby-talk[open][data-scene]{visibility:hidden}
+.friend-scene{
+  --fs-bar:clamp(34px,8.5vh,84px);
+  --fs-x:27vw;--fs-y:52vh;--fs-h:clamp(220px,48vh,420px);
+  --fs-mint:#8af2db;--fs-ink:#0d3041;--fs-seal:#e0533d;
+  visibility:visible;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;overflow:hidden;box-sizing:border-box;
+  background:radial-gradient(ellipse 75% 70% at 55% 46%,#0000 46%,#020b1499 100%);
+  color:#f5faff;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  font:500 14px/1.45 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  animation:fs-in .28s ease-out both
+}
+.friend-scene::backdrop{background:none}
+.friend-scene *{box-sizing:border-box}
+@media(orientation:portrait),(max-aspect-ratio:1/1){
+  .friend-scene{--fs-x:50vw;--fs-y:69vh;--fs-h:clamp(170px,33vh,290px)}
+}
+@media(orientation:landscape) and (min-aspect-ratio:1/1){
+  .friend-scene[data-side=right]{--fs-x:73vw}
+}
+@media(min-aspect-ratio:1/1) and (max-height:520px){
+  .friend-scene{--fs-bar:clamp(28px,9vh,46px);--fs-h:min(62vh,300px);--fs-y:50vh}
+}
+
+/* 上下电影遮幅 */
+.fs-bar{position:absolute;left:0;right:0;height:var(--fs-bar);background:#03080e;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px))}
+.fs-top{top:0;justify-content:flex-end;padding-top:env(safe-area-inset-top,0px);
+  height:calc(var(--fs-bar) + env(safe-area-inset-top,0px));animation:fs-bar-top .42s cubic-bezier(.2,.8,.2,1) both}
+.fs-bottom{bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);
+  height:calc(var(--fs-bar) + env(safe-area-inset-bottom,0px));animation:fs-bar-bottom .42s cubic-bezier(.2,.8,.2,1) both}
+/* 遮幅边缘柔和过渡，压住被遮幅切开的 HUD */
+.fs-top::after,.fs-bottom::before{content:"";position:absolute;left:0;right:0;height:min(48px,7vh);pointer-events:none}
+.fs-top::after{top:100%;background:linear-gradient(#03080ed9,#03080e00)}
+.fs-bottom::before{bottom:100%;background:linear-gradient(#03080e00,#03080e99)}
+.fs-caption{font-weight:650;letter-spacing:.08em;color:#d6f8ef;font-size:13px}
+.fs-skip{font-size:12px;color:#9fb9c6;white-space:nowrap}
+.fs-skip-touch{display:none}
+.city-touch .friend-scene .fs-skip-keys{display:none}
+.city-touch .friend-scene .fs-skip-touch{display:inline}
+@media(pointer:coarse){.friend-scene .fs-skip-keys{display:none}.friend-scene .fs-skip-touch{display:inline}}
+.friend-scene .fs-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+
+/* 通讯录：名片飞进来时跳一下 */
+.fs-contacts{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 10px;border-radius:99px;
+  background:#ffffff14;border:1px solid #ffffff2e;color:#e9fbf6;font-size:13px;font-weight:650;opacity:0}
+.fs-contacts b{display:inline-block;min-width:22px;padding:0 6px;border-radius:99px;background:var(--fs-mint);
+  color:var(--fs-ink);font-size:12px;text-align:center;scale:0}
+.friend-scene:not([data-phase=scan]) .fs-contacts{animation:fs-fade .3s ease-out both,fs-bump .4s ease-out .86s}
+.friend-scene:not([data-phase=scan]) .fs-contacts b{animation:fs-pop .34s cubic-bezier(.3,1.6,.5,1) .88s both}
+.friend-scene[data-phase=friend] .fs-contacts,.friend-scene[data-phase=friend] .fs-contacts b{animation:none;opacity:1;scale:1}
+
+/* 手机与游戏名片码 */
+.fs-stage{position:absolute;inset:0;pointer-events:none}
+.fs-phone{position:absolute;left:var(--fs-x);top:var(--fs-y);height:var(--fs-h);aspect-ratio:9/18.5;
+  translate:-50% -50%;rotate:-3deg;padding:calc(var(--fs-h)*.024);border-radius:calc(var(--fs-h)*.09);
+  background:linear-gradient(155deg,#3a5162,#13232f 45%,#0a141c);
+  box-shadow:0 22px 60px #01070dc0,inset 0 0 0 1.5px #ffffff3a,inset 0 0 0 4px #0009;
+  animation:fs-rise .62s cubic-bezier(.18,.9,.25,1.08) both}
+.fs-screen{position:relative;height:100%;border-radius:calc(var(--fs-h)*.07);overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--fs-h)*.018);
+  background:radial-gradient(circle at 50% 30%,#f2fffb,#c4f3e6 70%,#9fe6d3);color:#164d46;text-align:center}
+.fs-screen::before{content:"";position:absolute;top:3.2%;left:50%;width:30%;height:3.4%;translate:-50% 0;
+  border-radius:99px;background:#0b1620}
+.friend-scene .fs-screen small{font-size:calc(var(--fs-h)*.036);font-weight:800;letter-spacing:.18em;color:#1d6457}
+.friend-scene .fs-screen strong{font-size:calc(var(--fs-h)*.062);line-height:1.1;color:#0f3d37}
+.friend-scene .fs-screen>span{font-size:calc(var(--fs-h)*.036);color:#3c7569}
+.fs-code{position:relative;width:76%;aspect-ratio:1;border-radius:12%;padding:5%;background:#fff;
+  box-shadow:0 6px 18px #0c3b3424,inset 0 0 0 1px #164d4622}
+.fs-code svg{display:block;width:100%;height:100%}
+.fs-scanline{position:absolute;left:4%;right:4%;top:8%;height:3px;border-radius:2px;
+  background:#12ae91;box-shadow:0 0 10px 2px #12ae91aa,0 -14px 18px #12ae9133;
+  animation:fs-sweep .5s ease-in-out .52s infinite alternate}
+.fs-ok{position:absolute;inset:0;margin:auto;width:42%;height:42%;border-radius:50%;
+  background:#12ae91 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/62% no-repeat;
+  box-shadow:0 0 0 5px #ffffffd9,0 6px 16px #0c3b3466;scale:0}
+.fs-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.friend-scene:not([data-phase=scan]) .fs-scanline{animation:none;opacity:0}
+.friend-scene[data-phase=stamp] .fs-flash{animation:fs-flash .42s ease-out both}
+.friend-scene:not([data-phase=scan]) .fs-ok{animation:fs-pop .34s cubic-bezier(.3,1.6,.5,1) .05s both}
+.friend-scene[data-phase=friend] .fs-ok{animation:none;scale:1}
+.friend-scene[data-phase=friend] .fs-phone{animation:fs-drop .36s ease-in both}
+
+/* 名片沿弧线飞向通讯录：外层走横向，内层走纵向 */
+.fs-flight{position:absolute;left:var(--fs-x);top:var(--fs-y);width:0;height:0;
+  animation:fs-fly-x .74s cubic-bezier(.45,0,.3,1) .18s both}
+.fs-card{position:absolute;left:0;top:0;translate:-50% -50%;display:flex;align-items:center;gap:9px;
+  padding:9px 14px 9px 9px;border-radius:14px;background:#f4fffb;color:var(--fs-ink);white-space:nowrap;
+  box-shadow:0 10px 26px #01070d88;animation:fs-fly-y .74s cubic-bezier(.55,0,.85,.4) .18s both}
+.friend-scene .fs-card b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--fs-mint);font-size:18px}
+.friend-scene .fs-card span{display:flex;flex-direction:column;font-size:11px;color:#3c7569;line-height:1.25}
+.friend-scene .fs-card strong{font-size:14px;color:var(--fs-ink)}
+
+/* 印章 */
+.fs-seal{position:absolute;left:var(--fs-x);top:calc(var(--fs-y) + var(--fs-h)*.2);translate:-50% -50%;rotate:-10deg;
+  display:flex;flex-direction:column;align-items:center;padding:7px 14px;border-radius:9px;
+  border:3px solid var(--fs-seal);outline:1.5px solid var(--fs-seal);outline-offset:3px;
+  color:var(--fs-seal);background:#fff6f2e6;font-weight:800;letter-spacing:.16em;line-height:1.2;
+  font-size:clamp(15px,calc(var(--fs-h)*.058),24px);text-shadow:0 0 1px #e0533d88;
+  box-shadow:0 8px 22px #2a0b0640;animation:fs-seal .34s cubic-bezier(.3,1.5,.45,1) .46s both}
+.fs-seal span:last-child{font-size:.78em;letter-spacing:.2em}
+.friend-scene[data-phase=friend] .fs-seal{animation:fs-drop .36s ease-in both;rotate:-10deg}
+
+/* 好友徽标 */
+.fs-friend{position:absolute;left:var(--fs-x);top:var(--fs-y);translate:-50% -50%;width:min(86vw,360px);
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;isolation:isolate}
+.fs-friend::before{content:"";position:absolute;inset:34% -14% -22%;z-index:-1;
+  background:radial-gradient(closest-side,#03111dad,#03111d00);animation:fs-fade .4s ease-out .3s both}
+.fs-badge{position:relative;width:clamp(78px,calc(var(--fs-h)*.3),112px);aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#d9fff5,var(--fs-mint) 62%,#4fcfb5);
+  box-shadow:0 0 0 5px #ffffffd0,0 0 0 9px #8af2db55,0 16px 36px #01070d99;
+  animation:fs-pop .5s cubic-bezier(.3,1.5,.5,1) .12s both}
+.fs-badge::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid var(--fs-mint);
+  animation:fs-ring .8s ease-out .3s both}
+.fs-badge b{font-size:calc(clamp(78px,calc(var(--fs-h)*.3),112px)*.46);font-weight:800;color:var(--fs-ink)}
+.fs-badge svg{position:absolute;right:-6%;bottom:-6%;width:38%;height:38%;
+  animation:fs-pop .38s cubic-bezier(.3,1.7,.5,1) .5s both}
+.fs-badge i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;
+  background:#ffdc8a;rotate:var(--a);animation:fs-spark .7s ease-out .3s both}
+.fs-badge i:nth-of-type(even){background:var(--fs-mint);width:6px;height:6px;margin:-3px}
+.friend-scene .fs-friend p{margin:12px 0 0;font-size:clamp(16px,2.4vh,21px);font-weight:700;color:#fff;
+  text-shadow:0 2px 12px #01070dcc;animation:fs-up .42s ease-out .4s both}
+.friend-scene .fs-friend em{font-style:normal;color:var(--fs-mint)}
+.friend-scene .fs-friend small{font-size:12px;color:#e2f3f8;text-shadow:0 1px 8px #01070dcc;animation:fs-up .42s ease-out .52s both}
+.friend-scene[data-phase=friend]{animation:fs-in .28s ease-out both,fs-out .3s ease-in 1.6s forwards}
+
+/* 减少动态效果：不推镜头、不飞不弹，只做短暂淡入淡出。 */
+.friend-scene[data-reduced],.friend-scene[data-reduced] :is(.fs-bar,.fs-phone,.fs-seal,.fs-badge,.fs-friend p,.fs-friend small){
+  animation:fs-fade .2s ease-out both}
+.friend-scene[data-reduced] .fs-badge::after{animation:none;opacity:0}
+.friend-scene[data-reduced] .fs-badge svg{animation:none}
+.friend-scene[data-reduced] .fs-scanline{animation:none;top:46%}
+.friend-scene[data-reduced]:not([data-phase=scan]) :is(.fs-ok,.fs-contacts b){animation:fs-fade .2s ease-out both;scale:1}
+.friend-scene[data-reduced]:not([data-phase=scan]) .fs-contacts{animation:fs-fade .2s ease-out both}
+.friend-scene[data-reduced][data-phase=stamp] .fs-flash{animation:none}
+.friend-scene[data-reduced][data-phase=friend] :is(.fs-phone,.fs-seal){animation:fs-fade .2s ease-in reverse both}
+.friend-scene[data-reduced][data-phase=friend]{animation:fs-fade .2s ease-out both,fs-out .25s ease-in .85s forwards}
+
+@keyframes fs-in{from{opacity:0}}
+@keyframes fs-out{to{opacity:0}}
+@keyframes fs-fade{from{opacity:0}to{opacity:1}}
+@keyframes fs-bar-top{from{translate:0 -100%}}
+@keyframes fs-bar-bottom{from{translate:0 100%}}
+@keyframes fs-rise{from{translate:-50% 40vh;rotate:-11deg;opacity:0}45%{opacity:1}}
+@keyframes fs-drop{to{translate:-50% 30vh;opacity:0}}
+@keyframes fs-sweep{from{top:8%}to{top:calc(92% - 3px)}}
+@keyframes fs-flash{from{opacity:.85}to{opacity:0}}
+@keyframes fs-pop{from{scale:0}70%{scale:1.14}to{scale:1}}
+@keyframes fs-bump{40%{scale:1.14;background:#8af2db44}}
+@keyframes fs-fly-x{from{translate:0 0}to{translate:var(--fx,40vw) 0}}
+@keyframes fs-fly-y{
+  from{translate:-50% -50%;scale:.6;opacity:0}
+  14%{scale:1.06;opacity:1}
+  to{translate:-50% calc(-50% + var(--fy,-40vh));scale:.26;opacity:.15}
+}
+@keyframes fs-seal{from{scale:2.4;opacity:0;rotate:-24deg}to{scale:1;opacity:1;rotate:-10deg}}
+@keyframes fs-ring{from{scale:.9;opacity:.9}to{scale:1.9;opacity:0}}
+@keyframes fs-spark{from{transform:translateY(0) scale(.4);opacity:0}25%{opacity:1}to{transform:translateY(-78px) scale(1);opacity:0}}
+@keyframes fs-up{from{translate:0 10px;opacity:0}}

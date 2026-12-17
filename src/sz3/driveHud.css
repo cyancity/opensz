@@ -1,0 +1,336 @@
+/* The existing glass shell and safe-area variables also position the
+   boarding and suspension prompts. Scope the instruments to a live car. */
+.sz-ride-gauge {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  line-height:20px;
+}
+.sz-ride-gauge svg { color:var(--hud-ink); flex:none }
+.sz-ride-gauge .sz-ride-kph b { font-size:16px; font-weight:790 }
+.sz-ride-gauge .sz-ride-state {
+  color:var(--hud-ink);
+  background:var(--city-soft);
+  border:var(--city-line);
+  padding:0 5px;
+  line-height:17px;
+  border-radius:7px;
+  font-size:11px;
+}
+.sz-ride-gauge .sz-ride-state:empty { display:none }
+.sz-ride-keys { display:grid; gap:1px; line-height:16px; font-size:11px }
+@media (min-width:701px) and (min-height:421px) {
+  body:has(.sz-quick-bar[data-mode=bicycle] .sz-quick-tips):not(:has(.city-vitals[data-quiet=true])) .sz-ride-extra {
+    display:none;
+  }
+}
+@media (max-width:390px) {
+  .sz-ride-keys { white-space:normal; text-wrap:balance }
+}
+/* 上车提示按动作和车名折行，仪表与故障警告仍各占一行。 */
+.sz-drive-hint.sz-boarding {
+  white-space:normal;
+  text-wrap:balance;
+  line-break:strict;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+.sz-ride-board > span { display:block; max-width:100% }
+html.city-touch body .sz-drive-hint:is(.sz-ride-board,.sz-ride-hud) {
+  /* Safe-area-relative centre of the joystick/button gap. The touch
+     layout already reflects this coordinate for left-handed use. */
+  left:calc(env(safe-area-inset-left,0px) + var(--touch-hand-x,50%))!important;
+  min-height:30px;
+  padding-inline:8px!important;
+}
+@media (orientation:portrait) {
+  html.city-touch body .sz-drive-hint.sz-ride-hud {
+    bottom:calc(env(safe-area-inset-bottom,0px) + var(--touch-hand-bottom,150px) + 12px)!important;
+  }
+  html.city-touch body .sz-drive-hint.sz-ride-board {
+    bottom:calc(env(safe-area-inset-bottom,0px) + var(--touch-hand-bottom,150px) + 75px)!important;
+    max-width:min(230px,62vw);
+  }
+}
+@media (orientation:landscape) {
+  html.city-touch body .sz-drive-hint.sz-ride-board { max-width:min(252px,26vw) }
+  html.city-touch body:has(.hand-actions[data-first]) .sz-drive-hint.sz-ride-board {
+    bottom:calc(env(safe-area-inset-bottom,0px) + 64px)!important;
+  }
+}
+@media (max-width:700px) and (orientation:landscape),(max-width:350px) {
+  html.city-touch body .sz-drive-hint.sz-ride-hud { font-size:11px!important; padding-inline:6px!important }
+  html.city-touch body .sz-ride-gauge { gap:4px }
+  html.city-touch body .sz-ride-gauge:has(.sz-ride-state:not(:empty)) svg { display:none }
+}
+@media (max-width:700px) and (orientation:landscape) {
+  html.city-touch body:has(.hand-actions[data-first]) .sz-drive-hint.sz-ride-board {
+    --ride-offset:-39px;
+    max-width:62px;
+    bottom:calc(env(safe-area-inset-bottom,0px) + 94px)!important;
+    left:calc(env(safe-area-inset-left,0px) + var(--touch-hand-x,50%) + var(--ride-offset))!important;
+  }
+  html.city-touch body:has(.hand-actions[data-first]):has(.sz-touch[data-mirror=true]) .sz-ride-board {
+    --ride-offset:39px;
+  }
+  html.city-touch body:has(.hand-actions[data-first]) .sz-ride-name { display:none }
+  html.city-touch body .sz-ride-gauge:has(.sz-ride-state:not(:empty)) {
+    gap:3px;
+    font-size:10px;
+  }
+  html.city-touch body .sz-ride-gauge:has(.sz-ride-state:not(:empty)) [aria-hidden] { display:none }
+  html.city-touch body .sz-ride-gauge .sz-ride-kph b { font-size:13px }
+  html.city-touch body .sz-ride-gauge .sz-ride-state { border:0; padding-inline:2px; font-size:10px }
+}
+html body .sz-drive-meter .sz-drive-gauge {
+  gap: 6px;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  white-space: nowrap;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.sz-drive-meter .sz-drive-gauge span { font-size: 14px }
+.sz-drive-summary { display:flex; align-items:center; justify-content:center; gap:6px }
+.sz-drive-summary em,.sz-drive-repair { font-style:normal }
+.sz-drive-repair { color:var(--hud-ink); font-size:.92em; font-weight:760 }
+.sz-drive-meter .sz-drive-cluster { display:flex; flex-direction:column; gap:2px; flex:auto }
+.sz-drive-meter .sz-drive-gauge:has(.sz-drive-tach) { align-self:stretch }
+.sz-drive-meter[data-idle=true] .sz-drive-cruise,
+.sz-drive-meter:not([data-idle=true]) .sz-drive-launch { display:none }
+.sz-drive-meter :is(.sz-drive-kph,.sz-kph-sep) { font-style: normal }
+.sz-drive-meter .sz-drive-kph b {
+  font-weight: 800;
+  color: var(--city-text);
+  font-size: inherit;
+}
+.sz-drive-meter .sz-drive-warning { max-width:100%; white-space:normal; text-wrap:balance }
+.sz-drive-meter .sz-drive-keys { line-height: 18px }
+.sz-drive-meter :is(.sz-drive-gear, .sz-drive-slip) {
+  border-radius: 7px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 20px;
+}
+.sz-drive-meter .sz-drive-gear {
+  min-width: 21px;
+  color: var(--hud-ink);
+  background: var(--city-soft);
+  border: var(--city-line);
+  line-height: 18px;
+}
+.sz-drive-meter[data-parked] .sz-drive-gear,
+.sz-drive-meter .sz-drive-slip:empty { display: none }
+.sz-drive-meter .sz-drive-slip {
+  color: #492200;
+  background: #ffcd75;
+}
+.sz-drive-meter[data-drifting=true] .sz-drive-slip {
+  color: #073b39;
+  background: #90f1d9;
+  box-shadow: inset 0 0 0 1px #16a78388;
+}
+/* Press feedback is immediate on the actual brake key. No extra hit target,
+   animation, pointer handling or change to the calibrated pedal positions. */
+html body .sz-touch[data-mode=car] .sz-touch-actions button[data-slot=park][data-ptr] {
+  color: #472300;
+  background: #ffda90;
+  border-color: #fff2c6;
+  box-shadow: inset 0 0 0 3px #bc660d40, 0 0 0 3px #ffbe5f59;
+}
+@media (max-width: 420px) {
+  html body .sz-drive-meter .sz-drive-gauge { gap: 4px }
+  .sz-drive-meter .sz-drive-gauge span { font-size: 13px }
+  .sz-drive-meter:has(.sz-drive-slip:not(:empty)) svg { display: none }
+  .sz-drive-meter .sz-drive-slip { padding: 0 4px }
+  .sz-drive-meter .sz-drive-keys { white-space: normal; text-wrap: balance }
+}
+
+/* The in-car dials already display speed and gear. Keep the smaller health
+   readout beside the wheel, with room for damage and brake notices. */
+.sz-drive-meter[data-seat] :is(.sz-drive-kph, .sz-drive-gear) { display: none }
+@media (orientation: landscape) {
+  html body .sz-drive-hint.sz-drive-meter[data-seat]:not([data-parked]) {
+    left: calc(var(--hud-center) + min(12dvh, 9dvw));
+    transform: translateX(-30%);
+    bottom: calc(var(--hud-bottom) + 2dvh) !important;
+  }
+  html body:has(.sz-touch[data-mirror=true]) .sz-drive-hint.sz-drive-meter[data-seat]:not([data-parked]) {
+    left: calc(var(--hud-center) + min(12dvh, 9dvw));
+    transform: translateX(-30%);
+  }
+}
+@media (orientation: portrait) {
+  /* Below the raised 66–74% dial, opposite the manual throttle. */
+  html body .sz-drive-hint.sz-drive-meter[data-seat]:not([data-parked]) {
+    left: var(--hud-left);
+    transform: none;
+    bottom: calc(var(--hud-bottom) + clamp(84px, 13dvh, 130px)) !important;
+  }
+  html body:has(.sz-touch[data-mirror=true]) .sz-drive-hint.sz-drive-meter[data-seat]:not([data-parked]) {
+    left: calc(var(--hud-left) + var(--hud-width));
+    transform: translateX(-100%);
+  }
+}
+/* Portrait chase camera: the car fills the middle 55–74% of the display.
+   Keep the readout over the steering strip, away from the pedal column. */
+@media (orientation:portrait) {
+  html.city-touch body .sz-drive-hint.sz-drive-meter:not([data-seat],[data-parked]) {
+    bottom:calc(var(--hud-bottom) + max(clamp(88px, 11.5dvh, 104px), var(--touch-hand-bottom,76px) + 10px)) !important;
+    left:var(--hud-left);
+    transform:none;
+    padding-inline:8px!important;
+  }
+  html.city-touch body:has(.sz-touch[data-mirror=true]) .sz-drive-hint.sz-drive-meter:not([data-seat],[data-parked]) {
+    left:calc(var(--hud-left) + var(--hud-width));
+    transform:translateX(-100%);
+  }
+  html.city-touch body .sz-drive-meter:not([data-seat]) .sz-drive-gauge { gap:4px }
+  html.city-touch body .sz-drive-meter:not([data-seat]) .sz-drive-gauge span { font-size:13px }
+}
+@media (orientation:portrait) and (max-width:410px) {
+  html.city-touch body .sz-drive-meter:not([data-seat]) .sz-drive-gauge svg { display:none }
+  html.city-touch body .sz-drive-meter:not([data-seat]) .sz-drive-gauge span { font-size:12px }
+  html.city-touch body .sz-drive-meter:not([data-seat]) .sz-drive-gear { min-width:16px;padding-inline:4px }
+}
+/* Share the existing gauge line; the mirrored pedal column stays clear. */
+.sz-drive-assist:empty { display:none }
+.sz-drive-assist {
+  font-size:11px;
+  line-height:18px;
+  padding:0 4px;
+  border-radius:6px;
+  color:var(--hud-ink);
+  background:var(--city-soft);
+}
+@media (orientation:portrait) and (max-width:359px) {
+  html.city-touch body .sz-drive-meter:has(.sz-drive-assist:not(:empty)) .sz-drive-gauge { gap:2px }
+  html.city-touch body .sz-drive-meter:has(.sz-drive-assist:not(:empty)) .sz-drive-gauge span { font-size:11px }
+  .sz-drive-assist { padding-inline:2px }
+}
+
+/* One opaque instrument strip gives the same colour cues on warm daylight
+   glass and at night. No extra backdrop layer or animation loop. */
+html body .sz-drive-hint.sz-drive-meter:has(.sz-drive-tach) {
+  padding:5px 10px!important;
+  border-radius:16px;
+}
+.sz-drive-tach {
+  display:flex;
+  align-items:center;
+  box-sizing:border-box;
+  gap:4px;
+  padding:1px 6px;
+  height:18px;
+  background:linear-gradient(115deg,#132e40,#091426);
+  box-shadow:inset 0 1px #ffffff21;
+  border-radius:6px;
+  color:#f5fcff;
+  font:780 12px/1 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.sz-tach-dot {
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#4a6277;
+  flex:none;
+}
+.sz-drive-tach[data-launch=hold] .sz-tach-dot { background:#ffce70; box-shadow:0 0 5px #ffbd36 }
+.sz-drive-tach:is([data-launch=ready],[data-launch=go]) .sz-tach-dot {
+  background:#e3ffef;
+  box-shadow:0 0 0 1px #56f8b5,0 0 7px 1px #4af7af;
+}
+.sz-drive-tach small { font:700 10px/1 system-ui,sans-serif; color:#cbe0ed }
+.sz-tach-value { min-width:5ch; text-align:right; font-weight:800 }
+.sz-drive-tach[data-electric] .sz-tach-value { min-width:3.9ch; color:#92fcee }
+.sz-tach-track {
+  flex:1 1 0;
+  min-width:20px;
+  position:relative;
+  height:8px;
+  margin:0 1px;
+  border-radius:2px;
+  overflow:hidden;
+  transform:skewX(-14deg);
+  background:linear-gradient(to right,#344957 92%,#8f394b 92%);
+}
+.sz-tach-track::before,.sz-tach-track::after {
+  content:"";
+  position:absolute;
+  inset:0;
+}
+.sz-tach-track::before {
+  background:linear-gradient(to right,#5fece6,#adecc8 68%,#ffdf92 78%,#ffae53 92%,#ff475b 92%);
+  clip-path:inset(0 calc(100% - var(--tach-level,0%)) 0 0);
+}
+.sz-tach-track::after { background:repeating-linear-gradient(90deg,transparent 0 5px,#0e2033 5px 6px) }
+.sz-drive-tach[data-electric] .sz-tach-track { background:#344957 }
+.sz-drive-tach[data-electric] .sz-tach-track::before { background:linear-gradient(to right,#4fc2ff,#90ffdb) }
+.sz-drive-tach[data-red=true] .sz-tach-track { background:linear-gradient(to right,#344957 92%,#ff3c4e 92%) }
+.sz-drive-tach[data-red=true] :is(.sz-tach-value,small) { color:#ff838b }
+.sz-drive-tach[data-red=true] .sz-tach-track::before { background:linear-gradient(to right,#ffdc74,#ff485c 80%) }
+@media (min-width:701px) {
+  html:not(.city-touch) .sz-drive-meter .sz-drive-repair:not(:empty)::before { content:" · 恢复" }
+}
+@media (forced-colors:active) {
+  .sz-drive-tach { border:1px solid CanvasText }
+  .sz-tach-track::before { background:Highlight; forced-color-adjust:none }
+}
+@media (orientation:landscape) {
+  html.city-touch body .sz-drive-hint.sz-drive-meter:has(.sz-drive-tach) {
+    bottom:var(--hud-bottom)!important;
+    padding:3px 8px!important;
+    border-radius:13px;
+  }
+}
+@media (orientation:portrait) {
+  /* hand-x bisects the free space on the steering side. Use the distance
+     from its nearer safe edge so left-handed and 130% controls also fit. */
+  html.city-touch body .sz-drive-hint.sz-drive-meter:has(.sz-drive-tach) {
+    --tach-space:var(--touch-hand-x,112px);
+    --tach-edge:min(var(--tach-space),var(--hud-width) + 2 * var(--city-gutter) - var(--tach-space));
+    width:min(224px,2 * var(--tach-edge) - var(--city-gutter) - 5px);
+    container:sz-tach / inline-size;
+    padding:4px 6px!important;
+    border-radius:13px;
+  }
+  html.city-touch body .sz-drive-meter .sz-drive-summary { gap:4px }
+  html.city-touch body .sz-drive-meter:has(.sz-drive-assist:not(:empty),.sz-drive-slip:not(:empty)) .sz-drive-gauge {
+    gap:3px;
+  }
+  html.city-touch body .sz-drive-meter:has(.sz-drive-assist:not(:empty),.sz-drive-slip:not(:empty)) .sz-drive-summary svg {
+    display:none;
+  }
+  html.city-touch body .sz-drive-meter:has(.sz-drive-assist:not(:empty),.sz-drive-slip:not(:empty)) .sz-drive-summary em {
+    position:absolute;
+    clip-path:inset(50%);
+  }
+}
+@container sz-tach (max-width:202px) {
+  html.city-touch body .sz-drive-meter:has(.sz-drive-assist:not(:empty),.sz-drive-slip:not(:empty)) .sz-drive-gauge span {
+    font-size:11px;
+  }
+  html.city-touch body .sz-drive-meter .sz-drive-gear { min-width:19px; padding-inline:2px; font-size:11px }
+  .sz-drive-meter .sz-drive-assist { padding-inline:2px }
+}
+@container sz-tach (max-width:166px) {
+  html.city-touch body .sz-drive-meter .sz-drive-gauge span { font-size:11px }
+  .sz-drive-summary em { position:absolute; clip-path:inset(50%) }
+  .sz-drive-meter .sz-drive-summary svg { display:none }
+  .sz-drive-tach { gap:3px; padding-inline:4px; font-size:11px }
+}
+@container sz-tach (max-width:132px) {
+  html.city-touch body .sz-drive-meter .sz-drive-summary { gap:2px }
+  .sz-drive-meter .sz-drive-tach { gap:2px; padding-inline:3px }
+  .sz-drive-meter .sz-drive-repair { font-size:10px }
+  .sz-drive-meter .sz-drive-repair:not(:empty) + .sz-drive-kph { margin-inline-start:3px }
+  .sz-drive-meter .sz-drive-repair:not(:empty) + .sz-drive-kph .sz-kph-sep { display:none }
+  .sz-drive-meter .sz-drive-slip { position:absolute; bottom:calc(100% + 3px); left:0 }
+  body:has(.sz-touch[data-mirror=true]) .sz-drive-meter .sz-drive-slip { left:auto; right:0 }
+}

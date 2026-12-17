@@ -1,0 +1,259 @@
+.sz-order {
+  position: fixed;
+  z-index: 23;
+  top: var(--hud-top);
+  left: var(--hud-left);
+  width: var(--hud-width);
+  height: var(--hud-room);
+  container-type: inline-size;
+  pointer-events: none;
+  user-select: none;
+  color: var(--city-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.sz-order-badge, .sz-order-lock {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--hud-height);
+  box-sizing: border-box;
+  padding: 0 10px;
+  background: var(--city-glass);
+  border: var(--city-edge);
+  border-radius: 999px;
+  box-shadow: var(--city-shadow);
+}
+
+/* 与任务同排，右侧留出菜单、地图及间距。 */
+.sz-order-badge {
+  top: calc(var(--hud-height) + 6px);
+  right: calc(var(--hud-map) + 52px);
+  white-space: nowrap;
+}
+
+/* 安全区内放不下长任务名和完整徽标时，利用菜单下方的空位。 */
+@container (max-width: 510px) {
+  .sz-order-badge {
+    top: 44px;
+    right: 0;
+    width: 36px;
+    min-height: 32px;
+    padding: 0;
+    border-radius: 12px;
+    line-height: 1.05;
+    letter-spacing: normal;
+    white-space: normal;
+  }
+  .sz-order-badge svg { display: none }
+  .sz-order-badge span { width: 2em }
+}
+
+.sz-order-lock {
+  /* 桌面导航独占第一行，第二行从任务胶囊右侧开始。 */
+  top: calc(var(--hud-height) + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 100%;
+  background: var(--city-panel);
+  font-size: clamp(12px, .9vw, 18px);
+  white-space: nowrap;
+  -webkit-backdrop-filter: var(--city-blur);
+  backdrop-filter: var(--city-blur);
+}
+.sz-order-lock [role="timer"] {
+  flex: none;
+  color: var(--hud-alert);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 900px) {
+  .sz-order-lock {
+    top: 0;
+    left: auto;
+    transform: none;
+    right: calc(var(--hud-map) + 52px);
+  }
+  .sz-order-reason { display: inline }
+}
+@container (max-width: 510px) {
+  .sz-order-lock {
+    top: calc(var(--hud-map) + 14px);
+    right: 0;
+    min-height: 28px;
+  }
+}
+@media (max-height: 619px) and (orientation: landscape) {
+  @container (max-width: 510px) {
+    .sz-order-lock {
+      top: 0;
+      right: calc(var(--hud-map) + 50px);
+      padding-inline: 6px;
+    }
+  }
+}
+@media (max-height: 619px) and (orientation: portrait) {
+  @container (max-width: 510px) {
+    .city-street:has(.szhud-toast, .sz-guide-tip) .sz-order-lock {
+      top: calc(var(--hud-notice) - var(--hud-top) + 60px);
+    }
+  }
+}
+
+/* 高竖屏在地图与通知之间预留了一行，锁定时优先给倒计时。 */
+@media (orientation: portrait) and (min-height: 620px) {
+  .sz-order-badge:only-child {
+    top: calc(var(--hud-map) + 12px);
+    right: 0;
+    width: max-content;
+    min-height: var(--hud-height);
+    padding: 0 10px;
+    border-radius: 999px;
+    line-height: inherit;
+    white-space: nowrap;
+  }
+  .sz-order-badge:only-child svg { display: block }
+  .sz-order-badge:only-child span { width: auto }
+  .city-street .sz-order .sz-order-lock {
+    top: calc(var(--hud-map) + 18px);
+    left: 50%;
+    transform: translateX(-50%);
+    right: auto;
+  }
+  .sz-order-reason { display: inline }
+}
+
+/* 只给关闭键命中区域，卡片和安全区内的其余位置均透传。 */
+.sz-order-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  width: min(24em, 100%);
+  font-size: clamp(13px, 1.35vmin, 24px);
+  line-height: 1.35;
+  padding: 1.05em 1.2em .95em;
+  border-radius: 1.55em;
+  border: 1px solid #ffffff54;
+  color: #f7fbff;
+  background:
+    radial-gradient(ellipse at 8% -16%, #ffcf9952, transparent 48%),
+    linear-gradient(135deg, #e2faff22, transparent 52%, #80caff15), #0b1c30dc;
+  box-shadow: inset 0 1px 0 #ffffff63, inset 0 -1px 0 #aedaff42, 0 .7em 2em #00112538;
+  -webkit-backdrop-filter: var(--city-blur);
+  backdrop-filter: var(--city-blur);
+  pointer-events: none;
+  animation: sz-order-fade 5s ease both;
+}
+.sz-order-summary, .sz-order-detail {
+  display: flex;
+  align-items: center;
+  gap: .62em;
+}
+.sz-order-summary {
+  padding-right: 2em;
+}
+.sz-order-summary svg {
+  flex: none;
+  width: 2.5em;
+  height: 2.5em;
+  color: #ffd09e;
+}
+.sz-order-summary strong {
+  display: block;
+  font-size: 1.24em;
+  letter-spacing: .05em;
+}
+.sz-order-summary span { color: #e6f1ff }
+.sz-order-summary b {
+  margin-left: auto;
+  color: #ffd5ab;
+  font: 700 1.95em/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.sz-order-detail {
+  margin-top: .8em;
+  padding-top: .75em;
+  border-top: 1px solid #ffffff36;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: .94em;
+  font-weight: 500;
+}
+.sz-order-detail > span:first-child {
+  text-wrap: balance;
+  line-break: strict;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.sz-order-exit {
+  color: #a9f6e5;
+  white-space: nowrap;
+  font-weight: 700;
+}
+.sz-order-exit kbd {
+  font: inherit;
+  padding: 0 .32em;
+  border: 1px solid #a9f6e587;
+  border-radius: .35em;
+}
+.sz-order-card .sz-order-close {
+  position: absolute;
+  top: .12em;
+  right: .12em;
+  display: grid;
+  place-items: center;
+  width: max(44px, 3em);
+  height: max(44px, 3em);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  font: inherit;
+  color: inherit;
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.sz-order-close svg {
+  width: 1.45em;
+  height: 1.45em;
+  border-radius: 50%;
+  background: #ffffff20;
+}
+.sz-order-close:hover svg { background: #ffffff40 }
+.sz-order-close:focus-visible { outline: 2px solid #a9f6e5 }
+@keyframes sz-order-fade {
+  0%, 100% { opacity: 0 }
+  4%, 93% { opacity: 1 }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .sz-order-card { font-size: 12px; padding-block: .65em }
+  .sz-order-detail { margin-top: .45em; padding-top: .45em; font-size: 1em }
+}
+@media (max-height: 355px) and (orientation: landscape) {
+  .sz-order-card { width: min(28em, 100%); padding-block: .4em }
+  .sz-order-summary svg { display: none }
+  .sz-order-summary strong { display: inline; margin-right: .6em }
+  .sz-order-summary b { font-size: 1.55em }
+  .sz-order-detail { margin-top: .3em; padding-top: .3em }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sz-order-card { animation: none }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .sz-order-card { background: #10263a }
+}
+
+.sz-order[hidden],
+body.photo-mode .sz-order,
+body:has(dialog[open], [aria-modal="true"]:not([hidden])) .sz-order,
+.city-street:has(.city-vitals[hidden], .city-drawer, .life-track, .szhud-status, .sz-fullscreen-note, .hand-receipt) .sz-order {
+  display: none;
+}

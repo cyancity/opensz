@@ -1,0 +1,31 @@
+.sz-map-credits {
+  box-sizing:border-box;
+  width:min(440px,90vw);
+  max-height:86dvh;
+  margin:auto;
+  padding:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  pointer-events:auto;
+  touch-action:pan-y;
+  background:var(--city-panel,#10273a);
+  border:var(--city-edge,1px solid #ffffff47);
+  border-radius:22px;
+  color:var(--city-text,#f6fcff);
+  box-shadow:var(--city-shadow);
+  font:14px/1.65 system-ui,sans-serif;
+  text-align:left;
+}
+.sz-map-credits::backdrop {background:#06111fa8}
+.sz-map-credits article {padding:16px 22px 20px}
+.sz-map-credits header {display:flex;align-items:center;justify-content:space-between}
+.sz-map-credits h2 {margin:0;font-size:20px}
+.sz-map-credits h3 {margin:16px 0 4px;font-size:15px}
+.sz-map-credits p {margin:6px 0}
+.sz-map-credits a {display:block;padding:9px 0;color:inherit;text-underline-offset:4px}
+.sz-map-credits button {
+  width:44px;height:44px;padding:0;cursor:pointer;
+  background:var(--city-soft,#ffffff18);border:0;border-radius:50%;
+  color:inherit;font:24px/1 system-ui,sans-serif;
+}
+.sz-map-credits :is(button,a):focus-visible {outline:2px solid var(--city-accent,currentColor)}

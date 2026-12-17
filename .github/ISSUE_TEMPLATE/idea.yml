@@ -1,0 +1,33 @@
+name: "创意提案 / Suggest an idea"
+description: "描述一个玩家需要，邀请社区一起讨论。Describe a player need and discuss a possible change."
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        不会写代码也可以提想法。提案留给玩家和维护者讨论，维护者决定是否采纳及何时安排。自动检查不会替大家作决定。
+        No code is needed. Ideas stay open for human discussion. The maintainer decides what to pursue and when.
+
+        **内容公开。** 请用脱敏文字和虚构示例。切勿分享原始反馈 JSON、直连邀请、回执码、网络地址、私聊或个人信息。如自愿附图，只附裁剪并脱敏的副本。
+        **This discussion is public.** Use redacted text and fictional examples. Never share raw feedback JSON, direct connection invites, reply codes, network addresses, private chats or personal information. Images are optional. Share only cropped, redacted copies.
+  - type: textarea
+    id: need
+    attributes:
+      label: "谁遇到了什么问题 / Player need"
+      description: "写一个具体场景，说明想做什么、现在卡在哪里。Describe a moment in play, the goal and what gets in the way."
+      placeholder: "单手拿手机时，我想更容易找到当前委托。I want to find my current task while holding my phone in one hand."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "希望怎样改 / Suggested change"
+      description: "最小的一步可以怎么做？What is the smallest useful change?"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "怎样判断有用（可选） / How to tell it helps (optional)"
+      description: "给一个试玩步骤，或指出可能受影响的老玩家、设备和功能。Suggest a play test or mention risks for existing players, devices or features."

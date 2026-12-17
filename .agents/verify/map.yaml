@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "fallback": [
+    "all",
+    "shops"
+  ],
+  "routes": {
+    "src/sz3/hand/": [
+      "shops"
+    ],
+    "src/sz3/content/shops.json": [
+      "shops"
+    ],
+    "src/sz3/shopWindows.js": [
+      "shops"
+    ],
+    "src/sz3/geo/shop": [
+      "shops"
+    ],
+    ".agents/verify/shop": [
+      "shops"
+    ],
+    "src/sz3/life/": [
+      "tasks",
+      "map",
+      "drive",
+      "roof",
+      "shops"
+    ],
+    "src/sz3/CityMap.jsx": [
+      "map"
+    ],
+    "src/sz3/MapRender.js": [
+      "map"
+    ],
+    "src/sz3/cityMap.css": [
+      "map"
+    ],
+    "src/sz3/geo/": [
+      "map",
+      "drive"
+    ],
+    "src/maps/": [
+      "map",
+      "drive"
+    ],
+    "src/sz3/SzDrive": [
+      "drive"
+    ],
+    "src/sz3/DriveHud.jsx": [
+      "drive"
+    ],
+    "src/sz3/parking": [
+      "drive",
+      "mod"
+    ],
+    "src/sz3/avenue/": [
+      "drive",
+      "map"
+    ],
+    "src/sz3/traffic": [
+      "drive"
+    ],
+    "src/mods/": [
+      "mod",
+      "drive"
+    ],
+    "src/feedback/": [
+      "privacy"
+    ],
+    "src/npc-lab/": [
+      "privacy"
+    ],
+    "src/cars/": [
+      "roof",
+      "drive",
+      "mod"
+    ],
+    "src/audio/": [
+      "drive",
+      "roof"
+    ],
+    "public/cars/": [
+      "roof",
+      "drive"
+    ],
+    "public/audio/": [
+      "roof",
+      "drive"
+    ],
+    "server/": [
+      "privacy"
+    ],
+    "src/photoMode.js": [
+      "privacy"
+    ],
+    "public/chunks/": [
+      "map",
+      "drive"
+    ]
+  }
+}

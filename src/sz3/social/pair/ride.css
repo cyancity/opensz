@@ -1,0 +1,93 @@
+.meet-trip {
+  position:fixed; z-index:31; pointer-events:none;
+  top:calc(var(--city-top,16px) + 91px); left:50%; transform:translateX(-50%);
+  width:max-content; max-width:calc(100vw - var(--city-left,16px) - var(--city-right,16px));
+  font:500 14px/1.38 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  letter-spacing:.015em; color:#f8fcff; touch-action:none; user-select:none;
+  font-variant-numeric:tabular-nums
+}
+.meet-trip-glass,.trip-line,.trip-cmd,.meet-trip button {
+  display:flex; align-items:center; justify-content:center;
+  box-sizing:border-box; gap:8px
+}
+.meet-trip-glass {
+  pointer-events:auto; padding:5px 5px 5px 15px; border-radius:30px;
+  background:linear-gradient(135deg,#143749f0,#10253ae8);
+  border:1px solid #d4ffff57; box-shadow:0 7px 26px #01152542,inset 0 1px 0 #ffffff1c;
+  backdrop-filter:blur(15px); -webkit-backdrop-filter:blur(15px)
+}
+.trip-line svg {color:#8bf9e8}
+.trip-line:focus {outline:none}
+.meet-trip button.trip-track {color:#aef5e9; white-space:nowrap}
+@media (max-width:700px), (max-height:540px) {
+  .meet-trip button.trip-track {width:44px; padding:6px}
+  .meet-trip .trip-track span {display:none}
+}
+@media (max-width:360px) {
+  .meet-trip:has(.trip-track) .trip-line svg {display:none}
+  .meet-trip:has(.trip-track) .trip-line strong {overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:25vw}
+}
+.trip-line strong {font-size:14px; font-weight:650; color:inherit}
+.trip-line small {font-size:12px; color:#b5f8ec}
+.meet-trip button {
+  font:inherit; font-weight:650; border:1px solid #e3f3ff28; min-height:44px;
+  min-width:44px; gap:6px; color:#fff; background:#e3f3ff1c;
+  padding:7px 15px; border-radius:24px; cursor:pointer; touch-action:manipulation
+}
+.meet-trip button.trip-primary {background:#84f1dd; color:#06282e}
+.meet-trip button:focus-visible {outline:2px solid #fff;outline-offset:2px}
+.meet-trip button:active {transform:scale(.975)}
+.meet-trip kbd {
+  display:inline-grid; place-items:center; min-width:18px; height:18px;
+  font:600 11px system-ui; border-radius:5px; border:1px solid currentColor
+}
+.meet-trip[data-voyage=available] .meet-trip-glass {padding:3px}
+.meet-trip[data-voyage=available] span {display:flex;flex-direction:column;text-align:left}
+.meet-trip[data-voyage=available] small {font-size:11px;line-height:1.5;font-weight:550}
+.meet-trip[data-voyage=available] button {padding-block:4px}
+.meet-trip[data-voyage=offered] .meet-trip-glass {
+  padding:14px; border-radius:22px; flex-direction:column; align-items:stretch; gap:10px
+}
+.meet-trip p {margin:0; font-size:13px; color:#d1e5f1; line-height:1.5}
+.meet-trip[data-voyage=offered] button {flex:1}
+.meet-passenger {
+  inset:0; transform:none; pointer-events:auto; width:auto; max-width:none;
+  display:flex; align-items:flex-end; justify-content:center; z-index:81;
+  padding-bottom:calc(18px + env(safe-area-inset-bottom))
+}
+.meet-passenger .meet-trip-glass {position:relative}
+.meet-trip .meet-mic {padding:5px}
+.meet-trip .meet-mic[data-mic=live] {background:#cc3a3e}
+.trip-speaking {
+  position:absolute;width:max-content;max-width:min(90vw,310px);text-align:center; top:-36px; left:50%; transform:translateX(-50%);
+  color:white; background:#a6212e; border-radius:20px; font-size:13px; padding:5px 12px
+}
+body:has(dialog[open],.city-drawer,.szd-overlay,.sz-quick-pinned,.szscript-overlay) .meet-trip:not(.meet-passenger),
+body.photo-mode .meet-trip:not(.meet-passenger) {display:none}
+@media (hover:hover) and (pointer:fine) {
+  .meet-trip button:hover {box-shadow:inset 0 0 0 1px currentColor}
+}
+@media (hover:none),(pointer:coarse) {
+  .meet-trip kbd {display:none}
+}
+@media (max-width:600px) and (min-height:541px) {
+  .meet-trip:not(.meet-passenger) {top:calc(var(--city-top,12px) + 115px)}
+  .meet-trip[data-voyage=available] {
+    left:calc(var(--city-left,12px) + 100px); transform:none; top:calc(var(--city-top,12px) + 158px)
+  }
+  .meet-beacon:has(+ .meet-trip[data-voyage=available])>span {display:none}
+  .meet-trip .trip-line {gap:5px}
+  .meet-trip .trip-cmd {gap:4px}
+  .meet-trip button {padding-inline:10px}
+  .meet-trip .trip-line strong {font-size:13px}
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .meet-trip:not(.meet-passenger) {top:calc(var(--city-top,12px) + 60px)}
+  .meet-passenger {align-items:flex-start; padding-top:calc(10px + env(safe-area-inset-top))}
+  .meet-passenger .trip-speaking {top:calc(100% + 5px)}
+  .meet-trip[data-voyage=driving],.meet-trip[data-voyage=asking] {
+    top:calc(8px + env(safe-area-inset-top))
+  }
+  .meet-trip[data-voyage=offered] .meet-trip-glass {gap:5px;padding:9px 14px}
+  .meet-beacon:has(+ .meet-trip[data-voyage=available])>span{display:none}
+}

@@ -1,0 +1,72 @@
+.rg .rg-reunion {
+  position:fixed;
+  z-index:4;
+  top:var(--tools);
+  left:var(--left);
+  width:min(282px,calc(100% - var(--left) - var(--right)));
+  text-align:left;
+}
+/* Keep the glass filter off the group so the primary action stays viewport-fixed. */
+.rg .rg-reunion > .rg-action {
+  position:fixed;
+  right:var(--action-right);
+  bottom:var(--bottom);
+}
+.rg .rg-reunion .rg-reunion-panel {
+  padding:5px 6px 4px;
+  border-radius:22px;
+  font-size:12px;
+  font-weight:600;
+  background-color:#102938eb;
+  font-variant-numeric:tabular-nums;
+}
+.rg .rg-reunion-line {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:24px;
+  padding-inline:9px;
+  pointer-events:none;
+}
+.rg .rg-reunion-line strong {
+  flex:none;
+  color:var(--mint);
+}
+.rg .rg-reunion-line span {
+  overflow-wrap:anywhere;
+  text-wrap:pretty;
+}
+.rg .rg-reunion-actions {
+  display:flex;
+  gap:3px;
+}
+.rg .rg-reunion-actions button {
+  flex:1 0 auto;
+  font:inherit;
+  white-space:nowrap;
+  touch-action:manipulation;
+  min-width:44px;
+  min-height:36px;
+  border-radius:999px;
+  padding:5px;
+  background:#ffffff14;
+}
+.rg .rg-reunion-actions button:first-child {
+  color:var(--mint);
+  background:#8af2db20;
+}
+@media (pointer:coarse),(max-width:820px) {
+  .rg .rg-reunion-actions button {min-height:44px}
+}
+@media (max-width:820px) and (min-height:551px) {
+  .rg .rg-reunion {right:var(--right);margin-inline:auto}
+  .rg:has(.rg-restriction) .rg-reunion {top:calc(var(--tools) + 36px)}
+}
+@media (min-width:821px),(max-height:550px) {
+  .rg:has(.rg-tip,.rg-restriction) .rg-reunion {top:calc(var(--tools) + 56px)}
+  .rg:has(.rg-tip):has(.rg-restriction) .rg-reunion {top:calc(var(--tools) + 92px)}
+}
+@media (max-width:820px) and (min-height:551px) and (max-height:756px) {
+  .rg:has(.rg-reunion) .rg-tip {top:max(32%,calc(var(--tools) + 108px))}
+  .rg:has(.rg-reunion):has(.rg-restriction) .rg-tip {top:max(32%,calc(var(--tools) + 144px))}
+}

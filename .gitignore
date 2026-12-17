@@ -1,0 +1,16 @@
+inbox/
+dist/
+node_modules/
+*.log
+.env*
+.DS_Store
+private-roof/
+*.bundle
+*.zip
+pack.json
+roof.json
+*.roof.json
+*.pem
+*.key
+__pycache__/
+*.py[cod]

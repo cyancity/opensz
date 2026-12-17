@@ -1,0 +1,12 @@
+name: Review changed
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+permissions: {}
+jobs:
+  signal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 1
+    steps:
+      - name: Notify the trusted reviewer without checking out PR code
+        run: echo "Review state changed"

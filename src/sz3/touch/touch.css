@@ -1,0 +1,116 @@
+/* Only the input zone and the individual buttons receive pointers. The rest
+   stays transparent to the canvas, including a second finger looking around. */
+.sz-touch {
+  --safe-x:env(safe-area-inset-left,0px);
+  --safe-y:env(safe-area-inset-top,0px);
+  position:fixed;left:var(--safe-x);top:var(--safe-y);
+  width:calc(var(--touch-w,100vw) - var(--safe-x) - env(safe-area-inset-right,0px));
+  height:calc(var(--touch-h,100dvh) - var(--safe-y) - env(safe-area-inset-bottom,0px));
+  z-index:24;pointer-events:none;user-select:none;color:#f2f7ff;
+  font:600 11px/1.12 "PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+}
+.sz-touch button,.sz-touch-stick,.sz-touch-zone {
+  position:absolute;touch-action:none;pointer-events:auto;box-sizing:border-box;
+  margin:0;padding:0;cursor:pointer;
+}
+.sz-touch-zone[data-fixed=true] {pointer-events:none}
+.sz-touch-actions,.sz-touch-halves {position:absolute;inset:0;pointer-events:none}
+.sz-touch svg,.sz-touch span,.sz-touch i {pointer-events:none}
+.sz-touch svg {
+  display:block;fill:none;stroke:currentColor;stroke-width:1.85;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.sz-touch-stick,.sz-touch-actions button {
+  border:1px solid #e8f4ff70;border-radius:999px;background:#172e46d9;
+  box-shadow:inset 0 1px 0 #fff2,0 2px 9px #05122538;
+}
+.sz-touch-stick {
+  background:radial-gradient(circle,#0d172540 42%,#15213487 43%,#0e18289c);
+  opacity:var(--touch-alpha);text-align:center;
+}
+.sz-touch-zone[data-fixed=false] .sz-touch-stick:not([data-ptr]) {opacity:.35}
+.sz-touch-stick svg {width:100%;height:100%}
+.sz-touch-stick span {position:absolute;top:18%;left:0;width:100%;font-size:clamp(10px,2.45vmin,13px)}
+.sz-touch-stick i {
+  position:absolute;left:50%;top:50%;height:38%;aspect-ratio:1;box-sizing:border-box;
+  border-radius:50%;background:linear-gradient(140deg,#f7fcffed,#d5e7f3a8);
+  box-shadow:0 3px 9px #0004,inset 0 1px 1px white;
+  transform:translate(-50%,-50%) translate(var(--dx,0px),var(--dy,0px));
+}
+.sz-touch-stick[data-bar=true] i {height:64%}
+.sz-touch-stick[data-bar=true] svg {width:100%;height:100%}
+.sz-touch-stick:not([data-ptr]) i {transition:transform .1s ease-out}
+.sz-touch-stick[data-sprint] {outline:3px solid var(--city-accent,#92ffd0);outline-offset:2px}
+.sz-touch [data-ptr] {opacity:1}
+.sz-touch-actions button {
+  display:flex;gap:1px;flex-direction:column;align-items:center;justify-content:center;
+  appearance:none;color:inherit;font:inherit;opacity:var(--touch-alpha);
+}
+.sz-touch-actions svg {width:39%;height:39%;flex:none}
+.sz-touch-actions button span {font-size:clamp(10px,2.65vmin,12px);white-space:nowrap}
+.sz-touch-actions button[data-main] span {font-weight:700;font-size:clamp(11px,3vmin,14px)}
+.sz-touch-actions [data-long]::after {
+  position:absolute;content:"···";font:900 11px/6px system-ui;bottom:3px;letter-spacing:.1em;
+}
+.sz-touch-actions button:disabled {opacity:.84;cursor:not-allowed;filter:grayscale(1)}
+.sz-touch-actions button:disabled span {
+  white-space:normal!important;width:34px;line-height:1.15;font-size:10px!important;
+}
+.sz-touch-actions button:disabled svg {display:none}
+.sz-touch-actions button:is([data-accent],[aria-pressed=true]) {border-color:#b1ffea;background:#153f46e0}
+.sz-touch-actions button[aria-pressed=true] {outline:2px solid var(--city-accent,#a5ffd6)}
+.sz-touch-actions button[data-ptr],.sz-touch-actions button:active:not(:disabled) {scale:.94;opacity:1}
+/* Leave both labels, hit circles and independent park ownership unchanged.
+   An inset pair of rings stays legible on light, dark and compact layouts. */
+.sz-touch-actions button[data-gas-slide] svg {width:49%;height:43%}
+.sz-touch-actions button[data-gas-slide="held"]::before,
+.sz-touch-actions button[data-gas-slide="held"] ~ button[data-slot="park"]::before {
+  content:"";position:absolute;inset:-3px;border-radius:inherit;pointer-events:none;
+  border:2px solid #ffb545;box-shadow:0 0 0 1px #67360f,inset 0 0 0 1px #67360f;
+}
+.sz-touch-actions button[data-gas-slide="held"] ~ button[data-slot="park"] {opacity:1}
+.sz-touch button:focus-visible {outline:3px solid #ffe59b;outline-offset:2px}
+.sz-touch-actions button[data-pulse]::after {
+  content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid currentColor;
+  opacity:0;animation:sz-enter-pulse 1s ease-out 3;pointer-events:none;
+}
+.sz-touch-actions button[data-pulse]:not([data-key=KeyF])::after {animation-iteration-count:1}
+@keyframes sz-enter-pulse {from{opacity:.94;scale:1}to{opacity:0;scale:1.32}}
+.sz-touch-halves button {
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding-bottom:26px;gap:2px;background:transparent;border:0;color:#fff;
+  text-shadow:0 1px 3px #10203d;font:inherit;
+}
+.sz-touch-halves button svg {
+  width:40px;height:40px;box-sizing:border-box;border-radius:50%;padding:8px;
+  background:#0c203c99;border:1px solid #fff8;
+}
+.sz-touch-halves button[data-ptr] svg {background:#075f69ea}
+/* In a half-width button the icon centre is W/4 + padding/2 from
+   the edge. Reserve the brake column, 12px gap and half the icon
+   without moving the hit boundary between the two steering halves. */
+.sz-touch-halves {
+  --turn-clear:calc(95px + 12px + 20px);
+  --turn-pad:max(12%,calc(2 * var(--turn-clear) - 50%));
+}
+.sz-touch-halves [data-slot=turn-left] {padding-left:var(--turn-pad)}
+.sz-touch-halves [data-slot=turn-right] {padding-right:var(--turn-pad)}
+.sz-touch-halves button span {border-radius:10px;padding:2px 7px;background:#0c203c99}
+/* Store props use the same free lane after a mirror / resize. Keep a playing
+   gesture clear even if the user selects the largest joystick or buttons. */
+html.city-touch:has(.sz-touch[data-mode=walk]) body .hand-actions[data-first] {
+  left:calc(env(safe-area-inset-left,0px) + var(--touch-hand-x,50%));
+  right:auto;translate:-50% 0;bottom:calc(env(safe-area-inset-bottom,0px) + var(--touch-hand-bottom,12px));
+}
+html.city-touch:has(.sz-touch[data-portrait=true]) body .hand-actions[data-first] span {display:none}
+html.city-touch:has(.sz-touch[data-portrait=true]) body .hand-actions[data-first] button {padding-inline:8px}
+html.city-touch:has(.sz-touch[data-compact=true]) body .hand-actions[data-first] span {display:none}
+html.city-touch:has(.sz-touch[data-compact=true]) body .hand-actions[data-first] button {padding-inline:6px;font-size:12px}
+@media (prefers-reduced-motion:reduce) {
+  .sz-touch-stick:not([data-ptr]) i {transition:none}
+  .sz-touch-actions button[data-pulse]::after {animation:none}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+  .sz-touch .sz-touch-zone .sz-touch-stick:not([data-ptr]),.sz-touch .sz-touch-actions button {opacity:1}
+}

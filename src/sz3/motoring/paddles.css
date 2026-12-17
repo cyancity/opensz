@@ -1,0 +1,124 @@
+.sz-paddles {
+  position: fixed;
+  left: calc(var(--sz-vv-left, 0px) + env(safe-area-inset-left, 0px));
+  top: calc(var(--sz-vv-top, 0px) + env(safe-area-inset-top, 0px));
+  width: calc(var(--sz-vw, 100vw) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  height: calc(var(--sz-vh, 100dvh) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font: 650 13px/1.2 system-ui, sans-serif;
+}
+.sz-paddles[data-electric] .sz-paddle-controls,
+.sz-paddles .sz-paddle-status[hidden],
+.sz-paddles .sz-paddle-charge[hidden] { display: none }
+.sz-paddles button, .sz-paddles .sz-paddle-status {
+  position: absolute;
+  box-sizing: border-box;
+  background: var(--city-glass);
+  border: var(--city-edge);
+  color: var(--city-text);
+  box-shadow: inset 0 1px 0 #fff2, 0 3px 12px #08192833;
+  -webkit-backdrop-filter: var(--city-blur);
+  backdrop-filter: var(--city-blur);
+}
+.sz-paddles button {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding: 0;
+  top: var(--paddle-y, 48%);
+  transform: translateY(-50%);
+  width: 44px;
+  height: 56px;
+  border-radius: 16px;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: pointer;
+  font: 600 23px/1 system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.sz-paddles[data-touch] button { height: 48px }
+.sz-paddles [data-paddle=down] { left: var(--paddle-left) }
+.sz-paddles [data-paddle=up] { right: var(--paddle-right) }
+.sz-paddles [data-paddle=mode] {
+  left: calc(var(--paddle-left) + 51px);
+  font-size: 13px;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.sz-paddles[data-mirror] [data-paddle=mode] {
+  left: auto;
+  right: calc(var(--paddle-right) + 51px);
+}
+.sz-paddles kbd { color: var(--hud-ink); font: 750 11px/1.2 system-ui, sans-serif }
+.sz-paddles button:active,
+.sz-paddles [aria-pressed=true],
+.sz-paddles[data-ready=true] .sz-paddle-status {
+  color: #0a3936;
+  background: #9cf5d9;
+  border-color: #d4fff4;
+}
+.sz-paddles button:active kbd,
+.sz-paddles [aria-pressed=true] kbd { color: inherit }
+.sz-paddles button:focus-visible { outline: 3px solid var(--city-accent); outline-offset: 2px }
+.sz-paddles .sz-paddle-status {
+  top: 28%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 7px 13px;
+  border-radius: 20px;
+  width: max-content;
+  max-width: 100%;
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.sz-paddle-charge {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:4px;
+  font:700 11px/1.15 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.sz-paddle-charge progress {
+  flex:1;
+  width:0;
+  min-width:48px;
+  height:6px;
+  appearance:none;
+  border:none;
+  border-radius:5px;
+  overflow:hidden;
+  background:#233848;
+  accent-color:#85e7de;
+}
+.sz-paddle-charge progress::-webkit-progress-bar { background:#233848 }
+.sz-paddle-charge progress::-webkit-progress-value { background:linear-gradient(90deg,#ffbb60,#ffdf92) }
+.sz-paddle-charge progress::-moz-progress-bar { background:#ffd178 }
+.sz-paddles[data-ready=true] progress::-webkit-progress-value { background:#087362 }
+.sz-paddles[data-ready=true] progress::-moz-progress-bar { background:#087362 }
+.sz-paddles:not([data-active=true]),
+body:has(.city-drawer, .gesture-wheel[open], .sz-quick-wheel[open]) .sz-paddles { visibility: hidden }
+/* Leave the upper notice rail free even when a launch coincides with a first drive. */
+@media (max-height: 610px) {
+  .sz-paddles .sz-paddle-status { top: max(40%, 142px) }
+}
+@media (max-width: 420px) {
+  .sz-paddles .sz-paddle-status { font-size: 12px; padding: 6px 10px }
+}
+@media (orientation:portrait) and (max-height:740px) {
+  .sz-paddles .sz-paddle-status:has(.sz-paddle-charge:not([hidden])) {
+    top:calc(var(--paddle-y,35%) + 58px);
+  }
+}
+@media (orientation:landscape) and (max-height:420px) {
+  .sz-paddles .sz-paddle-status:has(.sz-paddle-charge:not([hidden])) {
+    top:max(40%,150px);
+    left:calc((100% + var(--paddle-left) - var(--paddle-right)) / 2);
+    padding:6px 10px;
+    font-size:12px;
+  }
+}

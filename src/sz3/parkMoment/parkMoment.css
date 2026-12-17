@@ -1,0 +1,96 @@
+/* Replace only the contents of the already open tools grid. The original
+   menu button, Escape, outside tap and mobile safe areas stay in control. */
+.city-street .city-drawer:has([data-park-card]) .city-grid.city-primary,
+.city-street .city-drawer .city-grid:has([data-park-card]) > :not([data-park-card]) {
+  display: none !important;
+}
+.city-street [data-park-card] {
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0 12px 12px;
+  border-radius: 16px;
+  background: linear-gradient(150deg,#21435b,#102434 70%);
+  color: #f4f9ff;
+  text-align: left;
+  text-shadow: none;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.city-street [data-park-card] .park-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.city-street [data-park-card] :is(.park-profile,.park-facts) { min-width: 0 }
+.city-street [data-park-card] h3 {
+  color: inherit;
+  margin: 0;
+  font: 700 16px/1.3 system-ui,sans-serif;
+  overflow-wrap: anywhere;
+}
+.city-street [data-park-card] .park-figure { display: block; width: 100%; height: 74px; margin: 4px auto }
+.city-street [data-park-card] small { color: #a9e3d9; font: 600 12px/1.25 system-ui,sans-serif }
+.city-street [data-park-card] dl {
+  display: grid;
+  grid-template-columns: 1.12fr .87fr 1fr;
+  gap: 4px;
+  margin: 4px 0 12px;
+  padding-top: 8px;
+  border-top: 1px solid #a1c5d23d;
+}
+.city-street [data-park-card] dt { color: #c0d4de; font-size: 12px }
+.city-street [data-park-card] dd {
+  margin: 3px 0 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.city-street [data-park-card] dd i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  background: var(--park-paint);
+  border: 1px solid #ffffff7a;
+  border-radius: 50%;
+}
+.city-street .park-buttons { display: flex; gap: 7px }
+html body .city-street .life-ui .city-tools .city-grid [data-park-action] {
+  min-height: 44px;
+  height: auto;
+  padding: 6px;
+  font-size: 13px;
+  color: #f6fafb;
+  background: #ffffff18;
+  white-space: normal;
+  border-radius: 12px;
+  box-shadow: none;
+}
+html body .city-street .life-ui .city-tools .city-grid .park-buttons button { flex: 1 }
+html body .city-street .life-ui .city-tools .city-grid [data-park-action="back"] {
+  background: transparent;
+  color: #d3e8f2;
+  padding-inline: 10px;
+  margin-right: -8px;
+}
+html body .city-street .life-ui .city-tools .city-grid [data-park-action="still"] { background: #99efdc; color: #123545 }
+html body .city-street .life-ui .city-tools .city-grid [data-park-action]:focus-visible { outline: 2px solid #fff }
+@media (max-width:360px) {
+  .city-street [data-park-card] { padding-inline: 8px; font-size: 12px }
+  .city-street [data-park-card] dd i { display: none }
+}
+@media (max-height:545px) and (min-width:520px) {
+  .city-street [data-park-card] {
+    display: grid;
+    grid-template-columns: .96fr 1.04fr;
+    gap: 16px;
+    padding: 6px 12px;
+    align-items: center;
+    font-size: 12px;
+  }
+  .city-street [data-park-card] .park-figure { height: 58px }
+  .city-street [data-park-card] dt { font-size: 11px }
+  .city-street [data-park-card] dd i { display: none }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "opensz",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test:city": "node --test --test-concurrency=1 \"src/**/*.test.mjs\" && node src/sz3/script/test.mjs",
+    "assets:city": "node tools/build-terrain.mjs && node tools/build-city-tiles.mjs",
+    "verify": "node .agents/verify/run.mjs",
+    "verify:changed": "node .agents/verify/changed.mjs",
+    "review": "node tools/review/structure.mjs --self-test && node tools/review/structure.mjs --baseline tools/review/structure-baseline.json",
+    "reproduce": "node tools/review/reproduce.mjs",
+    "test:shops": "node .agents/verify/shops.mjs",
+    "test:bot": "node .agents/verify/bot.mjs",
+    "test:review": "node --test --test-concurrency=1 \"tools/review/*.test.mjs\" tools/wardrobe-atlas.test.mjs docs/workshop/local.test.mjs docs/workshop/manual.test.mjs docs/workshop/offline.test.mjs docs/workshop/exhibit.test.mjs",
+    "test:mobile": "node --v8-pool-size=1 tools/mobile-check/gate.mjs",
+    "test:mobile:unit": "node --test --test-concurrency=1 \"tools/mobile-check/*.test.mjs\"",
+    "test:all": "npm test && npm run test:tiles && npm run test:services && npm run test:review && npm run test:mobile:unit",
+    "audit:release": "node tools/review/release.mjs",
+    "test:hud": "node tools/hud-smoke.mjs",
+    "bot": "node tools/city-bot.mjs",
+    "test:services": "node --test --test-concurrency=1 server/community.test.mjs server/npc-library.test.mjs server/dialogue/dialogue.test.mjs tools/mirror.test.mjs",
+    "test:tiles": "node --test --test-concurrency=1 \"tools/cityTiles/*.test.mjs\"",
+    "perf:look": "node tools/look-run.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test --test-concurrency=1 \"src/**/*.test.mjs\" && node src/sz3/script/test.mjs"
+  },
+  "dependencies": {
+    "@msgpack/msgpack": "^3.1.3",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "meshoptimizer": "^1.3.0",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.3"
+  },
+  "license": "Apache-2.0"
+}

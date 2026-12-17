@@ -1,0 +1,316 @@
+/* WorkExercise 互动小游戏样式，全部使用 wx- 前缀避免与主程序冲突。
+   面向手机：大触控区域、大滑杆拇指、列式布局，不依赖外部图片。 */
+
+.wx-game{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:14px;
+  border-radius:14px;
+  background:linear-gradient(160deg,#14202e,#0d1520);
+  color:#e8eef5;
+  font-size:15px;
+  line-height:1.5;
+  max-width:430px;
+  margin:0 auto;
+  box-sizing:border-box;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:manipulation;
+}
+.wx-game *{box-sizing:border-box}
+
+.wx-title{
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+.wx-hint{
+  font-size:13.5px;
+  color:#a9bacd;
+}
+.wx-hint b{color:#ffd166}
+
+.wx-error{
+  padding:8px 10px;
+  border-radius:8px;
+  background:rgba(255,92,92,.14);
+  border:1px solid rgba(255,92,92,.4);
+  color:#ffb0b0;
+  font-size:13.5px;
+}
+.wx-note{
+  font-size:13px;
+  color:#8fa3b8;
+  text-align:center;
+}
+.wx-banner{
+  padding:12px;
+  border-radius:10px;
+  text-align:center;
+  font-weight:700;
+  color:#0d1b12;
+  background:linear-gradient(90deg,#6fe3a1,#4ecf8a);
+  animation:wx-pop .35s ease;
+}
+@keyframes wx-pop{
+  from{transform:scale(.9);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.wx-primary{
+  min-height:48px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  font-weight:700;
+  color:#08121e;
+  background:linear-gradient(90deg,#ffd166,#ffb347);
+  cursor:pointer;
+  width:100%;
+  -webkit-tap-highlight-color:transparent;
+}
+.wx-primary:active{transform:scale(.97)}
+
+/* ---------- 入库盘点 ---------- */
+
+.wx-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+}
+.wx-carton{
+  position:relative;
+  aspect-ratio:1/1.1;
+  border:none;
+  border-radius:8px;
+  background:linear-gradient(180deg,#f4ede0 0%,#e4d7c0 70%,#d3c3a6 100%);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.12);
+  transition:transform .1s ease;
+}
+.wx-carton:active{transform:scale(.94)}
+.wx-carton-cap{
+  position:absolute;
+  top:14%;
+  left:50%;
+  transform:translateX(-50%);
+  width:34%;
+  height:18%;
+  border-radius:4px 4px 2px 2px;
+  background:#7db3d9;
+}
+/* 破损盒：漏液渍，仅在观察时可辨认 */
+.wx-carton-bad::after{
+  content:'';
+  position:absolute;
+  bottom:6%;
+  left:18%;
+  right:24%;
+  height:16%;
+  border-radius:50% 40% 55% 45%;
+  background:radial-gradient(ellipse at 40% 40%,rgba(255,255,255,.95),rgba(220,235,245,.75));
+  filter:blur(.4px);
+}
+.wx-carton-bad .wx-carton-cap{background:#9a8f7d;transform:translateX(-50%) rotate(9deg)}
+.wx-carton-sel{
+  outline:3px solid #ff6b6b;
+  background:linear-gradient(180deg,#cfd6dc 0%,#b9c2ca 70%,#a6b0b8 100%);
+}
+.wx-carton-tag{
+  position:absolute;
+  inset:auto 0 12% 0;
+  margin:auto;
+  width:fit-content;
+  padding:1px 8px;
+  border-radius:6px;
+  background:#ff6b6b;
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+}
+.wx-count{
+  text-align:center;
+  font-size:15px;
+  color:#c8d6e4;
+}
+.wx-count b{color:#ffd166;font-size:17px}
+
+/* ---------- 调光取景 ---------- */
+
+.wx-stage{
+  position:relative;
+  height:190px;
+  border-radius:12px;
+  overflow:hidden;
+  background:linear-gradient(180deg,#2b3442 0%,#1a2230 100%);
+}
+.wx-frame{
+  position:absolute;
+  inset:8px;
+  border:1.5px dashed rgba(255,255,255,.28);
+  border-radius:8px;
+  pointer-events:none;
+}
+.wx-frame::before,.wx-frame::after{
+  content:'';
+  position:absolute;
+  width:14px;height:14px;
+  border:2px solid rgba(255,255,255,.55);
+}
+.wx-frame::before{top:-2px;left:-2px;border-right:none;border-bottom:none}
+.wx-frame::after{bottom:-2px;right:-2px;border-left:none;border-top:none}
+
+.wx-light{
+  position:absolute;
+  top:6px;
+  transform:translateX(-50%);
+  transition:left .08s linear;
+  z-index:2;
+}
+.wx-light-bulb{
+  display:block;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#fff8dd,#ffd166 60%,#e8a33d);
+  box-shadow:0 0 26px 12px rgba(255,209,102,.45);
+}
+.wx-product{
+  position:absolute;
+  left:50%;
+  bottom:22px;
+  transform:translateX(-50%);
+  width:120px;
+  height:96px;
+}
+/* 织物纹理：纯 CSS repeating 渐变，--tx 控制明暗对比即“纹理可见度” */
+.wx-fabric{
+  --tx:.5;
+  position:absolute;
+  inset:0;
+  border-radius:8px 8px 4px 4px;
+  background:
+    repeating-linear-gradient(45deg,
+      rgba(255,255,255,calc(.34*var(--tx))) 0 3px,
+      rgba(0,0,0,calc(.30*var(--tx))) 3px 6px),
+    repeating-linear-gradient(-45deg,
+      rgba(255,255,255,calc(.22*var(--tx))) 0 3px,
+      rgba(0,0,0,calc(.24*var(--tx))) 3px 6px),
+    linear-gradient(160deg,#8e6f9e,#5f4470);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+}
+.wx-shadow{
+  position:absolute;
+  bottom:-9px;
+  left:8%;
+  right:8%;
+  height:14px;
+  border-radius:50%;
+  background:rgba(0,0,0,.5);
+  filter:blur(4px);
+  z-index:-1;
+}
+
+/* ---------- 滑杆（手机大拇指） ---------- */
+
+.wx-slider{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size:13.5px;
+  color:#a9bacd;
+}
+.wx-slider input[type=range]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  height:34px;
+  background:transparent;
+  cursor:pointer;
+}
+.wx-slider input[type=range]::-webkit-slider-runnable-track{
+  height:8px;
+  border-radius:4px;
+  background:linear-gradient(90deg,#31445c,#46648a);
+}
+.wx-slider input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:30px;
+  height:30px;
+  margin-top:-11px;
+  border-radius:50%;
+  background:#ffd166;
+  border:3px solid #0d1520;
+  box-shadow:0 2px 6px rgba(0,0,0,.5);
+}
+.wx-slider input[type=range]::-moz-range-track{
+  height:8px;
+  border-radius:4px;
+  background:linear-gradient(90deg,#31445c,#46648a);
+}
+.wx-slider input[type=range]::-moz-range-thumb{
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:#ffd166;
+  border:3px solid #0d1520;
+  box-shadow:0 2px 6px rgba(0,0,0,.5);
+}
+.wx-slider-r input[type=range]::-webkit-slider-thumb{background:#ff8a8a}
+.wx-slider-g input[type=range]::-webkit-slider-thumb{background:#8ae09a}
+.wx-slider-b input[type=range]::-webkit-slider-thumb{background:#8ab8ff}
+.wx-slider-r input[type=range]::-moz-range-thumb{background:#ff8a8a}
+.wx-slider-g input[type=range]::-moz-range-thumb{background:#8ae09a}
+.wx-slider-b input[type=range]::-moz-range-thumb{background:#8ab8ff}
+.wx-slider input[type=range]:disabled{opacity:.55}
+
+/* ---------- 打样校色 ---------- */
+
+.wx-swatches{
+  display:flex;
+  gap:14px;
+  justify-content:space-around;
+}
+.wx-swatch{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  font-size:12.5px;
+  color:#a9bacd;
+}
+.wx-chip{
+  width:96px;
+  height:96px;
+  border-radius:12px;
+  border:2px solid rgba(255,255,255,.18);
+  box-shadow:inset 0 -8px 16px rgba(0,0,0,.18);
+  transition:border-color .2s ease;
+}
+.wx-chip-pass{
+  border-color:#6fe3a1;
+  box-shadow:0 0 14px rgba(111,227,161,.5);
+}
+.wx-diff{
+  font-size:14px;
+  color:#c8d6e4;
+  text-align:center;
+}
+.wx-diff b{color:#ffd166;font-size:16px}
+.wx-diff-bar{
+  margin-top:6px;
+  height:8px;
+  border-radius:4px;
+  background:#31445c;
+  overflow:hidden;
+}
+.wx-diff-bar i{
+  display:block;
+  height:100%;
+  border-radius:4px;
+  background:linear-gradient(90deg,#ffb347,#6fe3a1);
+  transition:width .12s linear;
+}

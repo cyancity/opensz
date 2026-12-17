@@ -1,0 +1,125 @@
+/* Shared optical surface. Only the outer layer samples the scene behind it. */
+:root{
+  --city-glass:linear-gradient(148deg,#f7ffff30,#f7ffff08 46%,#afc9e722),#091c2eb8;
+  --city-panel:linear-gradient(138deg,#ccfaff21,transparent 39%,#9bd8fe0d),#0b2033df;
+  --city-blur:blur(20px) saturate(155%);
+  --city-edge:1px solid #ffffff47;
+  --city-shadow:inset 0 1px 0 #ffffff42,inset 1px 0 #ffffff16,inset 0 -1px #000b2022,0 6px 22px #00162e26,0 1px 4px #00152b1c;
+  --city-accent:#8af2db;
+  --city-soft:linear-gradient(138deg,#ffffff17,#ffffff08),#ffffff08;
+  --city-line:1px solid #e8f8ff25;
+  --city-text:#f6fcff;
+  --city-gutter:clamp(12px,1.65vmin,20px);
+  --city-top:calc(env(safe-area-inset-top,0px) + var(--city-gutter));
+  --city-left:calc(env(safe-area-inset-left,0px) + var(--city-gutter));
+  --city-right:calc(env(safe-area-inset-right,0px) + var(--city-gutter));
+  --city-bottom:calc(env(safe-area-inset-bottom,0px) + var(--city-gutter));
+}
+/* Keep short hints together. Preserve natural breaks in player-written text. */
+:is(.szhud-toast,.szhud-hint,.sz-drive-warning,.sz-paddle-status,.szd-notice,
+  .szd-friend-welcome,.szd-empty-help,.szd-visit p,.nearby-keys,.nearby-talk p,.np-warn,
+  .sz-order-message,.sz-guide-tip,.life-tip,.sz-fullscreen-note li,.sz-quick-help,
+  .hand-note,.ds-note,.sfb-note,[role=status],[role=alert]){
+  text-wrap:balance;line-break:strict;word-break:normal;overflow-wrap:break-word
+}
+/* Components with light lettering use a self-contained surface. Day/night
+   skins can recolour the surrounding HUD without changing contrast here. */
+body :is(.nearby-talk,.gesture-dial,.szd,.npc-provider,.sfb,.rg,.social-surface) {
+  --city-glass:linear-gradient(150deg,#1b364bed,#0e2438f7 54%,#102034f5);
+  --city-edge:1px solid #e6fbff40;
+  --city-shadow:inset 0 1px 0 #edffff20,0 12px 40px #05182742;
+  --city-accent:#92f5d9;
+  --city-text:#f5fbff;
+  --city-blur:blur(14px) saturate(132%);
+  --city-soft:#dff8ff14;
+  color-scheme:dark;
+}
+html[data-phase=night] body :is(.nearby-talk,.gesture-dial,.szd,.npc-provider,.sfb,.rg,.social-surface){
+  --city-glass:linear-gradient(155deg,#282647f5,#171531f7 58%,#1a1c3bf7);
+  --city-accent:#8af5ff;
+  --city-edge:1px solid #b7b2ff55;
+}
+@media (prefers-reduced-transparency:reduce),(forced-colors:active){
+  html body :is(.nearby-talk,.gesture-dial,.szd,.npc-provider,.sfb,.rg,.social-surface){
+    --city-glass:#102438!important;--city-blur:none!important
+  }
+}
+html.city-touch{--city-blur:blur(12px) saturate(136%)}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+  html:root{--city-blur:none;--city-glass:#142c40;--city-panel:#11263b;--city-soft:#203d54}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  html:root{--city-glass:#152d42f5;--city-panel:#10273afa}
+}
+body .lens,body .life-ui .lens,body .szhud-card,body .life-ui :is(.life-intro,.life-route),body .sz-drive-hint,
+body :is(.life-panel,.city-place,.city-script,.szscript-report,.mod-lab,.mod-status){
+  color:var(--city-text);
+  background:var(--city-glass)!important;
+  border:var(--city-edge)!important;
+  box-shadow:var(--city-shadow)!important;
+  -webkit-backdrop-filter:var(--city-blur);
+  backdrop-filter:var(--city-blur);
+  -webkit-tap-highlight-color:transparent;
+  box-sizing:border-box;
+}
+body :is(.life-panel,.city-place,.city-script,.szscript-report,.mod-lab,.city-drawer){
+  background:var(--city-panel)!important;
+  border-radius:25px!important;
+  box-shadow:var(--city-shadow),0 22px 78px #00152857!important;
+  overscroll-behavior:contain;
+  scrollbar-color:#c4e5ff54 transparent;
+  scrollbar-width:thin
+}
+body .life-mask,body .city-scrim,.mod-lab::backdrop,body .szscript-overlay{
+  background:#0413205c!important;
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px)!important
+}
+body :is(.life-panel,.life-ui,.city-vitals,.city-place,.city-script,.szscript-report,.mod-lab,.szhud-overlay,.sz-drive-hint,.szhud-card){
+  font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none
+}
+body :is(input,textarea,[contenteditable=true]){user-select:text;-webkit-user-select:text}
+body :is(.life-panel,.city-vitals,.life-ui,.city-place,.city-script,.szscript-report,.mod-lab) button{
+  touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background-color .14s,box-shadow .14s,scale .14s
+}
+body :is(.life-panel,.life-route,.city-place,.mod-lab,.city-script,.szscript-report) button:not(.av-card,.av-swatch,[aria-pressed=true],.life-primary,.wx-primary,.mod-start){
+  color:var(--city-text)!important;
+  background:var(--city-soft)!important;border:var(--city-line)!important;
+  box-shadow:inset 0 1px #ffffff17;border-radius:14px!important
+}
+body :is(.life-panel,.life-route,.mod-lab) :is(button.life-primary,button.mod-start,nav button[aria-pressed=true],.wx-primary){
+  color:#0b3636!important;background:linear-gradient(145deg,#c5fff0,#80efd8)!important;
+  border:1px solid #edfffbbf!important;border-radius:15px;box-shadow:inset 0 1px #fff9,0 4px 18px #0c9d8424
+}
+body :is(.life-panel,.life-route,.city-place,.city-script,.szscript-report,.mod-lab) button:disabled{opacity:.48;cursor:default}
+body :is(.life-panel,.city-vitals,.life-ui,.city-place,.city-script,.mod-lab,.szscript-report) button:enabled:active{scale:.965}
+body :is(.life-panel,.city-vitals,.life-ui,.city-place,.city-script,.mod-lab,.szscript-report,.szhud-overlay) :focus-visible{outline:2px solid var(--city-accent);outline-offset:2px}
+body .life-panel :is(.life-job,.life-banner),body .mod-lab section{background:linear-gradient(122deg,#ffffff10,#ffffff06);border:var(--city-line);border-radius:18px}
+body .life-panel :is(p,small){color:#d0e1ec}
+body .life-panel button[aria-label=关闭],body .mod-lab header button,body .city-place button[aria-label=关闭]{width:44px!important;min-width:44px;height:44px!important;border-radius:50%!important;display:grid;place-items:center;padding:0}
+body .life-panel nav{scrollbar-width:none;overflow-x:auto;flex-wrap:nowrap;overscroll-behavior-x:contain}
+body .life-panel nav button{flex-shrink:0}
+body .life-panel:not(.av-panel){max-height:calc(100dvh - var(--city-top) - var(--city-bottom));padding-inline:clamp(12px,3.5vw,24px)}
+body .life-mask>div{max-width:100%}
+body .life-mask{box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body :is(.city-place,.city-script,.mod-lab){max-width:calc(100vw - var(--city-left) - var(--city-right))!important;max-height:calc(100dvh - var(--city-top) - var(--city-bottom))!important;overflow:auto!important}
+body .life-panel :is(select,input:not([type=checkbox],[type=range])),body .mod-lab select{background:#081d308a;border:var(--city-line);border-radius:12px;color:#f1fbff}
+body :is(.life-panel,.mod-lab) option{background:#142c40}
+body .ride-actions .ride-btn{box-shadow:var(--city-shadow);border:var(--city-edge);border-radius:20px;min-height:44px}
+.city-touch body :is(.life-panel,.life-ui,.city-place,.city-script,.mod-lab,.szscript-report) button:not(.av-swatch){min-height:44px;min-width:44px}
+@media(max-width:600px),(max-height:510px){
+ body .life-panel:not(.av-panel) nav{gap:4px;margin-top:5px;padding-bottom:8px}
+ body .life-panel:not(.av-panel) nav button{padding:6px 11px;font-size:13px}
+ body .life-panel:not(.av-panel){padding-top:12px;border-radius:21px!important;display:flex;flex-direction:column;overflow:auto}
+ body .life-panel:not(.av-panel) :is(nav,header){flex:none}
+ body .life-panel .life-content{height:auto;min-height:0;max-height:none;overflow-y:auto;padding-bottom:20px}
+ body .life-panel header h2{font-size:18px}
+ body .life-panel header span{font-size:12px}
+ body .city-script{max-height:93dvh!important}
+}
+@media(prefers-reduced-motion:reduce){body :is(.life-ui,.city-vitals,.life-panel,.mod-lab,.szhud-card) *{transition:none!important;animation:none!important}}

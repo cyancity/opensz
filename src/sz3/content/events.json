@@ -1,0 +1,350 @@
+[
+  {
+    "id": "event_rainstorm",
+    "name": "福田暴雨预警",
+    "description": "气象台发布暴雨橙色预警，福田中心区路面积水，华强北和会展中心一带的行人纷纷躲进地铁口避雨。",
+    "trigger": {
+      "timeOfDay": "全天",
+      "weather": "rain",
+      "location": "全城",
+      "probability": 0.15,
+      "minDay": 1
+    },
+    "effects": [
+      { "type": "movementSpeed", "value": 0.75, "note": "暴雨积水导致步行与骑行变慢" },
+      { "type": "mood", "value": -5, "note": "淋雨通勤影响心情" },
+      { "type": "encounterRate", "value": 0.8, "note": "路人行色匆匆，偶遇概率降低" }
+    ],
+    "duration": 120
+  },
+  {
+    "id": "event_typhoon",
+    "name": "台风“山竹”来袭",
+    "description": "台风蓝色预警生效，福田CBD写字楼提前下班，沿街商铺纷纷拉下卷帘门并贴上米字胶带。",
+    "trigger": {
+      "timeOfDay": "全天",
+      "weather": "typhoon",
+      "location": "全城",
+      "probability": 0.05,
+      "minDay": 5
+    },
+    "effects": [
+      { "type": "movementSpeed", "value": 0.65, "note": "狂风暴雨中出行困难" },
+      { "type": "mood", "value": -10, "note": "台风天困在家中闷得慌" },
+      { "type": "shopDiscount", "value": 1.3, "note": "物资紧俏，商铺临时加价" }
+    ],
+    "duration": 240
+  },
+  {
+    "id": "event_humid_return",
+    "name": "回南天返潮",
+    "description": "回南天横扫福田，楼道墙壁和玻璃窗挂满水珠，晾在阳台的衬衫三天都干不了。",
+    "trigger": {
+      "timeOfDay": "全天",
+      "weather": "any",
+      "location": "全城",
+      "probability": 0.12,
+      "minDay": 2
+    },
+    "effects": [
+      { "type": "stamina", "value": -6, "note": "湿闷天气让人浑身乏力" },
+      { "type": "mood", "value": -4, "note": "衣物潮湿影响心情" }
+    ],
+    "duration": 300
+  },
+  {
+    "id": "event_metro_disruption",
+    "name": "地铁1号线故障限流",
+    "description": "地铁1号线信号故障，会展中心站和购物公园站实施客流管制，上班族在站外排起长龙。",
+    "trigger": {
+      "timeOfDay": "早高峰",
+      "weather": "any",
+      "location": "会展中心",
+      "probability": 0.1,
+      "minDay": 1
+    },
+    "effects": [
+      { "type": "stamina", "value": -8, "note": "排队候车消耗体力" },
+      { "type": "jobPayMultiplier", "value": 0.85, "note": "迟到被扣全勤奖" },
+      { "type": "mood", "value": -6, "note": "挤地铁上班心烦意乱" }
+    ],
+    "duration": 90
+  },
+  {
+    "id": "event_lianhuashan_kite",
+    "name": "莲花山风筝周末",
+    "description": "周末莲花山公园草坪上风筝满天飞，不少家长带着孩子来放风筝，山顶邓小平铜像前游人如织。",
+    "trigger": {
+      "timeOfDay": "周末",
+      "weather": "sunny",
+      "location": "莲花山公园",
+      "probability": 0.25,
+      "minDay": 1
+    },
+    "effects": [
+      { "type": "mood", "value": 8, "note": "吹风看风筝心情舒畅" },
+      { "type": "encounterRate", "value": 1.3, "note": "公园游人众多，偶遇概率提升" }
+    ],
+    "duration": 180
+  },
+  {
+    "id": "event_book_fair",
+    "name": "深圳读书月书城活动",
+    "description": "深圳读书月期间，深圳书城·中心城举办名家签售和购书满减，读者在门口排起长队。",
+    "trigger": {
+      "timeOfDay": "周末",
+      "weather": "any",
+      "location": "深圳书城·中心城",
+      "probability": 0.18,
+      "minDay": 3
+    },
+    "effects": [
+      { "type": "shopDiscount", "value": 0.85, "note": "读书月购书享八五折" },
+      { "type": "mood", "value": 5, "note": "淘到好书心情愉悦" }
+    ],
+    "duration": 150
+  },
+  {
+    "id": "event_convention_expo",
+    "name": "会展中心漫展开展",
+    "description": "深圳会展中心举办大型动漫展，coser在地铁会展中心站出口集结，周边酒店一房难求。",
+    "trigger": {
+      "timeOfDay": "周末",
+      "weather": "any",
+      "location": "深圳会展中心",
+      "probability": 0.2,
+      "minDay": 4
+    },
+    "effects": [
+      { "type": "encounterRate", "value": 1.4, "note": "展馆周边年轻玩家聚集" },
+      { "type": "mood", "value": 6, "note": "展会氛围热闹" },
+      { "type": "shopDiscount", "value": 0.9, "note": "周边餐饮推出展会套餐" }
+    ],
+    "duration": 240
+  },
+  {
+    "id": "event_cbd_overtime",
+    "name": "周五晚CBD加班潮",
+    "description": "周五晚上平安金融中心周边写字楼灯火通明，科技公司赶项目上线，楼下便利店便当被抢购一空。",
+    "trigger": {
+      "timeOfDay": "晚高峰",
+      "weather": "any",
+      "location": "平安金融中心",
+      "probability": 0.22,
+      "minDay": 2
+    },
+    "effects": [
+      { "type": "jobPayMultiplier", "value": 1.15, "note": "加班可领额外补贴" },
+      { "type": "stamina", "value": -10, "note": "连轴加班消耗体力" },
+      { "type": "mood", "value": -5, "note": "周末前还要加班" }
+    ],
+    "duration": 180
+  },
+  {
+    "id": "event_hk_tourists",
+    "name": "香港游客周末涌入",
+    "description": "大批香港游客经福田口岸过关来深消费，COCO Park和皇庭广场的茶饮店门口排起长队。",
+    "trigger": {
+      "timeOfDay": "周末",
+      "weather": "any",
+      "location": "福田口岸",
+      "probability": 0.2,
+      "minDay": 1
+    },
+    "effects": [
+      { "type": "shopDiscount", "value": 1.1, "note": "商圈人气旺，消费价格略涨" },
+      { "type": "encounterRate", "value": 1.25, "note": "口岸商圈人流增加" },
+      { "type": "jobPayMultiplier", "value": 1.1, "note": "餐饮零售临时用工需求增加" }
+    ],
+    "duration": 240
+  },
+  {
+    "id": "event_takeout_peak",
+    "name": "外卖爆单",
+    "description": "午间暴雨叠加写字楼团餐，美团骑手在皇庭广场取餐口扎堆，外卖订单排队超过四十分钟。",
+    "trigger": {
+      "timeOfDay": "午间",
+      "weather": "rain",
+      "location": "皇庭广场",
+      "probability": 0.16,
+      "minDay": 1
+    },
+    "effects": [
+      { "type": "jobPayMultiplier", "value": 1.2, "note": "爆单时段跑单收入增加" },
+      { "type": "stamina", "value": -8, "note": "赶单奔波消耗体力" }
+    ],
+    "duration": 60
+  },
+  {
+    "id": "event_coffee_bogo",
+    "name": "咖啡新品买一送一",
+    "description": "福田CBD多家咖啡店推出新品买一送一，星巴克·臻选和隅Cafe的上班族午休时排起队。",
+    "trigger": {
+      "timeOfDay": "午间",
+      "weather": "any",
+      "location": "福田 COCO Park",
+      "probability": 0.18,
+      "minDay": 1
+    },
+    "effects": [
+      { "type": "shopDiscount", "value": 0.5, "note": "咖啡第二杯免费" },
+      { "type": "stamina", "value": 5, "note": "咖啡提神恢复精力" }
+    ],
+    "duration": 90
+  },
+  {
+    "id": "event_concert_dismissal",
+    "name": "演唱会散场",
+    "description": "深圳湾体育中心演唱会后观众涌向地铁，市民中心换乘站人满为患，出租车一车难求。",
+    "trigger": {
+      "timeOfDay": "夜间",
+      "weather": "any",
+      "location": "市民中心",
+      "probability": 0.14,
+      "minDay": 3
+    },
+    "effects": [
+      { "type": "movementSpeed", "value": 0.8, "note": "散场人流导致通行缓慢" },
+      { "type": "mood", "value": 4, "note": "余韵未散的演出氛围" }
+    ],
+    "duration": 90
+  },
+  {
+    "id": "event_port_queue",
+    "name": "口岸通关排队",
+    "description": "节假日福田口岸和皇岗口岸客流激增，自助通道前排起长队，不少旅客改走其他口岸。",
+    "trigger": {
+      "timeOfDay": "周末",
+      "weather": "any",
+      "location": "皇岗口岸",
+      "probability": 0.15,
+      "minDay": 2
+    },
+    "effects": [
+      { "type": "stamina", "value": -6, "note": "长时间排队等候消耗体力" },
+      { "type": "mood", "value": -4, "note": "过关排队令人焦躁" }
+    ],
+    "duration": 120
+  },
+  {
+    "id": "event_shared_bike_pile",
+    "name": "共享单车堆积",
+    "description": "地铁石厦站出口共享单车堆成小山，运维人员上午才清运完毕，下午又被骑了回来。",
+    "trigger": {
+      "timeOfDay": "早高峰",
+      "weather": "any",
+      "location": "石厦",
+      "probability": 0.14,
+      "minDay": 1
+    },
+    "effects": [
+      { "type": "movementSpeed", "value": 0.9, "note": "取车绕行略微减慢速度" },
+      { "type": "mood", "value": -3, "note": "找不到可用单车" }
+    ],
+    "duration": 60
+  },
+  {
+    "id": "event_street_music",
+    "name": "福田街头音乐节",
+    "description": "市民广场举办免费街头音乐节，本地乐队轮番登台，下班族席地而坐听得入迷。",
+    "trigger": {
+      "timeOfDay": "夜间",
+      "weather": "sunny",
+      "location": "市民广场",
+      "probability": 0.13,
+      "minDay": 3
+    },
+    "effects": [
+      { "type": "mood", "value": 10, "note": "现场音乐治愈疲惫" },
+      { "type": "encounterRate", "value": 1.3, "note": "广场人群聚集增加偶遇" }
+    ],
+    "duration": 150
+  },
+  {
+    "id": "event_mall_sale",
+    "name": "皇庭广场年中大促",
+    "description": "皇庭广场开启年中满减活动，满300减100，化妆品和运动品牌柜台前挤满了薅羊毛的顾客。",
+    "trigger": {
+      "timeOfDay": "周末",
+      "weather": "any",
+      "location": "皇庭广场",
+      "probability": 0.17,
+      "minDay": 2
+    },
+    "effects": [
+      { "type": "shopDiscount", "value": 0.8, "note": "商场满减相当于八折" },
+      { "type": "mood", "value": 4, "note": "买到心仪好物" }
+    ],
+    "duration": 180
+  },
+  {
+    "id": "event_night_market",
+    "name": "水围夜市火爆",
+    "description": "夜幕降临，水围村夜市烧烤摊烟火气升腾，木屋烧烤和潮汕大排档座无虚席。",
+    "trigger": {
+      "timeOfDay": "夜间",
+      "weather": "any",
+      "location": "福民",
+      "probability": 0.2,
+      "minDay": 1
+    },
+    "effects": [
+      { "type": "satiety", "value": 15, "note": "夜宵吃得心满意足" },
+      { "type": "mood", "value": 6, "note": "夜市烟火气让人放松" },
+      { "type": "shopDiscount", "value": 0.9, "note": "夜市摊位有优惠" }
+    ],
+    "duration": 120
+  },
+  {
+    "id": "event_hot_weather",
+    "name": "高温橙色预警",
+    "description": "深圳气温飙升至37℃，福田街头热浪滚滚，外卖骑手和环卫工人在树荫下短暂歇脚。",
+    "trigger": {
+      "timeOfDay": "午间",
+      "weather": "sunny",
+      "location": "全城",
+      "probability": 0.16,
+      "minDay": 1
+    },
+    "effects": [
+      { "type": "stamina", "value": -8, "note": "高温暴晒消耗体力" },
+      { "type": "mood", "value": -4, "note": "闷热天气心情烦躁" }
+    ],
+    "duration": 180
+  },
+  {
+    "id": "event_library_lecture",
+    "name": "图书馆周末讲座",
+    "description": "深圳图书馆举办城市文化讲座，下午场座无虚席，不少人提前一小时来占座。",
+    "trigger": {
+      "timeOfDay": "周末",
+      "weather": "any",
+      "location": "深圳图书馆",
+      "probability": 0.15,
+      "minDay": 2
+    },
+    "effects": [
+      { "type": "mood", "value": 6, "note": "听完讲座充实满足" },
+      { "type": "stamina", "value": -4, "note": "久坐听讲略感疲惫" }
+    ],
+    "duration": 120
+  },
+  {
+    "id": "event_coastal_breeze",
+    "name": "香蜜湖微风夜跑",
+    "description": "傍晚香蜜湖四季花谷微风习习，附近居民和夜跑团沿着湖边步道跑步打卡。",
+    "trigger": {
+      "timeOfDay": "晚高峰",
+      "weather": "sunny",
+      "location": "香蜜湖四季花谷",
+      "probability": 0.14,
+      "minDay": 1
+    },
+    "effects": [
+      { "type": "stamina", "value": 8, "note": "湖边慢跑恢复状态" },
+      { "type": "mood", "value": 5, "note": "晚风习习心情舒畅" },
+      { "type": "encounterRate", "value": 1.2, "note": "夜跑团偶遇机会增加" }
+    ],
+    "duration": 90
+  }
+]

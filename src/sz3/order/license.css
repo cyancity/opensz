@@ -1,0 +1,52 @@
+.sz-license {
+  --license-line: color-mix(in srgb, currentColor 16%, transparent);
+  margin-bottom: 14px;
+  padding: 14px 16px 6px;
+  border: 1px solid var(--license-line);
+  border-radius: 18px;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  font-size: 13px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+}
+
+.sz-license-row, .sz-license-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+}
+
+.sz-license-row > :last-child { margin-left: auto; }
+.sz-license-row > *, .sz-license-meta > * { white-space: nowrap; }
+
+.sz-license-tag {
+  padding: 1px 8px;
+  border: 1px solid var(--license-line);
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.sz-license-points { font-size: 22px; line-height: 1; }
+.sz-license-cost { font-weight: 700; }
+.sz-license-meter { display: flex; gap: 4px; margin: 10px 0; }
+.sz-license-meter i {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--license-line);
+}
+.sz-license-meter i[data-filled="true"] { background: #39bda9; }
+
+.sz-license p, .sz-license-meta { font-size: 12px; opacity: .86; }
+.sz-license details, .sz-license-empty {
+  margin-top: 10px;
+  border-top: 1px solid var(--license-line);
+}
+.sz-license summary, .sz-license-empty { padding: 11px 0; }
+.sz-license summary { cursor: pointer; font-weight: 600; touch-action: manipulation; }
+.sz-license summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.sz-license details label { cursor: pointer; min-height: 32px; line-height: 32px; }
+.sz-license ol { margin: 4px 0 0; padding: 0; list-style: none; }
+.sz-license li { padding: 10px 0; border-top: 1px solid var(--license-line); }

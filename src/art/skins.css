@@ -1,0 +1,148 @@
+/* 美术变体界面皮肤。只在 html[data-art] 下生效。 */
+
+/* 通用：高分屏按视口放大 HUD（原版 4K 下文字只有 13px） */
+html[data-art] body .city-street{zoom:var(--ui-scale,1)}
+
+/* ---------- A 真·福田：像手机地图一样克制的浅色磨砂 ---------- */
+html[data-art=real]{
+  --city-glass:#ffffffc4;
+  --city-panel:#fbfcfde8;
+  --city-blur:blur(22px) saturate(170%);
+  --city-edge:1px solid #ffffffd0;
+  --city-shadow:0 1px 2px #0d1b2a1f,0 8px 24px #0d1b2a1c;
+  --city-accent:#1769ff;
+  --city-soft:#0d1b2a0a;
+  --city-line:1px solid #0d1b2a14;
+  --city-text:#141c24;
+}
+html[data-art=real] body :is(.city-street,.life-panel,.life-ui,.szhud-overlay){font-family:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif}
+html[data-art=real] body .city-vitals button,html[data-art=real] body .life-ui :is(.city-tools,.city-bar) button,html[data-art=real] body .life-ui .city-task-toggle{color:#141c24;font-weight:560;letter-spacing:.01em}
+html[data-art=real] body .life-ui .city-bar{border-radius:14px}
+html[data-art=real] body .life-ui .city-bar button{border-radius:10px}
+html[data-art=real] body .life-ui .city-bar svg{color:#3b4754}
+html[data-art=real] body .life-ui .city-bar button:first-child{color:#fff;background:#1769ff;box-shadow:none}
+html[data-art=real] body .city-vitals,html[data-art=real] body .city-task{--r:12px}
+html[data-art=real] body :is(.city-vitals,.city-task) .lens{border-radius:12px!important}
+html[data-art=real] .city-balance span+span{border-left-color:#0d1b2a22}
+html[data-art=real] .city-health svg{color:#ff3b30}
+html[data-art=real] body .life-panel :is(p,small){color:#4b5a68}
+html[data-art=real] body .life-panel :is(select,input:not([type=checkbox],[type=range])){background:#fff;color:#141c24}
+html[data-art=real] body :is(.life-panel,.life-route,.mod-lab) :is(button.life-primary,button.mod-start,nav button[aria-pressed=true],.wx-primary){color:#fff!important;background:#1769ff!important;border:0!important;box-shadow:none}
+html[data-art=real] body button.szhud-minimap.lens canvas{box-shadow:none}
+html[data-art=real] .city-north{background:#fff;color:#ff3b30;border:0;box-shadow:0 1px 3px #0003}
+html[data-art=real] body .szhud-hint,html[data-art=real] body .szhud-toast{color:#141c24}
+html[data-art=real] body .city-street .debug-frame-stats{background:#ffffffd8!important;color:#141c24!important;border:var(--city-edge)}
+html[data-art=real] body .sz-touch :is(.sz-touch-stick,.sz-touch-actions button){background:#ffffffb8;color:#141c24;border:1px solid #fff}
+
+/* ---------- B 深圳小日子：奶油色贴纸感，圆润大按钮 ---------- */
+html:is([data-art=cozy],[data-art=bc]){
+  --city-glass:#fff8eef2;
+  --city-panel:#fff8eefa;
+  --city-blur:none;
+  --city-edge:2.5px solid #ffffff;
+  --city-shadow:0 4px 0 #e7cdb8,0 10px 22px #a4705026;
+  --city-accent:#ff7f66;
+  --city-soft:#ffe9d6;
+  --city-line:2px solid #f3dcc8;
+  --city-text:#5a3f38;
+}
+html:is([data-art=cozy],[data-art=bc]) body :is(.city-street,.life-panel,.life-ui,.szhud-overlay,.sz-touch){font-family:"YouYuan","幼圆","Arial Rounded MT Bold","PingFang SC","Microsoft YaHei",sans-serif;font-weight:700}
+html:is([data-art=cozy],[data-art=bc]) body .city-vitals button,html:is([data-art=cozy],[data-art=bc]) body .life-ui :is(.city-tools,.city-bar) button,html:is([data-art=cozy],[data-art=bc]) body .life-ui .city-task-toggle{color:#5a3f38;font-weight:800;font-size:14px}
+html:is([data-art=cozy],[data-art=bc]) body .life-ui .city-bar{padding:6px;gap:6px;border-radius:30px}
+html:is([data-art=cozy],[data-art=bc]) body .life-ui .city-bar button{border-radius:22px;min-height:42px;background:#fff}
+html:is([data-art=cozy],[data-art=bc]) body .life-ui .city-bar button:nth-child(2){background:#dff6ff}
+html:is([data-art=cozy],[data-art=bc]) body .life-ui .city-bar button:nth-child(3){background:#e8f9e4}
+html:is([data-art=cozy],[data-art=bc]) body .life-ui .city-bar button:nth-child(4){background:#fff1c9}
+html:is([data-art=cozy],[data-art=bc]) body .life-ui .city-bar button:nth-child(5){background:#f1e8ff}
+html:is([data-art=cozy],[data-art=bc]) body .life-ui .city-bar button:nth-child(6){background:#ffe4ea}
+html:is([data-art=cozy],[data-art=bc]) body .life-ui .city-bar svg{color:#ff7f66;width:18px;height:18px}
+html:is([data-art=cozy],[data-art=bc]) body .life-ui .city-bar button:first-child{color:#fff;background:#ff8a6c;box-shadow:inset 0 -3px 0 #e3664c}
+html:is([data-art=cozy],[data-art=bc]) .city-health svg{color:#ff6b6b}
+html:is([data-art=cozy],[data-art=bc]) .city-balance span+span{border-left:2px dotted #e4c3ae}
+html:is([data-art=cozy],[data-art=bc]) body .life-ui .city-tools .city-square{width:52px;height:52px}
+html:is([data-art=cozy],[data-art=bc]) body button.szhud-minimap.lens{padding:6px}
+html:is([data-art=cozy],[data-art=bc]) .city-north{background:#ff8a6c;border:2px solid #fff}
+html:is([data-art=cozy],[data-art=bc]) body .life-panel :is(p,small){color:#8a6a5e}
+html:is([data-art=cozy],[data-art=bc]) body :is(.life-panel,.life-route,.mod-lab) :is(button.life-primary,button.mod-start,nav button[aria-pressed=true],.wx-primary){color:#fff!important;background:#ff8a6c!important;border:2px solid #fff!important;box-shadow:0 3px 0 #e3664c}
+html:is([data-art=cozy],[data-art=bc]) body :is(.life-panel,.city-place,.city-script,.szscript-report,.mod-lab,.city-drawer){border-radius:30px!important}
+html:is([data-art=cozy],[data-art=bc]) body .szhud-hint,html:is([data-art=cozy],[data-art=bc]) body .szhud-toast{color:#5a3f38}
+html:is([data-art=cozy],[data-art=bc]) body .city-street .debug-frame-stats{background:#fff8eef2!important;color:#5a3f38!important}
+html:is([data-art=cozy],[data-art=bc]) body .sz-touch :is(.sz-touch-stick,.sz-touch-actions button){background:#fff8ee;color:#5a3f38;border:2.5px solid #fff;box-shadow:0 4px 0 #e7cdb8}
+html:is([data-art=cozy],[data-art=bc]) body .sz-touch .sz-touch-stick i{background:#ff8a6c;border:3px solid #fff}
+
+/* ---------- C 不夜城：烟熏玻璃 + 青色霓虹细线，窄体数字 ---------- */
+html[data-art=neon]{
+  --city-glass:linear-gradient(180deg,#120c2ad0,#07061acc);
+  --city-panel:linear-gradient(180deg,#120c2af2,#07061af2);
+  --city-blur:blur(14px) saturate(160%);
+  --city-edge:1px solid #3ff0ff66;
+  --city-shadow:0 0 0 1px #000a,0 0 18px #20e6ff26,inset 0 0 12px #3ff0ff14;
+  --city-accent:#3ff0ff;
+  --city-soft:#3ff0ff12;
+  --city-line:1px solid #3ff0ff33;
+  --city-text:#e9f8ff;
+}
+html[data-art=neon] body :is(.city-street,.life-panel,.life-ui,.szhud-overlay,.sz-touch){font-family:"Bahnschrift SemiCondensed","Bahnschrift","DIN Condensed","Microsoft YaHei",sans-serif;letter-spacing:.05em}
+html[data-art=neon] body .city-vitals button,html[data-art=neon] body .life-ui :is(.city-tools,.city-bar) button,html[data-art=neon] body .life-ui .city-task-toggle{color:#e9f8ff;font-weight:600;text-shadow:0 0 8px #3ff0ff55}
+html[data-art=neon] body :is(.lens,.szhud-card,.life-panel,.city-drawer,.city-bar){border-radius:8px!important}
+html[data-art=neon] body .life-ui .city-bar{border-radius:8px}
+html[data-art=neon] body .life-ui .city-bar button{border-radius:4px}
+html[data-art=neon] body .life-ui .city-bar svg{color:#3ff0ff}
+html[data-art=neon] body .life-ui .city-bar button:first-child{color:#07061a;background:#3ff0ff;box-shadow:0 0 16px #3ff0ffaa}
+html[data-art=neon] body .life-ui .city-bar button:nth-child(4){color:#ff5fc8}
+html[data-art=neon] .city-health svg{color:#ff4fa3;filter:drop-shadow(0 0 4px #ff4fa3)}
+html[data-art=neon] .city-balance span+span{border-left-color:#3ff0ff44}
+html[data-art=neon] body button.szhud-minimap.lens{border-radius:50%!important;box-shadow:0 0 0 1px #3ff0ff88,0 0 22px #3ff0ff44!important}
+html[data-art=neon] body button.szhud-minimap.lens canvas{filter:invert(.92) hue-rotate(180deg) saturate(1.6) brightness(.9)}
+html[data-art=neon] .city-north{background:#07061a;color:#3ff0ff;border:1px solid #3ff0ff}
+html[data-art=neon] body .life-panel :is(p,small){color:#a9bfd6}
+html[data-art=neon] body :is(.life-panel,.life-route,.mod-lab) :is(button.life-primary,button.mod-start,nav button[aria-pressed=true],.wx-primary){color:#07061a!important;background:#3ff0ff!important;border:0!important;box-shadow:0 0 18px #3ff0ff88}
+html[data-art=neon] body .city-street .debug-frame-stats{background:#07061acc!important;color:#3ff0ff!important;border:1px solid #3ff0ff55}
+html[data-art=neon] body .sz-touch :is(.sz-touch-stick,.sz-touch-actions button){background:#07061ab0;color:#e9f8ff;border:1px solid #3ff0ff88;box-shadow:0 0 14px #3ff0ff33}
+
+/* ---------- 方案切换条（demo 专用） ---------- */
+.art-dock{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;zoom:var(--ui-scale,1)}
+.art-switch{display:flex;gap:4px;padding:5px;border-radius:16px;background:#0b1320d9;border:1px solid #ffffff33;box-shadow:0 8px 30px #0006;font:600 12px/1.2 system-ui,"Microsoft YaHei",sans-serif}
+.art-switch :is(a,button){font:inherit;border:0;background:none;cursor:pointer;color:#dfe8f2;text-decoration:none;padding:7px 12px;border-radius:11px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:68px}
+.art-switch a small{font-weight:400;opacity:.65;font-size:10.5px}
+.art-switch :is(a[aria-current=true],button[aria-pressed=true]){background:#fff;color:#0b1320}
+.art-switch :is(a:not([aria-current=true]),button:not([aria-pressed=true])):hover{background:#ffffff1c}
+body.photo-mode .art-dock{display:none}
+.art-times button{min-width:52px;padding:5px 10px}
+.art-switch b{font-weight:inherit}
+.art-short{display:none}
+/* 触屏：挪到顶部中间，避开摇杆和动作键；只留短名 */
+html.city-touch .art-dock{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 112px);zoom:1;gap:4px}
+html.city-touch .art-switch{padding:3px;gap:2px;border-radius:13px}
+html.city-touch .art-switch :is(a,button){min-width:0;padding:6px 10px;border-radius:10px;white-space:nowrap}
+html.city-touch .art-switch :is(.art-full,small){display:none}
+html.city-touch .art-switch .art-short{display:inline}
+@media(orientation:landscape) and (max-height:560px){html.city-touch .art-dock{top:calc(env(safe-area-inset-top,0px) + 10px);flex-direction:row}}
+
+/* ---------- B+C：同一套圆润贴纸界面，天黑后换成霓虹夜色 ---------- */
+html[data-art=bc] body :is(.lens,.szhud-card,.life-panel,.city-drawer,.city-bar,.city-bar button,.sz-touch-stick,.sz-touch-actions button){transition:background-color .9s,color .9s,border-color .9s,box-shadow .9s}
+html[data-art=bc][data-phase=night]{
+  --city-glass:#1c1838ee;
+  --city-panel:#1c1838f8;
+  --city-edge:2.5px solid #8f7bff66;
+  --city-shadow:0 4px 0 #0b0920,0 0 22px #3ff0ff2e;
+  --city-accent:#3ff0ff;
+  --city-soft:#2a2552;
+  --city-line:2px solid #8f7bff44;
+  --city-text:#f1ecff;
+}
+html[data-art=bc][data-phase=night] body .city-vitals button,html[data-art=bc][data-phase=night] body .life-ui :is(.city-tools,.city-bar) button,html[data-art=bc][data-phase=night] body .life-ui .city-task-toggle{color:#f1ecff;text-shadow:0 0 8px #3ff0ff44}
+html[data-art=bc][data-phase=night] body .life-ui .city-bar button{background:#2a2552}
+html[data-art=bc][data-phase=night] body .life-ui .city-bar button:nth-child(n){background:#2a2552}
+html[data-art=bc][data-phase=night] body .life-ui .city-bar svg{color:#3ff0ff}
+html[data-art=bc][data-phase=night] body .life-ui .city-bar button:first-child{color:#120f2a;background:#3ff0ff;box-shadow:0 0 16px #3ff0ff99,inset 0 -3px 0 #1fb8c8}
+html[data-art=bc][data-phase=night] .city-health svg{color:#ff5fb8;filter:drop-shadow(0 0 4px #ff5fb8)}
+html[data-art=bc][data-phase=night] .city-balance span+span{border-left-color:#8f7bff66}
+html[data-art=bc][data-phase=night] body button.szhud-minimap.lens canvas{filter:invert(.92) hue-rotate(180deg) saturate(1.5) brightness(.9)}
+html[data-art=bc][data-phase=night] .city-north{background:#3ff0ff;color:#120f2a}
+html[data-art=bc][data-phase=night] body .szhud-hint,html[data-art=bc][data-phase=night] body .szhud-toast{color:#f1ecff}
+html[data-art=bc][data-phase=night] body .city-street .debug-frame-stats{background:#1c1838ee!important;color:#3ff0ff!important}
+html[data-art=bc][data-phase=night] body .life-panel :is(p,small){color:#b9b0dc}
+html[data-art=bc][data-phase=night] body :is(.life-panel,.life-route,.mod-lab) :is(button.life-primary,button.mod-start,nav button[aria-pressed=true],.wx-primary){color:#120f2a!important;background:#3ff0ff!important;box-shadow:0 0 16px #3ff0ff77}
+html[data-art=bc][data-phase=night] body .sz-touch :is(.sz-touch-stick,.sz-touch-actions button){background:#1c1838e6;color:#f1ecff;border:2.5px solid #8f7bff66;box-shadow:0 4px 0 #0b0920,0 0 14px #3ff0ff33}
+html[data-art=bc][data-phase=night] body .sz-touch .sz-touch-stick i{background:#3ff0ff;border:3px solid #f1ecff;box-shadow:0 0 14px #3ff0ffaa}

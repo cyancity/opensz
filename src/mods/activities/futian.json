@@ -1,0 +1,21 @@
+{
+  "api": 2,
+  "id": "futian-postcard",
+  "title": "福田站的双人明信片",
+  "permissions": ["missions", "activities"],
+  "missions": [{
+    "title": "沿深南大道向东散步",
+    "steps": [
+      {"x": 10, "z": 0, "text": "从福田站向东走，在人行道上打卡，找个拍明信片的角度"},
+      {"x": 22, "z": 0.1, "text": "站在下一处路标，向来往的街坊挥挥手"},
+      {"x": 36, "z": 0.3, "text": "面向同行的伙伴一起打卡，独自散步也可以比心"},
+      {"x": 50, "z": 0.5, "text": "在路口前停下，把深南大道的车流拍进明信片"}
+    ]
+  }],
+  "activities": [
+    {"mission": 0, "step": 0, "template": "checkIn"},
+    {"mission": 0, "step": 1, "template": "gesture", "gesture": "wave"},
+    {"mission": 0, "step": 2, "template": "companion", "solo": "heart"},
+    {"mission": 0, "step": 3, "template": "photo"}
+  ]
+}

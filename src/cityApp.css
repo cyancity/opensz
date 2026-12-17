@@ -1,0 +1,12 @@
+html,body,#root{margin:0;width:100%;height:100%;height:100dvh;overflow:hidden;background:#081c2d}
+*{box-sizing:border-box;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+canvas{display:block;touch-action:none}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.city-loading{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;position:fixed;inset:0;color:#f4faff;background:radial-gradient(ellipse at 50% 40%,#19475a,#081c2d 70%);font-size:14px;text-align:center;padding:20px}
+.city-loading svg,.city-loading span{color:#83f0d8}
+.city-loading b{font-size:27px;letter-spacing:.14em}
+.city-loading button{border-radius:14px;padding:12px 18px;border:none;background:#83f0d8;color:#081c2d}
+.city-loading i{width:180px;height:3px;background:#437282;position:relative;overflow:hidden;border-radius:8px}
+.city-loading i:after{content:"";height:100%;width:40%;background:#83f0d8;position:absolute;left:0;animation:cityLoad 1.55s ease-in-out alternate infinite}
+@keyframes cityLoad{to{left:60%}}

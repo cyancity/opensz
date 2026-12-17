@@ -1,0 +1,42 @@
+/* 漂移 QTE：音游式按键轨道。当前一步发光，按对爆开变绿，按错抖动。 */
+.drift-qte{position:fixed;left:50%;bottom:17%;transform:translateX(-50%);z-index:30;pointer-events:none;
+  display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6);font-family:inherit}
+.drift-qte-hold{display:flex;flex-direction:column;align-items:center;gap:5px}
+.drift-qte-hold b{font-size:16px}
+.drift-qte-warn{color:#ffb089}
+.drift-qte-duty{position:relative;width:220px;height:14px;border-radius:7px;overflow:hidden;
+  background:linear-gradient(90deg,rgba(255,255,255,.18) 0 45%,rgba(95,214,139,.35) 45% 100%);border:1px solid rgba(255,255,255,.35)}
+.drift-qte-duty em{position:absolute;left:0;top:0;bottom:0;background:#f2a184;transition:width .08s linear}
+.drift-qte-duty[data-ok] em{background:#5fd68b}
+.drift-qte-duty span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;font-weight:700}
+.drift-qte-title{font-size:13px;letter-spacing:.3em;font-weight:800;color:#ffd54a;opacity:.9}
+.drift-qte[data-done] .drift-qte-title{font-size:26px;letter-spacing:.12em;color:#8ff0b0;animation:qte-pop .3s ease-out}
+.drift-qte-track{display:flex;gap:22px;margin:0;padding:10px 18px;list-style:none;border-radius:18px;
+  background:rgba(12,18,30,.5);border:1px solid rgba(255,255,255,.14)}
+.drift-qte-track li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:64px}
+.drift-qte-track li+li::before{content:'›';position:absolute;left:-19px;top:14px;font-size:22px;opacity:.5}
+.drift-qte-cap{position:relative;width:52px;height:52px;border-radius:12px;display:grid;place-items:center;
+  font-size:24px;font-weight:800;color:#1b2330;text-shadow:none;
+  background:linear-gradient(180deg,#fdfdfd,#cfd6e0);box-shadow:0 5px 0 #8c97a8;transition:transform .15s}
+.drift-qte-cap s{position:absolute;left:6px;right:6px;top:50%;height:4px;background:#e2553a;transform:rotate(-35deg);border-radius:2px}
+.drift-qte-track small{font-size:12px;font-weight:700}
+.drift-qte-track li[data-state=next]{opacity:.45}
+.drift-qte-track li[data-state=now] .drift-qte-cap{transform:scale(1.15);
+  box-shadow:0 5px 0 #8c97a8,0 0 0 3px #ffd54a,0 0 26px rgba(255,213,74,.8);animation:qte-now .6s ease-in-out infinite}
+.drift-qte-track li[data-state=now]:nth-child(2) .drift-qte-cap{
+  background:conic-gradient(#ffd54a calc(var(--p,0)*360deg),#fdfdfd 0)}
+.drift-qte-track li[data-state=hit] .drift-qte-cap{background:linear-gradient(180deg,#d6ffe4,#5fd68b);box-shadow:0 5px 0 #2f8f52}
+.drift-qte-track li[data-state=hit] .drift-qte-cap::after{content:'✓';position:absolute;right:-6px;top:-8px;font-size:16px;color:#2f8f52;
+  background:#fff;border-radius:50%;width:20px;height:20px;display:grid;place-items:center}
+.drift-qte-burst{position:absolute;left:50%;top:26px;width:8px;height:8px;margin:-4px;border-radius:50%;pointer-events:none;
+  animation:qte-burst .55s ease-out forwards;
+  box-shadow:0 -34px 0 #ffd54a,24px -24px 0 #8ff0b0,34px 0 0 #fff,24px 24px 0 #ffd54a,0 34px 0 #8ff0b0,-24px 24px 0 #fff,-34px 0 0 #ffd54a,-24px -24px 0 #8ff0b0}
+.drift-qte-track li[data-state=hit] .drift-qte-cap{animation:qte-hit .35s ease-out}
+.drift-qte-msg{padding:5px 14px;border-radius:999px;background:rgba(226,85,58,.85);font-size:14px;font-weight:700;animation:qte-shake .35s}
+@keyframes qte-now{50%{transform:scale(1.22)}}
+@keyframes qte-hit{0%{transform:scale(1.5)}100%{transform:none}}
+@keyframes qte-burst{0%{transform:scale(.2);opacity:1}100%{transform:scale(1.6);opacity:0}}
+@keyframes qte-pop{from{transform:scale(.55);opacity:0}to{transform:none;opacity:1}}
+@keyframes qte-shake{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@media (prefers-reduced-motion:reduce){.drift-qte *{animation:none!important}}
+@media (max-width:700px){.drift-qte-track{gap:12px;padding:8px 10px}.drift-qte-track li{width:52px}.drift-qte-cap{width:44px;height:44px;font-size:18px}}

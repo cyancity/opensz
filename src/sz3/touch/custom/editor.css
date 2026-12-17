@@ -1,0 +1,176 @@
+.tc-editor {
+  position:fixed;
+  inset:var(--sz-vv-top,0px) auto auto var(--sz-vv-left,0px);
+  width:100dvw;
+  height:100dvh;
+  max-width:none;
+  max-height:none;
+  padding:0;
+  margin:0;
+  border:none;
+  overflow:hidden;
+  color:#edf8f6;
+  background:radial-gradient(ellipse at 24% 68%,#224249 0%,#112b34 63%,#10232d);
+  font:600 13px/1.25 system-ui,sans-serif;
+  user-select:none;
+  -webkit-user-select:none;
+  overscroll-behavior:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.tc-editor::backdrop { background:#10232d }
+.tc-editor * { box-sizing:border-box }
+.tc-editor .tc-field {
+  position:absolute;
+  inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  overflow:hidden;
+  background:radial-gradient(circle,#badeda21 1px,transparent 1.4px) center / 22px 22px;
+  container-type:size;
+}
+.tc-editor .tc-bar {
+  position:absolute;
+  inset:0 0 auto;
+  z-index:5;
+  padding:5px 6px 4px;
+  background:#10262ffa;
+  border-bottom:1px solid #c1e9df30;
+  text-align:center;
+}
+.tc-bar > div {display:flex;justify-content:center;align-items:center;gap:6px}
+.tc-bar :is(button,select) {
+  margin:0;
+  height:44px;
+  min-width:44px;
+  padding:0 14px;
+  border:1px solid #c4efde40;
+  border-radius:14px;
+  color:inherit;
+  background:#203c46;
+  font:inherit;
+  white-space:nowrap;
+  touch-action:manipulation;
+  cursor:pointer;
+}
+.tc-bar select {color-scheme:dark;max-width:112px}
+.tc-bar .tc-save {color:#073e37;background:#93f1d2;border-color:transparent}
+.tc-bar .tc-collapse {display:none}
+.tc-bar button[data-resize] {
+  width:44px;
+  padding:0;
+  font-size:22px;
+  line-height:1;
+  color:#a8f4dc;
+  background:#214d50;
+}
+.tc-bar button[data-resize]:enabled:active {background:#31756b}
+.tc-bar button:disabled {color:#9eafb4;background:none;border-color:#c4efde20;cursor:default}
+.tc-bar p {
+  margin:4px 0 0;
+  font-size:12px;
+  line-height:18px;
+  color:#d8e9ec;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.tc-bar strong {color:#9af3d8;font-variant-numeric:tabular-nums}
+.tc-bar p[data-error] {color:#ffca89}
+.tc-fixed,.tc-zone,.tc-zone i,.tc-fixed > span,.tc-fixed > b,.tc-key {position:absolute}
+.tc-fixed {inset:0;pointer-events:none;color:#c1dada;font-size:11px}
+.tc-zone,.tc-zone i,.tc-fixed > span,.tc-fixed > b {
+  padding:0;
+  display:grid;
+  place-items:center;
+  border:1px dashed #c6e2e25e;
+  border-radius:12px;
+  background:#153039ad;
+}
+.tc-zone {background:#81d6c70d;align-items:start;padding-top:12px;border-radius:24px}
+/* The portrait map reserve starts behind the toolbar. Move only its caption
+   to the lower strip so the hit area and the reserved region stay untouched. */
+.tc-fixed > span[data-region="map"] {align-items:end;padding-bottom:12px}
+.tc-zone i {border-radius:999px;background:#9ec0bc17;font-style:normal}
+.tc-fixed > b {border-radius:50%}
+.tc-halves {position:absolute;inset:50% 0 0;display:flex}
+.tc-halves span {
+  flex:1;
+  display:grid;
+  place-items:center;
+  border:1px dashed #b7dedc52;
+  background:#9ac3be0e;
+}
+.tc-editor .tc-key {
+  padding:0;
+  display:grid;
+  place-items:center;
+  touch-action:none;
+  cursor:grab;
+  border-radius:50%;
+  border:1px solid #d6f8f4c9;
+  background:#335963;
+  color:#fff;
+  box-shadow:inset 0 1px 2px #fff2,0 3px 7px #07151d52;
+  font:inherit;
+  font-size:12px;
+  white-space:nowrap;
+}
+.tc-editor .tc-key span {pointer-events:none}
+.tc-editor .tc-key[aria-pressed="true"] {
+  background:#176658;
+  border:2px solid #9af3d8;
+  box-shadow:0 0 0 4px #86f4d538;
+}
+.tc-editor .tc-key[data-moving] {
+  z-index:4;
+  color:#08382f;
+  background:#9af3d8;
+  border-color:#d4fff2;
+  cursor:grabbing;
+  box-shadow:0 0 0 5px #86f4d52e,0 5px 14px #04191c62;
+}
+.tc-editor :focus-visible {outline:3px solid #ffd08d;outline-offset:1px}
+@container (max-width:560px) {
+  .tc-bar > div {gap:4px}
+  .tc-bar :is(button,select) {padding-inline:5px;font-size:12px}
+  .tc-bar select {width:69px}
+}
+@container (max-width:399px) {
+  .tc-editor .tc-bar {padding-inline:4px}
+  .tc-bar > div {gap:2px}
+  .tc-bar :is(button,select) {padding-inline:1px}
+  .tc-bar select {width:62px}
+}
+/* Narrow portrait: flank the readout with 44px targets. The whole bar
+   fits in 95px of the 96px reserved by the layout, even in drive mode. */
+@container (width < 360px) and (height >= 370px) {
+  .tc-editor .tc-bar {padding-block:2px}
+  .tc-bar button[data-resize] {position:absolute;bottom:2px}
+  .tc-bar [data-resize="minus"] {left:4px}
+  .tc-bar [data-resize="plus"] {right:4px}
+  .tc-bar p {
+    margin:2px 50px 0;
+    height:44px;
+    padding-block:4px;
+    white-space:normal;
+    align-content:center;
+  }
+}
+/* Very short and narrow: keep undo and save available during selection. */
+@container (width < 360px) and (height < 370px) {
+  .tc-bar:not([data-selected]) [data-resize],
+  .tc-bar[data-selected] :is(select,.tc-reset) {display:none}
+  .tc-bar[data-selected] .tc-collapse {display:block}
+  .tc-bar > div {gap:4px}
+}
+@container (width < 300px) and (height < 370px) {
+  .tc-bar[data-selected] .tc-cancel {display:none}
+}
+@container (max-width:299px) {
+  .tc-bar > div {gap:2px}
+  .tc-bar select {width:55px}
+  .tc-bar p {font-size:11px}
+}
+/* The layout reserves at least 26% of the safe height, down to 256px. */
+@container (max-height:299px) {
+  .tc-editor .tc-bar {padding-block:2px 1px}
+  .tc-bar p {margin:0}
+}

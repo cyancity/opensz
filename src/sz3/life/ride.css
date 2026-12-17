@@ -1,0 +1,120 @@
+/* 过场动画样式：城轨 / 蓝色出租车（纯 CSS + 内联 SVG，无外部资源） */
+.ride-root{
+  position:fixed;inset:0;z-index:60;overflow:hidden;
+  background:#070c16;color:#eef3fb;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation;
+}
+.ride-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* ---------- 视差层：translateX 按自身包围盒百分比，缩放下依然无缝 ---------- */
+.ride-para{transform-box:fill-box;transform-origin:0 0;will-change:transform}
+@keyframes rideScrollFar{from{transform:translateX(0)}to{transform:translateX(-25%)}}
+@keyframes rideScrollMid{from{transform:translateX(0)}to{transform:translateX(-25%)}}
+@keyframes rideScrollNear{from{transform:translateX(0)}to{transform:translateX(-25%)}}
+.ride-far{animation:rideScrollFar 72s linear infinite}
+.ride-mid{animation:rideScrollMid 24s linear infinite}
+.ride-near{animation:rideScrollNear 7.6s linear infinite}
+
+/* 主体运动：城轨列车 / 蓝色出租车 */
+@keyframes rideTrainR{from{transform:translateX(-760px)}to{transform:translateX(1980px)}}
+@keyframes rideTrainL{from{transform:translateX(1980px)}to{transform:translateX(-760px)}}
+@keyframes rideTaxiR{from{transform:translateX(-340px)}to{transform:translateX(1640px)}}
+@keyframes rideTaxiL{from{transform:translateX(1640px)}to{transform:translateX(-340px)}}
+.ride-train{animation:rideTrainR 6.2s linear infinite}
+.ride-train-l{animation:rideTrainL 8.4s linear infinite}
+.ride-taxi{animation:rideTaxiR 5.4s cubic-bezier(.42,.08,.58,.92) infinite}
+.ride-taxi-l{animation:rideTaxiL 6.8s cubic-bezier(.42,.08,.58,.92) infinite}
+
+/* 速度线 / 灯带 / 车道虚线 */
+@keyframes rideStreak{0%{transform:translateX(0);opacity:0}10%{opacity:.7}70%{opacity:.45}100%{transform:translateX(-560px);opacity:0}}
+.ride-streak{animation:rideStreak 1.05s linear infinite}
+@keyframes rideStreak2{0%{transform:translateX(0);opacity:0}18%{opacity:.55}100%{transform:translateX(-460px);opacity:0}}
+.ride-streak2{animation:rideStreak2 1.5s linear infinite}
+@keyframes rideDash{from{stroke-dashoffset:0}to{stroke-dashoffset:-128px}}
+.ride-lane{animation:rideDash 1.2s linear infinite}
+@keyframes rideGlint{0%,100%{opacity:.16}50%{opacity:.5}}
+.ride-glint{animation:rideGlint 5.2s ease-in-out infinite}
+@keyframes rideLamp{0%,100%{opacity:.55}50%{opacity:1}}
+.ride-lamp{animation:rideLamp 3.4s ease-in-out infinite}
+@keyframes rideWheel{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.ride-wheel{animation:rideWheel .9s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes rideFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.ride-in{animation:rideFade .5s ease-out both}
+
+/* ---------- UI ---------- */
+.ride-ui{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+.ride-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ride-card{
+  background:linear-gradient(160deg,rgba(16,24,40,.84),rgba(10,16,28,.74));
+  border:1px solid rgba(255,255,255,.12);border-radius:16px;
+  box-shadow:0 12px 40px rgba(0,0,0,.45);backdrop-filter:blur(10px);
+}
+.ride-badge{
+  display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;
+  font-size:12px;letter-spacing:.6px;background:rgba(90,200,255,.16);
+  border:1px solid rgba(120,205,255,.34);color:#bfe8ff;white-space:nowrap;
+}
+.ride-badge.taxi{background:rgba(70,140,255,.2);border-color:rgba(110,160,255,.38);color:#cddfff}
+.ride-badge i{width:7px;height:7px;border-radius:50%;background:#5fd0ff;box-shadow:0 0 8px #5fd0ff}
+.ride-badge.taxi i{background:#7aa8ff;box-shadow:0 0 8px #7aa8ff}
+.ride-title{margin:10px 0 0;font-size:19px;font-weight:700;letter-spacing:.5px}
+.ride-sub{margin:5px 0 0;font-size:12.5px;max-width:60vw}
+.ride-sub,.ride-stop span{
+  color:#e4ecfb;text-wrap:balance;line-break:strict;word-break:normal;overflow-wrap:anywhere
+}
+
+.ride-route{display:flex;align-items:center;gap:10px;padding:12px 16px;min-width:250px}
+.ride-stop{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ride-stop b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32vw}
+.ride-stop span{font-size:12px;max-width:32vw}
+.ride-dot{width:9px;height:9px;border-radius:50%;background:#5fd0ff;box-shadow:0 0 10px rgba(95,208,255,.8);flex:none}
+.ride-dot.end{background:#ffd23a;box-shadow:0 0 10px rgba(255,210,58,.8)}
+.ride-link{flex:1;height:2px;min-width:30px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(95,208,255,.85),rgba(255,210,58,.85));position:relative;overflow:hidden}
+.ride-link::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 8px,transparent 8px 20px);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+
+.ride-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.ride-info{padding:14px 18px;min-width:280px;flex:1 1 320px;max-width:520px}
+.ride-fare{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ride-fare b{font-size:30px;font-weight:800;color:#ffd23a;letter-spacing:.5px;line-height:1}
+.ride-fare s{font-size:12px;color:#7e8ba4}
+.ride-tag{font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(82,198,122,.18);
+  border:1px solid rgba(82,198,122,.36);color:#9fe6b8}
+.ride-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:9px 14px;margin-top:11px}
+.ride-kv{font-size:11px;color:#8e9cb6}
+.ride-kv em{display:block;font-style:normal;font-size:13px;color:#dfe7f5;margin-top:3px}
+.ride-bar{margin-top:12px;height:4px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden}
+.ride-bar>i{display:block;height:100%;width:100%;border-radius:3px;transform-origin:left;
+  background:linear-gradient(90deg,#5fd0ff,#ffd23a);animation:rideProgress var(--ride-time,3s) linear both}
+@keyframes rideProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ride-actions{display:flex;gap:10px;flex:none}
+.ride-btn{
+  border:none;border-radius:12px;padding:12px 20px;font-size:14px;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:transform .12s ease,filter .12s ease;
+}
+.ride-btn:active{transform:translateY(1px) scale(.985)}
+.ride-btn.skip{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);color:#e4ecfb}
+.ride-btn.cancel{background:linear-gradient(90deg,rgba(255,120,105,.24),rgba(255,120,105,.12));
+  border:1px solid rgba(255,140,125,.42);color:#ffc9c1}
+.ride-btn:focus-visible{outline:2px solid #7fd8ff;outline-offset:2px}
+
+@media (max-width:680px){
+  .ride-ui{padding:12px}
+  .ride-title{font-size:16px}
+  .ride-sub{max-width:70vw}
+  .ride-route{padding:10px 12px;min-width:0;width:100%}
+  .ride-stop b,.ride-stop span{max-width:36vw}
+  .ride-info{padding:12px 14px;min-width:0;width:100%}
+  .ride-fare b{font-size:24px}
+  .ride-bottom{flex-direction:column;align-items:stretch}
+  .ride-actions{width:100%}
+  .ride-btn{flex:1;padding:13px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ride-far,.ride-mid,.ride-near,.ride-train,.ride-train-l,.ride-taxi,.ride-taxi-l,
+  .ride-lane,.ride-streak,.ride-streak2,.ride-lamp,.ride-glint,.ride-wheel{animation:none}
+}

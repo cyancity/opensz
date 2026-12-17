@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="./opensz.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./opensz-180.png" />
+    <meta name="theme-color" content="#081c2d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="OpenSZ" />
+    <title>来了就是深圳人 · 福田</title>
+  </head>
+  <body>
+    <div id="root"><div id="first-light" role="status" style="position:fixed;inset:0;background:#092638 center/cover no-repeat;color:white;font:16px system-ui;display:grid;align-content:end;padding:7vh 6vw;gap:14px">
+      <strong style="font-size:30px">来了就是深圳人</strong><span>正在载入游戏</span><progress aria-label="正在载入游戏" style="width:min(86vw,410px);accent-color:#85f5d5"></progress>
+    </div></div>
+    <script>
+      const splash=document.getElementById('first-light')
+      const place=new URLSearchParams(location.search).get('map')==='garage'?'roof':'street'
+      splash.style.backgroundImage='linear-gradient(180deg,#081c2d18,#071b2cee),url("./sz/preview/'+place+'.webp")'
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

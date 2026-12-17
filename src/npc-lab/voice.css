@@ -1,0 +1,58 @@
+.sz-voice-settings {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+}
+.sz-voice-settings label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 4.5ch;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.sz-voice-settings label span:last-child { text-align: right }
+.sz-voice-settings input[type="range"] {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  accent-color: var(--sz-voice-accent, #29b99b);
+}
+.sz-voice-settings p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  opacity: .85;
+}
+button.sz-voice-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button.sz-voice-toggle span:last-child {
+  border-radius: 16px;
+  padding: 3px 10px;
+  background: #78899430;
+  font-weight: 600;
+}
+button.sz-voice-toggle[aria-checked="true"] span:last-child {
+  color: #062c26;
+  background: #83e6c8;
+}
+button.sz-voice-toggle:disabled { opacity: .7; cursor: default }
+button.sz-voice-toggle:focus-visible,
+.sz-voice-settings input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }

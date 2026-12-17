@@ -1,0 +1,202 @@
+[
+  {
+    "id": "office-programmer",
+    "name": "写字楼程序员",
+    "location": "平安金融中心",
+    "hourlyWage": 120,
+    "staminaCost": 30,
+    "moodChange": -6,
+    "description": "在福田 CBD 高楼里写业务代码、改线上 bug，午休下楼吃一碗猪脚饭再回来继续迭代。",
+    "requirements": "熟悉 TypeScript 或 Java，能接受弹性加班与代码评审"
+  },
+  {
+    "id": "expo-part-time",
+    "name": "会展兼职",
+    "location": "深圳会展中心",
+    "hourlyWage": 25,
+    "staminaCost": 28,
+    "moodChange": -3,
+    "description": "展会期间负责观众引导、资料派发和展位登记，一天下来要连站六个小时。",
+    "requirements": "体力≥30，普通话流利，会英语或粤语优先"
+  },
+  {
+    "id": "delivery-rider",
+    "name": "外卖骑手",
+    "location": "福田 COCO Park",
+    "hourlyWage": 38,
+    "staminaCost": 42,
+    "moodChange": -8,
+    "description": "午晚高峰骑着电动车穿行福华路商圈送单，熟记每栋写字楼的货梯与前台动线。",
+    "requirements": "体力≥40，有电动车与健康证，熟悉福田路况"
+  },
+  {
+    "id": "convenience-clerk",
+    "name": "便利店店员",
+    "location": "全家",
+    "hourlyWage": 22,
+    "staminaCost": 18,
+    "moodChange": 0,
+    "description": "收银、关东煮补货和便当加热，夜班时和加班的白领聊两句深南大道的堵车。",
+    "requirements": "满 18 岁，能轮值夜班，细心会算账"
+  },
+  {
+    "id": "barista",
+    "name": "咖啡师",
+    "location": "星巴克",
+    "hourlyWage": 30,
+    "staminaCost": 20,
+    "moodChange": 3,
+    "description": "在写字楼楼下做手冲与拉花，早高峰连续出杯，记住熟客的美式少冰习惯。",
+    "requirements": "有咖啡制作基础，能久站，性格开朗"
+  },
+  {
+    "id": "ride-hailing-driver",
+    "name": "网约车司机",
+    "location": "福田站",
+    "hourlyWage": 48,
+    "staminaCost": 35,
+    "moodChange": -4,
+    "description": "接送高铁站和口岸旅客，熟悉深南大道、滨河大道的拥堵时段与绕行路线。",
+    "requirements": "持 C1 驾照满三年，有网约车驾驶员证，车况良好"
+  },
+  {
+    "id": "mall-sales",
+    "name": "商场导购",
+    "location": "领展中心城",
+    "hourlyWage": 28,
+    "staminaCost": 22,
+    "moodChange": 1,
+    "description": "负责服装陈列、试衣间服务和会员开卡，周末客流高峰要全天站班接待。",
+    "requirements": "形象得体，普通话流利，有零售经验优先"
+  },
+  {
+    "id": "milk-tea-clerk",
+    "name": "奶茶店店员",
+    "location": "喜茶",
+    "hourlyWage": 24,
+    "staminaCost": 20,
+    "moodChange": 2,
+    "description": "摇茶、封口、打包外卖单，下午茶时段手速要快，还要记得给熟客留杯多肉葡萄。",
+    "requirements": "满 18 岁，手脚麻利，能适应站立工作"
+  },
+  {
+    "id": "restaurant-waiter",
+    "name": "餐厅服务员",
+    "location": "海底捞火锅",
+    "hourlyWage": 26,
+    "staminaCost": 30,
+    "moodChange": -2,
+    "description": "点单上菜、加汤换碟，晚市翻台率高，忙完还能和同事在员工餐吃顿火锅。",
+    "requirements": "体力≥30，能轮晚班，服务意识强"
+  },
+  {
+    "id": "supermarket-stocker",
+    "name": "超市理货员",
+    "location": "盒马鲜生",
+    "hourlyWage": 24,
+    "staminaCost": 32,
+    "moodChange": -2,
+    "description": "负责生鲜区补货、理货和临期商品检查，每天往返冷库与货架之间。",
+    "requirements": "体力≥32，能扛 20 公斤货箱，持健康证"
+  },
+  {
+    "id": "courier",
+    "name": "快递员",
+    "location": "石厦时代广场",
+    "hourlyWage": 32,
+    "staminaCost": 40,
+    "moodChange": -5,
+    "description": "按片区派件、上门揽收并与驿站交接，旺季一天要跑两万多步。",
+    "requirements": "体力≥40，持三轮车或电动车驾照，吃苦耐劳"
+  },
+  {
+    "id": "private-tutor",
+    "name": "家教",
+    "location": "深圳图书馆",
+    "hourlyWage": 65,
+    "staminaCost": 12,
+    "moodChange": 5,
+    "description": "在图书馆自习区辅导初中生数理作业，顺便帮家长梳理每周错题。",
+    "requirements": "本科在读或以上，数学基础扎实，有耐心"
+  },
+  {
+    "id": "freelance-dev",
+    "name": "程序员外包",
+    "location": "星河·第3空间",
+    "hourlyWage": 95,
+    "staminaCost": 25,
+    "moodChange": -3,
+    "description": "在共享办公桌独立承接小程序和官网外包，自己谈需求、写代码、盯上线。",
+    "requirements": "能独立完成前后端项目，自备电脑，守时交付"
+  },
+  {
+    "id": "street-guitarist",
+    "name": "街头吉他手",
+    "location": "深圳中心公园",
+    "hourlyWage": 20,
+    "staminaCost": 18,
+    "moodChange": 8,
+    "description": "傍晚在公园草坪边弹唱粤语老歌，周末人多时琴盒里的零钱会多不少。",
+    "requirements": "会弹唱二十首以上曲目，自备吉他与便携音箱"
+  },
+  {
+    "id": "gym-assistant",
+    "name": "健身房助教",
+    "location": "卓越 Intown",
+    "hourlyWage": 30,
+    "staminaCost": 28,
+    "moodChange": 4,
+    "description": "巡场纠正器械动作、协助团课带练，下班后自己还能蹭一节动感单车。",
+    "requirements": "体力≥30，有健身基础或教练证优先"
+  },
+  {
+    "id": "hotel-receptionist",
+    "name": "酒店前台",
+    "location": "深圳大中华希尔顿酒店",
+    "hourlyWage": 32,
+    "staminaCost": 16,
+    "moodChange": 2,
+    "description": "办理入住退房、回答礼宾咨询，给外地客人推荐皇庭广场和中心城的宵夜。",
+    "requirements": "英语口语流利，形象端庄，能接受夜班轮值"
+  },
+  {
+    "id": "security-guard",
+    "name": "保安",
+    "location": "平安金融中心商场",
+    "hourlyWage": 23,
+    "staminaCost": 25,
+    "moodChange": -3,
+    "description": "负责大堂值守、楼层巡逻和消防通道检查，站岗时看着人来人往的金融城。",
+    "requirements": "满 20 岁，持保安员证或退伍军人优先"
+  },
+  {
+    "id": "night-market-vendor",
+    "name": "夜市摊主",
+    "location": "皇庭广场",
+    "hourlyWage": 28,
+    "staminaCost": 36,
+    "moodChange": 1,
+    "description": "下班后在广场外摆摊卖手打柠檬茶和烤肠，收款码一响就是最好的夜生活。",
+    "requirements": "体力≥36，自备餐车，持食品摊贩登记卡"
+  },
+  {
+    "id": "library-assistant",
+    "name": "图书馆管理员",
+    "location": "深圳图书馆",
+    "hourlyWage": 26,
+    "staminaCost": 15,
+    "moodChange": 5,
+    "description": "图书上架、借还咨询和阅览区秩序维护，空调很足，午休还能翻两页闲书。",
+    "requirements": "细心有耐心，会用图书检索系统，能轮周末班"
+  },
+  {
+    "id": "art-museum-guide",
+    "name": "美术馆讲解员",
+    "location": "关山月美术馆",
+    "hourlyWage": 28,
+    "staminaCost": 18,
+    "moodChange": 6,
+    "description": "带观众参观当期展览并讲解展品背景，周末亲子团多时要连讲四场。",
+    "requirements": "普通话标准，美术或文史基础，能背熟讲解词"
+  }
+]

@@ -1,0 +1,38 @@
+.sz-pilot{
+  position:fixed;z-index:26;left:50%;transform:translateX(-50%);
+  top:calc(var(--city-top) + 53px);display:flex;align-items:center;
+  padding:2px 2px 2px 14px;gap:9px;box-sizing:border-box;
+  background:var(--city-glass);color:var(--city-text);border:var(--city-edge);
+  border-radius:28px;box-shadow:var(--city-shadow);pointer-events:none;
+  font:650 13px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;
+  white-space:nowrap;-webkit-user-select:none;user-select:none
+}
+.sz-pilot-state{display:grid;gap:1px;text-align:center}
+.sz-pilot-state small{font:550 12px/1.2 system-ui,sans-serif;color:var(--city-accent)}
+.sz-pilot-distance{min-width:3.8em;text-align:center;font-weight:600;color:var(--city-accent)}
+.sz-pilot b{color:#ffd176;font-size:18px}
+.sz-pilot button{
+  pointer-events:auto;cursor:pointer;touch-action:manipulation;
+  background:var(--city-accent);border:none;border-radius:25px;
+  font:inherit;color:#0d3035;min-height:36px;padding:0 14px
+}
+.sz-pilot-mode{display:flex;border-radius:24px;background:var(--city-soft)}
+.sz-pilot-mode button{min-width:44px;padding:0 8px;background:transparent;color:var(--city-text)}
+.sz-pilot-mode button[aria-pressed=true]{background:var(--city-text);color:#0d3035}
+@media(max-width:380px){
+  .sz-pilot{font-size:12px;gap:4px;padding-left:8px}
+  .sz-pilot>button{padding:0 10px}
+}
+body:has(.city-drawer,dialog[open],.szd-chat,.sz-quick-pinned) .sz-pilot{display:none}
+@media(pointer:coarse){.sz-pilot button{min-height:44px}}
+@media(orientation:portrait) and (max-width:650px){.sz-pilot{top:calc(var(--city-top) + 85px)}}
+@media(orientation:landscape) and (max-height:550px){.sz-pilot{top:var(--city-top);font-size:12px}}
+.city-atlas .atlas-menu .atlas-pilot{
+  color:var(--city-text);background:var(--city-soft);font-weight:700;min-height:40px
+}
+.city-atlas .atlas-pilot-tip{
+  position:absolute;left:50%;top:57px;transform:translateX(-50%);
+  z-index:4;max-width:min(72%,330px);border-radius:18px;
+  padding:10px 15px;background:#102338f5;box-shadow:0 5px 16px #09102044;
+  color:#f3fbff;text-align:center;font-size:13px;pointer-events:none
+}

@@ -1,0 +1,143 @@
+.soundwalk {
+  --mix-city:#ffc599;--mix-bird:#8af2db;--mix-soft:#cee1e9;--mix-stroke:1px solid #d1ecff36;
+  --mix-bg:radial-gradient(ellipse at 98% 0%,#72cfbf24,transparent 52%),linear-gradient(165deg,#162f43ee,#0e1c2eef);
+  display:grid;gap:15px;width:min(720px,100%);max-width:100%;min-width:0;max-height:calc(var(--hud-room,100dvh) - 28px);
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8de6dc5c transparent;
+  margin:auto;box-sizing:border-box;padding:21px;color:#f8fcff;pointer-events:auto;font:500 14px/1.58 system-ui,sans-serif;
+  background:var(--mix-bg),var(--city-glass,#102638db);border:var(--city-edge,1px solid #def5ff47);
+  border-radius:27px;box-shadow:var(--city-shadow,0 18px 52px #09142740);backdrop-filter:var(--city-blur,blur(18px) saturate(150%));
+  -webkit-backdrop-filter:var(--city-blur,blur(18px) saturate(150%));text-align:left;user-select:none;container-type:inline-size;
+  font-variant-numeric:tabular-nums;
+}
+.soundwalk * {box-sizing:border-box;min-width:0}
+.soundwalk .soundwalk-header,.soundwalk .soundwalk-actions,.soundwalk .soundwalk-play,.soundwalk .soundwalk-foot,
+.soundwalk .soundwalk-remove,.soundwalk .soundwalk-control,.soundwalk .soundwalk-axis,.soundwalk .soundwalk-dial>div:first-child {
+  display:flex;align-items:center;gap:8px;
+}
+.soundwalk .soundwalk-header>div {margin-right:auto}
+.soundwalk .soundwalk-header h2 {margin:3px 0 0;font-size:clamp(18px,3vw,23px);line-height:1.32;font-weight:740;color:inherit;letter-spacing:.025em}
+.soundwalk .soundwalk-kicker {color:var(--mix-bird);font-size:12px;letter-spacing:.07em;font-weight:640}
+.soundwalk small,.soundwalk .soundwalk-note,.soundwalk .soundwalk-companion,.soundwalk .soundwalk-site p {
+  font-size:12px;color:var(--mix-soft);font-weight:500;line-height:1.55;white-space:normal;
+}
+.soundwalk .soundwalk-details p {margin:0;color:var(--mix-soft);font-size:13px;white-space:normal;line-height:1.55}
+html body .soundwalk button,html body .life-ui .soundwalk-hint button {
+  min-height:44px;min-width:44px;height:auto;display:inline-flex;align-items:center;justify-content:center;
+  box-sizing:border-box;gap:6px;border:var(--mix-stroke,1px solid #c3e7ff33);background:#ebffff0c;color:#f5fbff;
+  border-radius:14px;padding:7px 12px;cursor:pointer;touch-action:manipulation;white-space:normal;line-height:1.35;
+  font-family:inherit;font-weight:650;font-size:13px;pointer-events:auto;letter-spacing:0;box-shadow:inset 0 1px 0 #ffffff08;
+}
+html body .soundwalk button:disabled {opacity:.53;cursor:default}
+html body .soundwalk button:focus-visible,html body .soundwalk input:focus-visible,html body .life-ui .soundwalk-hint button:focus-visible {
+  outline:2px solid var(--mix-city,#ffc599);outline-offset:2px;
+}
+html body .soundwalk button.sw-primary,html body .soundwalk .soundwalk-play button {
+  color:#072f33;border-color:#efffffb0;background:linear-gradient(122deg,#b4fff0,var(--mix-bird));font-weight:720;
+}
+html body .soundwalk button.sw-primary {flex:1 1 50%}
+html body .soundwalk button.sw-close,html body .soundwalk button.sw-back {flex:none;padding:6px;border-radius:30px}
+html body .soundwalk button.sw-close {width:44px;font-size:22px;font-weight:450}
+html body .soundwalk button.sw-back {padding:6px 12px}
+.soundwalk .soundwalk-steps {display:grid;grid-template-columns:repeat(5,1fr);gap:6px;color:#d7e7f7bf}
+.soundwalk .soundwalk-steps span {display:block;border-top:3px solid #ebffff33;padding-top:4px;font-size:11px;text-align:center}
+.soundwalk .soundwalk-steps span[data-lit=true] {border-color:var(--mix-bird)}
+.soundwalk .soundwalk-steps span[aria-current=step] {color:var(--mix-bird);font-weight:750}
+.soundwalk .soundwalk-content {display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:18px;align-items:start}
+.soundwalk .soundwalk-print {
+  display:grid;align-self:start;overflow:hidden;border:1px solid #c1ecff47;border-radius:19px;
+  background:#0d3042;box-shadow:0 8px 20px #00142f33,inset 0 -52px 70px #07142630;
+}
+.soundwalk .soundwalk-sky {position:relative;isolation:isolate}
+.soundwalk .soundwalk-sky svg {display:block;width:100%;height:auto;aspect-ratio:3.55}
+.soundwalk .soundwalk-sky>span {
+  position:absolute;top:7%;left:4%;display:flex;align-items:start;flex-direction:column;line-height:1.2;
+  color:white;font-weight:750;font-size:13px;letter-spacing:.12em;text-shadow:0 1px 3px #133950ad;
+}
+.soundwalk .soundwalk-sky>span span {font-size:8px;letter-spacing:.045em;padding-top:3px}
+.soundwalk .soundwalk-tape {position:relative;margin:5px 13px 9px;height:65px;background:linear-gradient(transparent 49%,#c7f5ff29 50%,transparent 51%)}
+.soundwalk .soundwalk-tape svg {width:100%;height:100%;display:block}
+.soundwalk .soundwalk-head,.soundwalk .soundwalk-cut {position:absolute;top:1px;bottom:1px;width:2px;background:white;box-shadow:0 0 5px #a8fffbbb}
+.soundwalk .soundwalk-cut {background:transparent;box-shadow:none;border-left:2px dashed var(--mix-city)}
+.soundwalk .soundwalk-cut:after {content:"";position:absolute;top:-3px;left:-6px;border:5px solid transparent;border-top-color:var(--mix-city)}
+.soundwalk .soundwalk-play {margin:0 10px 10px}
+.soundwalk .soundwalk-play button {flex:none}
+.soundwalk .soundwalk-play span {font-size:12px;color:#e2edf2;line-height:1.45}
+.soundwalk .soundwalk-play time {margin-left:auto;white-space:nowrap;color:var(--mix-city);font-size:12px;flex:none}
+.soundwalk .soundwalk-print>small {padding:0 12px 9px}
+.soundwalk .soundwalk-details {display:grid;gap:11px}
+.soundwalk .soundwalk-details .soundwalk-quote,.soundwalk .soundwalk-details .soundwalk-title-card {color:#fff;font-size:14px;font-weight:580}
+.soundwalk .soundwalk-details .soundwalk-title-card {font-size:17px;line-height:1.6;letter-spacing:.03em}
+.soundwalk .soundwalk-quote small {display:block;color:var(--mix-city);margin-bottom:3px}
+.soundwalk .soundwalk-site {border-left:2px solid #a9efe6;padding-left:9px}
+.soundwalk .soundwalk-site strong {font-size:13px;color:var(--mix-bird)}
+.soundwalk .soundwalk-pair {display:grid;grid-template-columns:1fr 1fr;gap:7px}
+html body .soundwalk .soundwalk-pair button {padding:8px 4px;flex-direction:column;gap:2px}
+html body .soundwalk .soundwalk-pair button[aria-pressed=true] {background:#73ebd820;border-color:#8af2dbad;color:var(--mix-bird)}
+.soundwalk .soundwalk-pair button small {font-size:11px}
+.soundwalk .soundwalk-dial {display:grid;gap:6px}
+.soundwalk .soundwalk-dial>div:first-child,.soundwalk .soundwalk-axis,.soundwalk .soundwalk-foot {justify-content:space-between}
+.soundwalk .soundwalk-axis {color:var(--mix-soft);font-size:11px;margin:-4px 50px 0}
+.soundwalk .soundwalk-dial output {font-size:16px;color:var(--mix-bird);font-weight:760}
+.soundwalk .soundwalk-control input {flex:1;min-width:0;width:100%;height:44px;cursor:pointer;accent-color:#89ebd8;touch-action:pan-y;margin:0}
+html body .soundwalk .soundwalk-control button {padding:7px;flex:none;font-size:19px}
+.soundwalk .soundwalk-details .soundwalk-check {color:var(--mix-city)}
+.soundwalk .soundwalk-details .soundwalk-check[data-valid=true] {color:var(--mix-bird)}
+.soundwalk .soundwalk-foot {grid-column:1/-1;border-top:1px solid #e9faff20;padding-top:9px}
+html body .soundwalk :is(.soundwalk-foot,.soundwalk-remove,.soundwalk-companion) button {background:transparent;color:var(--mix-bird);box-shadow:none;flex:none}
+html body .soundwalk .soundwalk-remove button {border:0;padding:0 3px;font-size:12px;color:#bed2da}
+html body .soundwalk .soundwalk-companion button {display:block;width:100%;margin-top:4px}
+@container (max-width:550px) {
+  .soundwalk .soundwalk-content {grid-template-columns:minmax(0,1fr);gap:12px}
+  .soundwalk .soundwalk-details {gap:8px}
+  .soundwalk .soundwalk-tape {height:49px;margin-block:3px 6px}
+}
+@container (max-width:300px) {
+  .soundwalk .soundwalk-play time {display:none}
+  .soundwalk .soundwalk-play span {overflow-wrap:anywhere}
+  .soundwalk .soundwalk-steps {gap:3px}
+}
+@media(max-width:600px),(max-height:560px) {
+  .soundwalk {padding:13px;gap:10px;border-radius:21px;max-height:min(var(--book-h,100dvh),calc(var(--hud-room,100dvh) - 12px))}
+  .soundwalk .soundwalk-header h2 {font-size:18px}
+  .soundwalk .soundwalk-details {gap:8px}
+  .soundwalk .soundwalk-kicker {font-size:11px}
+  html body .soundwalk button {font-size:12px;padding:6px 8px}
+}
+@media(orientation:landscape) and (max-height:560px) {
+  .soundwalk .soundwalk-sky svg {aspect-ratio:4.3}
+  .soundwalk .soundwalk-tape {height:49px;margin-block:0 5px}
+  .soundwalk .soundwalk-steps span {font-size:10px;padding-top:2px}
+  .soundwalk .soundwalk-details .soundwalk-quote {font-size:13px}
+  .soundwalk .soundwalk-content {gap:12px}
+  /* While editing, park the draft control just below the playback strip.
+     The mix controls stay in their own column with full-size touch targets. */
+  @container (min-width:551px) {
+    .soundwalk .soundwalk-content[data-editing=true] {row-gap:6px;grid-template-rows:max-content auto}
+    .soundwalk [data-editing=true] .soundwalk-details {grid-column:2;grid-row:1/3;gap:6px}
+    .soundwalk [data-editing=true] .soundwalk-foot {grid-column:1;grid-row:2;padding-top:0;border-top:0}
+  }
+}
+@media (orientation:landscape) and (max-height:390px) {
+  .soundwalk {padding-block:9px;row-gap:6px}
+  .soundwalk .soundwalk-sky svg {aspect-ratio:5.15}
+  .soundwalk .soundwalk-details {gap:6px}
+}
+/* 竖屏右侧执法徽标约 92px，另留 8px 间距。 */
+.soundwalk-hint {position:absolute;top:calc(100% + 7px);left:0;display:flex;align-items:center;gap:4px;width:max-content;
+  max-width:min(316px,calc(var(--hud-width,100vw) - max(100px,var(--hud-map,72px) + 30px)));pointer-events:none}
+html body .life-ui .soundwalk-hint button {border-radius:30px;background:var(--city-glass,#102b40ee);padding:0 8px;flex:none;color:var(--city-text,#f4ffff);font-size:16px}
+html body .life-ui .soundwalk-hint button:first-child {font-size:12px;flex:1;min-width:52px}
+.soundwalk-hint button span:nth-child(2) {
+  min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere
+}
+.soundwalk-hint button b,.soundwalk-hint button span:first-child {color:var(--hud-ink,#96f7e3);font-size:16px}
+@media(max-width:360px) {
+  html body .life-ui .soundwalk-hint button:first-child {padding:0 3px;gap:3px}
+  .soundwalk-hint[data-mini=false] button span:first-child {display:none}
+}
+@media(hover:hover) {
+  html body .soundwalk button:not(:disabled):hover,html body .life-ui .soundwalk-hint button:hover {border-color:#a3f8e7;filter:brightness(1.1)}
+}
+/* 展开时沿用同一颗按钮，按下和松开期间也要保留完整的 44px 热区。 */
+html body .life-ui .soundwalk-hint button:enabled:active {scale:none;filter:brightness(.88)}

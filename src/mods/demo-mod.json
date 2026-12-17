@@ -1,0 +1,23 @@
+{
+  "api": 1,
+  "id": "sz-bay-breeze",
+  "title": "深圳湾晚风",
+  "permissions": ["vehicles", "scene", "missions"],
+  "vehicles": [
+    { "id": "jade", "title": "青瓷小跑", "model": "coupe", "paint": "#57b3a4" }
+  ],
+  "objects": [
+    { "kind": "tree", "x": -4, "y": 0, "z": -8, "w": 3, "h": 5, "d": 3, "color": "#488763", "yaw": 0 },
+    { "kind": "bench", "x": -4, "y": 0, "z": -12, "w": 2, "h": 0.85, "d": 0.6, "color": "#c3895e", "yaw": 1.57 },
+    { "kind": "tower", "x": 6, "y": 0, "z": -32, "w": 3, "h": 12, "d": 3, "color": "#e5c991", "yaw": 0 }
+  ],
+  "missions": [
+    {
+      "title": "沿湾兜风",
+      "steps": [
+        { "x": 0, "z": -12, "text": "驶到树旁的长椅前。" },
+        { "x": 2, "z": -32, "text": "沿路前行，到金色小塔旁看日落。" }
+      ]
+    }
+  ]
+}

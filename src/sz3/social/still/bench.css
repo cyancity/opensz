@@ -1,0 +1,75 @@
+.city-street .life-ui .sz-bench-cue {
+  position:fixed;
+  z-index:29;
+  top:calc(var(--hud-top,12px) + 50px);
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  border:1px solid #ffffff4f;
+  border-radius:24px;
+  background:#112c3dea;
+  color:#fff;
+  box-shadow:0 3px 14px #00152430;
+  pointer-events:auto;
+  user-select:none;
+}
+.city-street .life-ui .sz-bench-cue button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:44px;
+  min-width:44px;
+  padding:0 12px;
+  white-space:nowrap;
+  border:0;
+  border-radius:22px;
+  color:inherit;
+  background:none;
+  font:600 13px/1.2 system-ui,sans-serif;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.city-street .life-ui .sz-bench-cue button+button {
+  color:#e1f0f9;
+  font-size:19px;
+  padding:0;
+}
+.city-street .life-ui .sz-bench-cue svg {color:#99f2dd}
+.city-street .life-ui .sz-bench-cue button:focus-visible {outline:2px solid #96f2dd}
+.city-street .life-ui .sz-bench-cue button:active {background:#ffffff26}
+/* First-use control lessons can appear during the shot. Retain the text and
+   its original timer without laying it across the two faces. Warnings and
+   arrival notices keep the regular priority and position. */
+html body .city-street:has([data-bench-pair]):has([data-sz-still="street"])
+  .sz-guide .sz-guide-tip[data-id]:not([data-id="arrival"],[data-id="rules"]) {
+  top:auto;
+  bottom:calc(env(safe-area-inset-bottom,0px) + clamp(10px,3vh,26px));
+  max-width:min(424px,100% - 2 * (var(--guide-inset) + var(--guide-gap)));
+}
+@media (orientation:portrait) {
+  .city-street .life-ui .sz-bench-cue {
+    top:calc(var(--hud-top,12px) + 104px);
+    max-width:calc(100vw - 32px);
+  }
+}
+/* A paired bench only. Keep the stand button under the player's thumb.
+   Context keys are one button + 12 px apart. Translate relative to the
+   actual diameter so the mirrored layout and large buttons stay aligned. */
+.city-street:has([data-bench-pair]) .sz-touch[data-mode="walk"][data-portrait="true"] {
+  --bench-across:calc(100% + 12px);
+}
+.city-street:has([data-bench-pair]) .sz-touch[data-portrait="true"][data-mirror="true"] {
+  --bench-across:calc(-100% - 12px);
+}
+.city-street:has([data-bench-stack]) .sz-touch[data-mode="walk"][data-portrait="true"]
+.sz-touch-actions:has([data-slot="seat"]):not(:has([data-slot="car"])) [data-slot="talk"],
+.city-street:has([data-bench-stack]) .sz-touch[data-mode="walk"][data-portrait="true"]
+.sz-touch-actions:has([data-slot="car"]) [data-slot="seat"] {
+  translate:var(--bench-across) calc(-100% - 12px);
+}
+.city-street:has([data-bench-stack]) .sz-touch[data-mode="walk"][data-portrait="true"]
+.sz-touch-actions:has([data-slot="seat"]):has([data-slot="car"]) [data-slot="talk"] {
+  translate:calc(2 * var(--bench-across)) calc(-200% - 24px);
+}

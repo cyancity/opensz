@@ -1,0 +1,112 @@
+/* 给摇杆与右拇指动作条保留净空，系统安全区由浏览器报告。 */
+.city-touch{--safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-right:env(safe-area-inset-right,0px);--safe-left:env(safe-area-inset-left,0px)}
+.city-touch body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.city-touch :is(input,textarea){-webkit-user-select:text;user-select:text}
+.city-touch body .szhud-legend,.city-touch .life-ui kbd{display:none}
+.city-touch body .life-hub{top:calc(var(--safe-top) + 12px);bottom:auto}
+.city-touch body .szhud-status{top:calc(var(--safe-top) + 14px);left:calc(var(--safe-left) + 14px)}
+.city-touch body .szhud-minimap{top:calc(var(--safe-top) + 15px);right:calc(var(--safe-right) + 14px)}
+.city-touch body .life-track{top:calc(var(--safe-top) + 211px);left:calc(var(--safe-left) + 14px)}
+.city-touch body .szhud-hints{bottom:calc(var(--safe-bottom) + 40px);max-width:56vw}
+.city-touch body .sz-drive-hint{bottom:calc(var(--safe-bottom) + 116px)!important;font-size:12px!important}
+.city-touch body :is(#photo-btn,.szscript-fab){bottom:calc(var(--safe-bottom) + 216px);right:calc(var(--safe-right) + 18px)}
+.city-touch body .szscript-fab{bottom:calc(var(--safe-bottom) + 270px)}
+.city-touch .life-panel{max-height:calc(94dvh - var(--safe-bottom) - var(--safe-top))}
+.city-touch .szhud-map-legend{font-size:10px;gap:2px 6px}
+.city-touch .szhud-map-btn{width:42px;height:42px}
+.city-touch .szhud-bigmap-tip{font-size:10px}
+@media(max-width:930px){
+  .city-touch body .szhud-status{width:152px;padding:11px 12px;left:calc(var(--safe-left) + 10px)}
+  .city-touch body .szhud-minimap,.city-touch body .szhud-minimap canvas{width:106px}
+  .city-touch body .szhud-minimap canvas{height:106px}
+  .city-touch body .life-view{top:calc(var(--safe-top) + 154px);right:calc(var(--safe-right) + 12px)}
+  .city-touch .life-hub button{font-size:13px;padding:7px 10px}
+}
+@media(max-width:680px) and (orientation:portrait){
+  .city-touch body .life-hub{width:max-content;top:calc(var(--safe-top) + 9px);gap:1px;padding:4px;max-width:97vw}
+  .city-touch body .life-hub button{padding:7px clamp(5px,1.8vw,11px);font-size:clamp(11px,3.1vw,14px)}
+  .city-touch body .szhud-status{top:calc(var(--safe-top) + 62px);width:144px;left:10px;padding:10px 11px}
+  .city-touch body .szhud-bar-label{font-size:10px;width:46px}
+  .city-touch body .szhud-bar-row{margin-top:3px;gap:4px}
+  .city-touch body .szhud-bar-track{height:4px}
+  .city-touch body .szhud-money{font-size:17px}
+  .city-touch body :is(.szhud-level,.szhud-time){font-size:10px;white-space:nowrap}
+  .city-touch body .szhud-level{margin-bottom:2px}
+  .city-touch body .szhud-minimap{top:calc(var(--safe-top) + 62px);width:94px;right:10px}
+  .city-touch body .szhud-minimap canvas{width:94px;height:94px}
+  .city-touch body .szhud-minimap .szhud-map-hint{margin-top:2px}
+  .city-touch body .life-view{top:calc(var(--safe-top) + 184px);right:10px}
+  .city-touch body .life-track{top:calc(var(--safe-top) + 215px);left:10px}
+  .city-touch body .life-route{padding:10px 11px;max-width:236px}
+  .city-touch body .life-route .life-actions{gap:5px;margin-top:8px}
+  .city-touch body .life-route button{padding:7px 9px;font-size:11px}
+  .city-touch body .szhud-hints{bottom:calc(var(--safe-bottom) + 152px);max-width:95vw}
+  .city-touch body .sz-drive-hint{bottom:calc(var(--safe-bottom) + 158px)!important}
+  .city-touch body #photo-btn{right:12px;bottom:calc(var(--safe-bottom) + 192px);height:35px;width:35px;font-size:17px}
+  .city-touch body .szscript-fab{bottom:calc(var(--safe-bottom) + 238px);right:10px;padding:6px 8px;font-size:11px}
+  .city-touch .life-panel input:not([type=checkbox]){font-size:16px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  .city-touch body .life-hub{top:calc(var(--safe-top) + 6px);max-width:54vw}
+  .city-touch body .life-hub button{font-size:11px;padding:5px 7px}
+  .city-touch body .szhud-status{top:calc(var(--safe-top) + 8px);padding:8px 10px;width:134px}
+  .city-touch body .szhud-bar-row{margin-top:3px}
+  .city-touch body .szhud-time{font-size:10px;margin-top:3px}
+  .city-touch body .szhud-level{font-size:9px;margin-bottom:2px}
+  .city-touch body .szhud-bar-label{font-size:10px}
+  .city-touch body .szhud-bar-track{height:4px}
+  .city-touch body .szhud-money{font-size:16px}
+  .city-touch body .szhud-minimap,.city-touch body .szhud-minimap canvas{width:83px}
+  .city-touch body .szhud-minimap canvas{height:83px}
+  .city-touch body .szhud-map-hint{display:none}
+  .city-touch body .life-view{top:calc(var(--safe-top) + 105px);right:calc(var(--safe-right) + 13px);padding:5px 8px}
+  .city-touch body .life-track{left:calc(var(--safe-left) + 11px);top:calc(var(--safe-top) + 141px)}
+  .city-touch body .life-intro{font-size:11px;padding:7px 10px;width:145px}
+  .city-touch body .life-intro span{margin-top:2px;font-size:10px}
+  .city-touch body .life-route{font-size:10px;max-width:232px;padding:8px}
+  .city-touch body .life-route b{font-size:12px}
+  .city-touch body .life-route p{display:none}
+  .city-touch body .life-route button{padding:5px;font-size:10px}
+  .city-touch body .life-route .life-actions{margin-top:7px;gap:5px}
+  .city-touch body .szhud-hints{bottom:calc(var(--safe-bottom) + 20px)}
+  .city-touch body .sz-drive-hint{bottom:calc(var(--safe-bottom) + 40px)!important}
+  .city-touch body #photo-btn{bottom:calc(var(--safe-bottom) + 149px);right:calc(var(--safe-right) + 12px);height:34px;width:34px;font-size:16px}
+  .city-touch body .szscript-fab{display:none}
+}
+body:has(.life-mask,.szhud-overlay,.szscript-overlay) #photo-btn{display:none}
+
+/* Keep all five tabs and the close button reachable without reducing touch targets. */
+html.city-touch body .life-panel:not(.av-panel){
+  max-width:calc(100vw - var(--city-left) - var(--city-right))
+}
+@media(max-width:380px),(orientation:landscape) and (max-height:540px){
+  html.city-touch body .life-panel:not(.av-panel) nav{gap:3px}
+  html.city-touch body .life-panel:not(.av-panel) nav button{padding-inline:5px}
+}
+@media(orientation:landscape) and (max-height:540px){
+  /* Title and balance share the left column. The scrolling list gets the remaining height. */
+  html.city-touch body .life-panel:has(> .life-content){
+    display:grid;grid-template-columns:auto minmax(0,1fr) 44px;grid-template-rows:auto auto minmax(0,1fr);
+    column-gap:12px;align-items:center;overflow:hidden;padding:8px 14px 0
+  }
+  html.city-touch .life-panel:has(> .life-content) > header{display:contents}
+  html.city-touch .life-panel > header h2{grid-area:1/1;font-size:16px;line-height:1.25}
+  html.city-touch .life-panel > header span{grid-area:2/1;margin:0;font-size:12px}
+  html.city-touch .life-panel > header button{grid-area:1/3/3/4}
+  html.city-touch body .life-panel:not(.av-panel) > nav{
+    grid-area:1/2/3/3;margin:0;padding:0;border:0;min-width:0;justify-content:safe center
+  }
+  html.city-touch body .life-panel > .life-content{
+    grid-area:3/1/4/-1;align-self:stretch;min-height:0;min-width:0;margin:8px 0 0;padding:0 0 14px;overflow:auto
+  }
+  html.city-touch .life-panel .life-blurb{margin-bottom:8px}
+  html.city-touch .life-panel .life-blurb p{margin:2px 0 0;line-height:1.45}
+  html.city-touch .life-panel .life-job{padding:10px 12px}
+  html.city-touch .life-job > .life-row:first-child{margin-bottom:4px}
+  html.city-touch .life-job p{margin:3px 0 6px;line-height:1.45}
+  html.city-touch .life-job .life-primary{margin-top:6px}
+  html.city-touch body .life-panel.life-step{width:min(630px,94vw);padding:8px 16px 12px}
+  html.city-touch .life-step h2{margin:2px 0 0;font-size:18px;line-height:1.25}
+  html.city-touch .life-step p{margin:5px 0 7px;line-height:1.45;font-size:14px}
+  html.city-touch .life-step > button{flex:none;padding-block:8px;margin:3px 0}
+}
