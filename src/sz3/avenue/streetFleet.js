@@ -4,6 +4,7 @@ import { trialBays, ownedBay } from './parkingBays.js'
 // Only the road car catalogue can create a street vehicle. Garage exhibits
 // never enter this list, even when an older save contains one as its default.
 const models = new Map(CARS.map(car => [car.id, car]))
+export const streetModel=id=>models.get(id)
 
 export function streetCars(ownedId) {
   const bays = [...trialBays]

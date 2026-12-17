@@ -34,6 +34,10 @@ export function coachwork(T, spec, studio) {
   const brake = material(wheel.brake, .35, .3)
   const light = material(0xd6f2ff, .17, .16, { emissive: 0xbce9ff, emissiveIntensity: 2 })
   const red = material(0x9c0413, .2, .21, { emissive: 0xfc0310, emissiveIntensity: 1.65 })
+  light.name='headlamp'
+  red.name='taillamp'
+  // 后保险杠两侧的倒车灯安装深度，沿用 face 的曲率。
+  root.userData.reverseZ=body[0][0]-.054+bow*.48*.48
 
   // 双面车漆的颜色通道可见背面，单面深度及法线通道只接受正面。
   // 对已校准的公路版车壳，在建模时纠正镜像绕序，不追加背面或绘制批次。

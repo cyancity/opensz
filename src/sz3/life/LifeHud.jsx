@@ -20,15 +20,16 @@ function browseMapView(){
   }
   set({camMode:getState().camMode==='overlook'?'third':'overlook'})
 }
-function callCar(id,resetView=false){
+function callCar(id,action='call'){
   const s=getState()
-  if(isRestricted(s)||sz.requestCar||s.job||s.task?.until||drive.mode==='drive'||s.ride||motion.air||motion.respawn)return
+  const switchNow=action==='switch'
+  if(isRestricted(s)||sz.requestCar||s.job||s.task?.until||(!switchNow&&drive.mode==='drive')||drive.bicycle||s.ride||motion.air||motion.respawn)return
   rt.pause()
-  sz.requestCar=id
-  const view=resetView?{portrait:false,camMode:s.camMode==='overlook'?'third':s.camMode}:{}
+  sz.requestCar=switchNow?{id,switchNow:true}:id
+  const view=action!=='call'?{portrait:false,camMode:s.camMode==='overlook'?'third':s.camMode}:{}
   set({route:null,panel:null,...view})
 }
-const callPorsche=()=>callCar('gpt-992-gt3',true)
+const callPorsche=()=>callCar('gpt-992-gt3','trial')
 function Ride({plan}){
   const paused=useSyncExternalStore(onPauseChange,isPaused)
   return <>

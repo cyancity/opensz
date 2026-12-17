@@ -1,7 +1,7 @@
 // 来了就是深圳人 v3：SzScene —— 福田生活场景 Canvas 内容总装
 // 复用 FutianScene 全城；日夜循环灯光见 DayNight.jsx，地点招牌、外卖光柱见 WorldMarkers。
 // 不做相机（Player 接管）。
-import { FutianScene } from '../FutianScene'
+import { FutianScene, facadeUniforms } from '../FutianScene'
 import { set } from './store'
 import DayNight from './DayNight.jsx'
 import Player from './Player'
@@ -29,7 +29,7 @@ export function SzScene() {
       <PerfProbe />
       <WorldMarkers/>
       {/* 驾驶系统：路边停放车辆 + F 上下车 + 驾驶相机 */}
-      <SzDrive />
+      <SzDrive night={facadeUniforms.uNight} />
       <SzDriveCamera />
       <Player onInteract={onInteract} />
     </>

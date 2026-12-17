@@ -128,7 +128,7 @@ export function LifeBoard({s,callPorsche,callCar}){
             {panel==='jobs'&&<Work s={s}/>}
             {panel==='business'&&<Work s={s} business/>}
             {panel==='benefits'&&<Benefits s={s}/>}
-            {panel==='metro'&&<Metro s={s} callPorsche={callPorsche}/>}
+            {panel==='metro'&&<Metro s={s} callPorsche={callPorsche} callCar={callCar}/>}
             {panel==='profile'&&<>
               <License law={s.law}/>
               <Profile s={s} callCar={callCar}/>

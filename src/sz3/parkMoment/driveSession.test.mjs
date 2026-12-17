@@ -11,6 +11,26 @@ import { watchPark } from './session.js'
 import { safeAtDoor } from './site.js'
 import { canRead } from './available.js'
 
+test('未购车时也能从行驶中的 GT3 原地停稳换到 M4',t=>{
+  const before={...drive}
+  t.after(()=>Object.assign(drive,before))
+  t.mock.method(globalThis,'setTimeout',()=>1)
+  const fleet=streetCars(null).map(({model,x,z,yaw})=>({
+    model,state:createVehicleState(model,'car',x*5,z*5,yaw)
+  }))
+  const gt=fleet.find(e=>e.model.id==='gpt-992-gt3').state
+  const m4=fleet.find(e=>e.model.id==='gpt-m4-f82').state
+  const pose=[gt.x,gt.z,gt.yaw]
+  gt.speed=18
+  Object.assign(drive,{vehicle:gt,mode:'drive',vehicles:fleet.map(e=>e.state)})
+  sz.requestCar={id:m4.id,switchNow:true}
+  summon(fleet,null,getState(),0)
+  assert.equal(drive.vehicle,m4)
+  assert.deepEqual([m4.x,m4.z,m4.yaw],pose)
+  assert.equal(m4.speed,0)
+  assert.equal(gt.speed,0)
+})
+
 test('the real station summon, car door event and next frame on foot produce a single parked visit', t => {
   const host = new EventTarget()
   const doc = { hasFocus: () => true, hidden: false, querySelector: () => null,

@@ -7,6 +7,25 @@ import {createElement} from 'react'
 import {createRoot, extend} from '@react-three/fiber'
 import * as THREE from 'three'
 import {drive} from '../../drive/store.js'
+import {CARS} from '../../cars/registry.js'
+import {buildMoto} from '../../drive/motoModel.js'
+import {bindLamps,setLamps} from './lamps.js'
+
+test('所有街车与驾驶摩托的原灯罩支持昼夜和刹车，汽车另有倒车灯',()=>{
+  for(const model of [...CARS,{id:'moto',build:buildMoto}]){
+    const lamps=bindLamps(model.build(THREE))
+    assert.equal(lamps.head.emissiveIntensity,0,model.id)
+    setLamps({lamps},1)
+    const tail=lamps.tail.emissiveIntensity
+    assert.ok(lamps.head.emissiveIntensity>.9&&tail>.9)
+    setLamps({lamps,brake:1},1)
+    assert.ok(lamps.tail.emissiveIntensity>tail)
+    setLamps({lamps,gear:-1},1)
+    if(model.id!=='moto')assert.ok(lamps.reverse.visible)
+    setLamps({lamps},0)
+    assert.equal(lamps.tail.emissiveIntensity,0)
+  }
+})
 
 // Keep SzDrive, showLocalFleet and the entire exhaust path real. Replace the
 // street, input and car meshes so a frame needs neither a map nor a GL context.

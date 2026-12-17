@@ -1,5 +1,6 @@
 import {drive,emitDrive} from '../../drive/store.js'
 import {canSummon} from '../avenue/streetFleet.js'
+import {switchableCars} from '../life/economy.js'
 import {rider,nearBike,touchesBike} from '../cycling/session.js'
 import {sz,set,toast,getState} from '../store.js'
 import {requestExit} from '../avenue/exitSpot.js'
@@ -13,25 +14,65 @@ import {bayOccupied} from './vehicleFootprint.js'
 
 const ENTER_R2=4*4  // street units, squared
 
-export function summon(vehicles,ownedId,st,now){
-  if(sz.requestCar){
-    const id=sz.requestCar
-    sz.requestCar=null
-    const entry=vehicles.find(e=>e.model.id===id)
-    if(entry && !blockDriving(st) && canSummon(id,ownedId) && !st.panel && !st.job && !st.task?.until && drive.mode==='walk'){
-      if(entry.state.condition===0){toast('车辆检修中 · '+Math.ceil(Math.max(0,(entry.state.repairAt||now+30000)-now)/1000)+' 秒后可用');return}
-      const p=parkingNear(sz.pos,sz.viewYaw??-1.05,(x,z,r,bay)=>
-        blockedByTraffic(x,z,r??.26)||(bay&&bayOccupied(bay,entry))||
-        (r!==undefined&&parkedAt(x,z,r,0,entry.state)),entry.state)
-      if(p){
-        const x=p.x*5,z=p.z*5,yaw=p.yaw
-        Object.assign(entry.state,{x,z,_px:x,_pz:z,yaw,_pyaw:yaw,_planting:false,_curb:0,velYaw:yaw,vx:0,vz:0,speed:0,steer:0,yawRate:0,impact:0})
-        sz.calledVehicle=entry.state
-        sz.travelYaw=Math.atan2(sz.pos[0]-p.x,sz.pos[1]-p.z)
-        const name=id==='gpt-992-gt3'?'保时捷 911 GT3':id===ownedId?'常用车':'试驾车'
-        window.dispatchEvent(new CustomEvent('sz-car-arrived',{detail:{vehicle:entry.state,name}}))
-      }else toast('附近没有可用车位，请移到开阔处再试')
+function placeCar(v,x,z,yaw){
+  stopVehicle(v)
+  Object.assign(v,{x,z,_px:x,_pz:z,yaw,_pyaw:yaw,_planting:false,_curb:0,velYaw:yaw,
+    steer:0,wheelAngle:0,impact:0,gear:1,shiftLeft:0,engineRpm:v.spec.idle,handbrake:false,
+    paused:false,driving:false})
+}
+
+function boardCar(car){
+  if(autopilot.active)autopilot.onTakeover?.()
+  set({route:null,near:null,camMode:'third'})
+  resetMotion()
+  sz.calledVehicle=null
+  drive.vehicle=car
+  drive.mode='drive'
+  sz.nearVehicle=sz.nearVehicleState=null
+  emitDrive()
+}
+
+export function summon(vehicles,ownedId,st,now,roster){
+  const request=sz.requestCar
+  sz.requestCar=null
+  if(!request||blockDriving(st)||st.panel||st.job||st.task?.until||st.ride||rider.active)return
+  const swap=request.switchNow===true
+  const id=swap?request.id:request
+  if(swap){
+    if(!switchableCars(st).some(c=>c.id===id))return
+  }else if(drive.mode!=='walk'||!canSummon(id,ownedId))return
+  const previous=drive.mode==='drive'?drive.vehicle:null
+  const parked=vehicles.find(e=>e.model.id===id)
+  const entry=parked??roster?.prepare(id)
+  if(!entry||entry.state===previous)return
+  const car=entry.state
+  if(car.condition<100)serviceVehicle(car,now)
+  if(car.condition===0){toast('车辆检修中 · '+repairSeconds(car,now)+' 秒后可用');return}
+  if(previous){
+    previous.onManualTakeover?.('driver')
+    const {x,z,yaw}=previous
+    // 已在街上的两辆车互换车位，避免重叠或同型号重复注册。
+    if(parked)placeCar(previous,car.x,car.z,car.yaw)
+    else stopVehicle(previous)
+    placeCar(car,x,z,yaw)
+  }else{
+    const p=parkingNear(sz.pos,sz.viewYaw??-1.05,(x,z,r,bay)=>
+      blockedByTraffic(x,z,r??.26)||(bay&&bayOccupied(bay,entry))||
+      (r!==undefined&&parkedAt(x,z,r,0,car)),car)
+    if(!p){toast('附近没有可用车位，请移到开阔处再试');return}
+    placeCar(car,p.x*5,p.z*5,p.yaw)
+    if(!swap){
+      sz.calledVehicle=car
+      sz.travelYaw=Math.atan2(sz.pos[0]-p.x,sz.pos[1]-p.z)
     }
+  }
+  if(!parked)roster.install(entry,previous)
+  if(swap){
+    boardCar(car)
+    toast('已换车 · '+entry.model.name)
+  }else{
+    const name=id==='gpt-992-gt3'?'保时捷 911 GT3':id===ownedId?'常用车':'试驾车'
+    window.dispatchEvent(new CustomEvent('sz-car-arrived',{detail:{vehicle:car,name}}))
   }
 }
 
@@ -75,14 +116,7 @@ export function doors(vehicles,ownedId,fHit,now){
     if (best && fHit) {
       if(blockDriving(getState()))return
       if(best.condition===0){toast('车辆故障，检修完成后可再次驾驶');return}
-      if(autopilot.active)autopilot.onTakeover?.()
-      set({route:null,near:null,camMode:'third'})
-      resetMotion()
-      sz.calledVehicle=null
-      drive.vehicle = best
-      drive.mode = 'drive'
-      sz.nearVehicle = sz.nearVehicleState = null
-      emitDrive()
+      boardCar(best)
     }
   } else {
     sz.nearVehicle = sz.nearVehicleState = null

@@ -1,12 +1,13 @@
-import {useMemo,useEffect} from 'react'
+import {useMemo,useLayoutEffect,useReducer} from 'react'
 import {drive,emitDrive} from '../../drive/store.js'
 import {createVehicleState} from '../../drive/physics.js'
 import {fleetBounds} from '../mapBoundary/travel.js'
 import {streetTrialVehicle,usePreview} from '../../mods/session.js'
 import {mergeStatic} from '../../perf/merge.js'
 import {roadCarId} from '../life/economy.js'
-import {streetCars} from '../avenue/streetFleet.js'
+import {streetCars,streetModel} from '../avenue/streetFleet.js'
 import {parkedObstacle} from './vehicleFootprint.js'
+import {bindLamps} from './lamps.js'
 import {sz,useSz} from '../store.js'
 
 // ---- 静态合批（szlook：单车 160~240 个小 mesh 是 sz 场景 draw call 爆炸的主因）----
@@ -56,6 +57,14 @@ function mergeVehicleVisuals(state) {
   } catch { /* 静默 */ }
 }
 
+function linkObstacles(list){
+  const bodies=list.map(({state})=>parkedObstacle(state))
+  list.forEach((entry,i)=>{
+    entry.circle=bodies[i]
+    entry.obstacles=bodies.filter((_,j)=>j!==i)
+  })
+}
+
 export function useFleet(){
   // 车辆状态 + 障碍物（构建期一次性，允许分配）
   const ownedId=roadCarId(useSz())
@@ -73,7 +82,8 @@ export function useFleet(){
     }
     return list
   }, [ownedId])
-  const vehicles=useMemo(()=>{
+  const [,refresh]=useReducer(n=>n+1,0)
+  const roster=useMemo(()=>{
     const list=ordinary.map(entry=>({...entry}))
     if(trial){
       const {model,position:p}=trial
@@ -81,31 +91,50 @@ export function useFleet(){
       Object.assign(state,{_px:state.x,_pz:state.z,_pyaw:p.yaw,bound:fleetBounds})
       list.push({state,model,kind:'car'})
     }
-    // 保留 SzDrive 的 circle 接口，实际接触使用两车当下的姿态和标称尺寸。
-    const bodies = list.map(({state})=>parkedObstacle(state))
-    list.forEach((entry, i) => {
-      entry.circle = bodies[i]
-      // 每车预分配自己的障碍数组（排除自身），避免渲染期分配
-      entry.obstacles = bodies.filter((_, j) => j !== i)
-    })
-    return list
+    linkObstacles(list)
+    // 街上没有的车按需建模。换下的车保留检修期限，不保留网格、声道和碰撞体。
+    const repairs=new Map()
+    return {
+      vehicles:list,
+      prepare(id){
+        const model=streetModel(id)
+        if(!model)return null
+        const state=createVehicleState(model,'car',0,0,0)
+        Object.assign(state,{bound:fleetBounds},repairs.get(id))
+        return {model,state,kind:'car',obstacles:this.vehicles.map(e=>e.circle)}
+      },
+      install(entry,previous){
+        if(previous){
+          const {condition,repairAt,nextDamage}=previous
+          repairs.set(previous.id,{condition,repairAt,nextDamage})
+        }
+        this.vehicles=[...this.vehicles.filter(e=>e.state!==previous),entry]
+        linkObstacles(this.vehicles)
+        drive.vehicles=this.vehicles.map(e=>e.state)
+        refresh()
+      },
+    }
   }, [ordinary,trial])
+  const {vehicles}=roster
 
   // 挂载时注册进 drive.vehicles，卸载时清空；
   // 同帧把每辆车的静态件合并（Vehicle useMemo 已建好 group/车轮 pivot，先于本 effect 完成）
-  useEffect(() => {
+  useLayoutEffect(() => {
     for (const v of vehicles) if(v.state.group && !v.state.group.userData.cityMerged){
       mergeVehicleVisuals(v.state)
+      v.state.lamps=bindLamps(v.state.group)
       v.state.group.userData.cityMerged=true
     }
     drive.vehicles = vehicles.map((v) => v.state)
-    if(trial)sz.calledVehicle=vehicles.at(-1).state
+  }, [vehicles])
+  useLayoutEffect(()=>{
+    if(trial)sz.calledVehicle=roster.vehicles.at(-1).state
     return () => {
       if(sz.calledVehicle?.id?.startsWith("mod-"))sz.calledVehicle=null
       drive.vehicles = []
       if (drive.vehicle) { drive.vehicle = null; drive.mode = 'walk'; emitDrive() }
       sz.nearVehicle = sz.nearVehicleState = null
     }
-  }, [vehicles,trial])
-  return {vehicles,ownedId}
+  }, [roster,trial])
+  return {vehicles,ownedId,roster}
 }

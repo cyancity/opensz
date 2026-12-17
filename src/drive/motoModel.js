@@ -18,6 +18,8 @@ export function buildMoto(THREE) {
   const rimMat = new THREE.MeshStandardMaterial({ color: 0x2a2c30, metalness: 0.8, roughness: 0.3 })
   const lightMat = new THREE.MeshStandardMaterial({ color: 0xfff6d8, emissive: 0xffffff, emissiveIntensity: 1.6, metalness: 0.1, roughness: 0.2 })
   const tailMat = new THREE.MeshStandardMaterial({ color: 0x550000, emissive: 0xff1a1a, emissiveIntensity: 1.6, metalness: 0.1, roughness: 0.25 })
+  lightMat.name='headlamp'
+  tailMat.name='taillamp'
   const dashMat = new THREE.MeshStandardMaterial({ color: 0x0a0f14, metalness: 0.4, roughness: 0.15 })
   const dashGlow = new THREE.MeshStandardMaterial({ color: 0x0d2536, emissive: 0x2288cc, emissiveIntensity: 1.2, metalness: 0.2, roughness: 0.3 })
   const mirrorMat = new THREE.MeshStandardMaterial({ color: 0x9aa4ae, metalness: 0.95, roughness: 0.1 })

@@ -3,6 +3,7 @@ import {useMemo,useRef} from 'react'
 import {useFrame} from '@react-three/fiber'
 import VehicleEffects from './motoring/VehicleEffects.jsx'
 import ExhaustEffects from './motoring/ExhaustEffects.jsx'
+import PlayerLights from './motoring/PlayerLights.jsx'
 import Vehicle from '../drive/Vehicle.jsx'
 import {drive} from '../drive/store.js'
 import {sz,getState} from './store.js'
@@ -14,14 +15,14 @@ import {motion} from './contact.js'
 import {vehicleFloor,showLocalFleet} from './motoring/streetSupport.js'
 import {serviceVehicle} from './carCondition.js'
 
-export default function SzDrive() {
+export default function SzDrive({night}) {
   const fleet=useRef(null)
   const driver=useDriver()
   const advanceRoad=useMemo(()=>(v,elapsed,clockMs)=>{
     driver.advance(v,elapsed,getState(),clockMs)
     parkIfRestricted(v,getState())
   },[driver])
-  const {vehicles,ownedId}=useFleet()
+  const {vehicles,ownedId,roster}=useFleet()
 
   useFrame(({clock}) => {
     const st=getState()
@@ -30,7 +31,7 @@ export default function SzDrive() {
     if (!vehicles.length) return
     if(import.meta.env.DEV)sampleRoadClock(clock.elapsedTime)
     const now=performance.now()
-    if(sz.requestCar)summon(vehicles,ownedId,st,now)
+    if(sz.requestCar)summon(vehicles,ownedId,st,now,roster)
     // ---- 1) 障碍圆跟随车辆现位置（6 次赋值，无分配）----
     for (let i = 0; i < vehicles.length; i++) {
       const e = vehicles[i]
@@ -77,6 +78,7 @@ export default function SzDrive() {
         worldScale={0.2}
       />)}
       <VehicleEffects/>
+      <PlayerLights night={night}/>
     </group>
     <ExhaustEffects/>
   </>

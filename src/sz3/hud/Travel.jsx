@@ -4,7 +4,7 @@ import {saveNow, set, sz, toast, getState} from '../store.js'
 import {LOCS} from '../locations.js'
 import {drive} from '../../drive/store.js'
 import {TRANSIT,stepDistance} from '../life/contracts.js'
-import {ASSETS,LEVELS,RANKS,levelOf,roadCarId,yuan} from '../life/economy.js'
+import {ASSETS,LEVELS,RANKS,levelOf,roadCarId,switchableCars,yuan} from '../life/economy.js'
 import {cleanName,gameLink,knownProfiles,profileName,slot} from '../life/profiles.js'
 import {quote} from '../life/fares.js'
 import {boardRide} from '../life/travel.js'
@@ -25,11 +25,26 @@ export function garage(view){
   saveNow()
   changeScene(gameLink('garage',{view}))
 }
-export function Metro({s,callPorsche}){
+function CarPicker({s,callCar}){
+  const cars=switchableCars(s)
+  if(!cars.length)return null
+  const locked=isRestricted(s)||!!s.job||!!s.task?.until||drive.bicycle
+  return <div className="life-banner">
+    <h3>换车</h3>
+    <p>{drive.vehicle?'选择车型后原地停车换车。':'选车后在附近空位直接上车。'}试驾不影响个人资产。</p>
+    <div className="life-actions">{cars.map(({id,name})=>{
+      const current=drive.vehicle?.spec?.id===id
+      return <button key={id} disabled={locked||current} aria-pressed={current}
+        onClick={()=>callCar(id,'switch')}>{name}{current?' · 驾驶中':''}</button>
+    })}</div>
+  </div>
+}
+export function Metro({s,callPorsche,callCar}){
   const goal=targetOf(s)
   const closest=goal?closestStop(goal.pos):null
   const restricted=isRestricted(s)
   return <>
+    <CarPicker s={s} callCar={callCar}/>
     <div className="life-banner">
       <div className="life-row"><h3>保时捷 911 GT3</h3>
       <button className="life-primary" onClick={callPorsche} disabled={!canCall(s)}>免费试驾</button></div>
@@ -80,6 +95,7 @@ export function Profile({s,callCar}){
       <p>{!isRestricted(s)&&<>车辆可在街边叫到，靠近后{boardingHint()}。</>}试驾车辆不计入个人资产。</p>
       <p>已购资产　{list.map(a=>a.name+(a.displayOnly?'（仅车库展示）':'')).join('、')||'尚未购置'}</p>
     </div>
+    <CarPicker s={s} callCar={callCar}/>
     <h3>本机角色</h3>
     <p>进度按角色保存在此浏览器。请用昵称，同名会打开同一份进度。</p>
     <div className="life-actions">

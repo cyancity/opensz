@@ -52,6 +52,8 @@ function build(T,id,studio) {
   paint.name='Clearcoat'; rubber.name='Tyre'
   const beam=finish(0xe8f7ff,.1,.1,{emissive:0xb8ddff,emissiveIntensity:2.8})
   const red=finish(0x92090d,.2,.17,{emissive:0xee1112,emissiveIntensity:1.3})
+  beam.name='headlamp'
+  red.name='taillamp'
   const wind=finish(0xadcfe3,0,.065,{transparent:true,opacity:.21,depthWrite:false,clearcoat:.46})
   wind.name='Glass'
   const add=(geo,mat,x=0,y=0,z=0,name='')=>{

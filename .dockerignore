@@ -573,6 +573,7 @@
 !src/sz3/motoring/ExhaustEffects.jsx
 !src/sz3/motoring/ImpactParticles.jsx
 !src/sz3/motoring/Paddles.jsx
+!src/sz3/motoring/PlayerLights.jsx
 !src/sz3/motoring/Rescue.jsx
 !src/sz3/motoring/SkidEffects.jsx
 !src/sz3/motoring/Tach.js
@@ -609,6 +610,7 @@
 !src/sz3/motoring/followObstacles.js
 !src/sz3/motoring/impact.js
 !src/sz3/motoring/incidents.js
+!src/sz3/motoring/lamps.js
 !src/sz3/motoring/paddleNotice.js
 !src/sz3/motoring/paddles.css
 !src/sz3/motoring/pauseDriver.js

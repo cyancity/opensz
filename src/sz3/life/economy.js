@@ -34,6 +34,12 @@ export const CARS=[
 export function roadCarId(s,id=s.carId){
   return s.owned?.[id]===1&&CARS.some(c=>c.id===id&&!c.displayOnly)?id:null
 }
+// 开发期开放换车试驾。正式上线前改回 false，仅列出已拥有的上路车型。
+// 不改资产、常用车或原有免费召车权限。
+const DEV_ALL_CARS=true
+export function switchableCars(s){
+  return CARS.filter(car=>!car.displayOnly&&(DEV_ALL_CARS||s.owned?.[car.id]===1))
+}
 export const ASSETS=[...MODULES.map(m=>({...m,...KITS[m.id]})),...CARS]
 export const assetById=id=>ASSETS.find(a=>a.id===id)
 export const hasModule=(s,type)=>SLOTS.some(({id})=>s.layout[id]?.type===type)
