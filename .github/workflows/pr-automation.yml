@@ -6,6 +6,7 @@ on:
   pull_request_review:
     types: [submitted, edited, dismissed]
   workflow_run:
+    workflows: ["Verify city", "Issue triage and reproduction", "Deploy play site", "Review changed", "Maintainer recommendation"]
     types: [completed]
   workflow_dispatch:
 
